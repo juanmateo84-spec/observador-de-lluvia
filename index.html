@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observador de lluvia</title>
+<meta name="claude:search" content="Aplicación accesible para anotar la lluvia diaria del pluviómetro comunitario, con voz, vibración, avisos visuales grandes, alto contraste y texto grande. Incluye cuaderno del observador con gráfica mensual, lecciones del manual comunitario, fichas de mantenimiento, listas de revisión y una pantalla para avisar emergencias.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07182b);--ink:light-dark(#0a1726,#f2f6fb);--soft:light-dark(#eef4fb,#0f2640);
+--blue:light-dark(#0046ad,#5aa2ff);--band:#0046ad;--bandink:#ffffff;--acc:#ffd400;--accink:#0a1726;
+--ok:light-dark(#0b6b2f,#59d38a);--bad:light-dark(#b3001b,#ff6b7d);--line:light-dark(#9fb3c8,#3d5a7a);
+--water:#1f7ae0;--fs:1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root.hc{--bg:#000;--ink:#fff;--soft:#000;--blue:#ffd400;--band:#000;--bandink:#ffd400;--acc:#ffd400;--accink:#000;--ok:#7dff9b;--bad:#ff8a8a;--line:#fff;--water:#00e5ff;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:calc(17px * var(--fs));height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Atkinson Hyperlegible",Verdana,system-ui,sans-serif;overflow-x:clip;min-height:100%}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(1.9rem,5vw,2.8rem)}h2{font-size:1.6rem}h3{font-size:1.25rem}
+p{max-width:65ch}
+a{color:var(--blue);font-weight:700}
+button,.btn,input,select,textarea{font:inherit;font-size:max(16px,1rem)}
+button,.btn{min-height:56px;padding:.55em 1.1em;border-radius:14px;border:3px solid var(--blue);background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.5em;text-decoration:none;text-align:center}
+button.pri,.btn.pri{background:var(--blue);color:var(--bg)}
+:root.hc button.pri,:root.hc .btn.pri{color:#000}
+button.big{min-height:76px;font-size:1.3rem;width:100%}
+button:disabled{opacity:.45}
+:focus-visible{outline:5px solid var(--acc);outline-offset:3px;box-shadow:0 0 0 8px #000}
+input,select,textarea{min-height:56px;padding:.4em .7em;border:3px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+label{font-weight:700;display:block;margin:.6em 0 .25em}
+svg.i{width:1.5em;height:1.5em;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+header.top{background:var(--band);color:var(--bandink);position:sticky;top:0;z-index:5;border-bottom:4px solid var(--acc)}
+header.top .wrap{display:flex;align-items:center;gap:.5em;padding-block:.5em;flex-wrap:wrap}
+header.top .name{font-weight:700;font-size:1.2rem;flex:1 1 10em;display:flex;align-items:center;gap:.4em}
+header.top button{border-color:var(--bandink);background:transparent;color:var(--bandink);min-height:52px;padding:.3em .7em}
+nav.tabs{background:var(--soft);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:.4em;overflow-x:auto;padding-block:.5em}
+nav.tabs button{flex:none;border-width:2px;min-height:52px}
+nav.tabs button[aria-current=page]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+:root.hc nav.tabs button[aria-current=page]{color:#000}
+main{padding-block:1.2em 5em}
+section[hidden]{display:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1.4em;align-items:start}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1em}
+.card{background:var(--soft);border:3px solid var(--line);border-radius:18px;padding:1.1em}
+.tile{min-height:120px;flex-direction:column;font-size:1.2rem;width:100%;border-radius:18px;background:var(--soft)}
+.tile svg.i{width:2.4em;height:2.4em}
+.hero{background:var(--band);color:var(--bandink);border-radius:22px;padding:1.4em;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.2em;align-items:center;margin-bottom:1.4em}
+.hero p{font-size:1.15rem}
+.hero .btn{border-color:var(--acc);background:var(--acc);color:var(--accink);min-height:68px;font-size:1.2rem}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.hero svg.gauge{max-height:240px}}
+.key{border-left:10px solid var(--acc);background:var(--soft);padding:.8em 1em;border-radius:10px;font-weight:700;font-size:1.15rem;margin:1em 0}
+.readout{font-size:clamp(3.4rem,14vw,6rem);font-weight:700;line-height:1;text-align:center;margin:.1em 0}
+.readout small{font-size:.4em}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5em;margin:.8em 0}
+.steps button{min-height:72px;font-size:1.35rem}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:.5em}
+.types button{flex-direction:column;min-height:96px;border-width:3px}
+.types button[aria-pressed=true],.chk[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+:root.hc .types button[aria-pressed=true]{color:#000}
+.drops{letter-spacing:.1em;font-size:1.1rem}
+.row{display:flex;gap:.6em;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 12em}
+.stat{font-size:2.6rem;font-weight:700;line-height:1}
+.bars{display:grid;gap:4px;margin-top:1em}
+.bar{display:grid;grid-template-columns:4.2em minmax(0,1fr) 5.4em;gap:.5em;align-items:center;min-height:44px;width:100%;padding:.2em .5em;border:2px solid transparent;border-radius:8px;background:transparent;font-weight:400;justify-content:stretch;text-align:left}
+.bar:hover{border-color:var(--line)}
+.bar .t{height:26px;background:var(--water);border-radius:0 6px 6px 0;min-width:3px}
+.bar .n{text-align:right;font-weight:700}
+.bar.big .t{background:var(--bad)}
+.bar.none .n{opacity:.55}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:.5em}
+.chk{width:100%;justify-content:flex-start;text-align:left;font-weight:400;border-width:2px}
+.chk .box{width:1.6em;height:1.6em;border:3px solid currentColor;border-radius:6px;flex:none;display:grid;place-items:center;font-weight:700}
+ol.big{padding-left:1.4em;font-size:1.12rem}ol.big li{margin:.45em 0}
+details{border:3px solid var(--line);border-radius:14px;margin:.6em 0;background:var(--soft)}
+summary{min-height:56px;padding:.7em 1em;font-weight:700;font-size:1.15rem;cursor:pointer}
+details>div{padding:0 1em 1em}
+.sos{background:var(--bad);color:#fff;border-radius:22px;padding:1.3em;display:grid;gap:.6em}
+.sos .num{font-size:3.4rem;font-weight:700;line-height:1}
+.sos .btn{background:#fff;color:#7a0012;border-color:#fff;min-height:72px;font-size:1.3rem}
+.muted{opacity:.8;font-size:.95rem}
+#toast{position:fixed;left:50%;bottom:1em;transform:translateX(-50%);z-index:20;width:min(94vw,640px);padding:1em 1.2em;border-radius:16px;font-size:1.3rem;font-weight:700;display:none;align-items:center;gap:.6em;border:4px solid #000}
+#toast.on{display:flex}#toast.ok{background:#0b6b2f;color:#fff}#toast.bad{background:#b3001b;color:#fff}#toast.info{background:var(--acc);color:#000}
+#flash{position:fixed;inset:0;z-index:30;background:#b3001b;color:#fff;display:none;flex-direction:column;justify-content:center;align-items:center;gap:1em;padding:1.5em;text-align:center}
+#flash.on{display:flex}
+#flash h2{font-size:clamp(2.2rem,8vw,4rem)}
+#flash p{font-size:1.4rem}
+#flash .btn,#flash button{background:#fff;color:#7a0012;border-color:#fff;min-height:72px;font-size:1.3rem;width:min(100%,420px)}
+@media (prefers-reduced-motion:no-preference){#flash.on{animation:pulse 1.6s ease-in-out infinite alternate}}
+@keyframes pulse{from{background:#b3001b}to{background:#7a0012}}
+.pic{width:72px;height:72px;flex:none}
+.tile .pic{width:88px;height:88px}
+.types .pic{width:64px;height:64px}
+.lpic{width:min(180px,40vw);height:auto;float:right;margin:0 0 1em 1em}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:.6em;margin:1em 0}
+.strip div{background:var(--soft);border:3px solid var(--line);border-radius:16px;padding:.6em;text-align:center;font-weight:700}
+.strip .pic{width:80px;height:80px;display:block;margin:0 auto .3em}
+summary{display:flex;align-items:center;gap:.7em}summary .pic{width:52px;height:52px}
+.scene{width:100%;height:auto;border-radius:16px;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}th,td{border:2px solid var(--line);padding:.4em .6em;text-align:left}
+svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentColor}
+</style>
+</head>
+<body>
+<a class="sr" href="#main">Saltar al contenido</a>
+<header class="top"><div class="wrap">
+  <div class="name"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>Observador de lluvia</div>
+  <button id="bRead" type="button" aria-label="Escuchar esta pantalla"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg>Escuchar</button>
+  <button id="bMinus" type="button" aria-label="Letra más pequeña">A−</button>
+  <button id="bPlus" type="button" aria-label="Letra más grande">A+</button>
+  <button id="bHc" type="button" aria-pressed="false" aria-label="Alto contraste"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>Contraste</button>
+</div></header>
+<nav class="tabs" aria-label="Secciones"><div class="wrap" id="tabs"></div></nav>
+
+<main id="main" class="wrap" tabindex="-1">
+
+<section id="inicio" aria-labelledby="h-inicio">
+  <div class="hero">
+    <div>
+      <h1 id="h-inicio" tabindex="-1">Hola<span id="hiName"></span>. ¿Ya anotó la lluvia de hoy?</h1>
+      <p>Lea el pluviómetro todos los días a las 7 de la mañana. Si no llovió, anote 0.</p>
+      <p id="todayState" class="key" style="color:var(--ink)"></p>
+      <a class="btn" href="#anotar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>Anotar la lluvia de hoy</a>
+    </div>
+    <div id="scene"></div>
+  </div>
+  <div class="cards" id="homeTiles"></div>
+  <div class="card" style="margin-top:1.4em">
+    <h2>Cómo usar esta app</h2>
+    <ul class="big">
+      <li>Toque <b>Escuchar</b> arriba y la app le lee la pantalla.</li>
+      <li>Toque <b>A+</b> para ver la letra más grande y <b>Contraste</b> para ver letras amarillas sobre negro.</li>
+      <li>Cada vez que guarda algo, el teléfono vibra, la pantalla muestra un aviso grande y, si quiere, lo dice en voz alta.</li>
+      <li>Funciona con TalkBack y VoiceOver. Más opciones en <a href="#ajustes">Ajustes</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="anotar" hidden aria-labelledby="h-anotar">
+  <h1 id="h-anotar" tabindex="-1">Anotar la lluvia</h1>
+  <div class="grid2">
+    <div>
+      <label for="fDate">Día</label>
+      <input id="fDate" type="date">
+      <p class="readout" aria-live="polite"><span id="vOut">0</span> <small>mm</small></p>
+      <div class="steps" role="group" aria-label="Cambiar la cantidad">
+        <button type="button" data-d="-1" aria-label="Quitar 1 milímetro">−1</button>
+        <button type="button" data-d="-0.1" aria-label="Quitar una décima">−0.1</button>
+        <button type="button" data-d="0.1" aria-label="Sumar una décima">+0.1</button>
+        <button type="button" data-d="1" aria-label="Sumar 1 milímetro">+1</button>
+      </div>
+      <label for="fMm">O escriba los milímetros</label>
+      <div class="row">
+        <input id="fMm" inputmode="decimal" autocomplete="off" placeholder="Ejemplo: 12.5">
+        <button id="bMic" type="button" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Decir el número</span></button>
+      </div>
+      <p id="micMsg" class="muted" aria-live="polite"></p>
+      <details id="dSum">
+        <summary>Hubo agua también en el vaso protector</summary>
+        <div>
+          <p>Primero anote lo de la probeta. Luego vacíela, llénela con el agua del vaso y escriba aquí lo que marca. La app suma las dos.</p>
+          <label for="fMm2">Agua del vaso protector (mm)</label>
+          <input id="fMm2" inputmode="decimal" autocomplete="off">
+          <p id="sumOut" class="key"></p>
+        </div>
+      </details>
+      <h2 style="margin-top:1em">Tipo de lluvia</h2>
+      <div class="types" id="types" role="group" aria-label="Tipo de lluvia"></div>
+      <p class="muted">1 Sin lluvia · 2 Llovizna · 3 Lluvia débil · 4 Lluvia moderada · 5 Lluvia fuerte · 6 Aguacero o tormenta.</p>
+    </div>
+    <div>
+      <svg id="tube" viewBox="0 0 220 380" role="img" aria-label="Probeta" style="width:100%;max-height:420px;color:var(--ink)"></svg>
+      <button id="bSave" class="big pri" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-11"/></svg>Guardar</button>
+      <div class="row" style="margin-top:.6em">
+        <button id="bZero" type="button">No llovió (0 mm)</button>
+        <button id="bDel" type="button">Borrar este día</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cuaderno" hidden aria-labelledby="h-cuaderno">
+  <h1 id="h-cuaderno" tabindex="-1">Cuaderno del observador</h1>
+  <div class="row" style="margin-bottom:1em">
+    <button id="mPrev" type="button" aria-label="Mes anterior">◀ Anterior</button>
+    <h2 id="mName" style="margin:0;text-align:center;flex:2 1 10em" aria-live="polite"></h2>
+    <button id="mNext" type="button" aria-label="Mes siguiente">Siguiente ▶</button>
+  </div>
+  <p class="muted" id="mWho"></p>
+  <div class="cards">
+    <div class="card"><div class="muted">Total del mes</div><div class="stat" id="sTot">0</div><div>milímetros</div></div>
+    <div class="card"><div class="muted">Días con lluvia</div><div class="stat" id="sDays">0</div><div id="sOf"></div></div>
+    <div class="card"><div class="muted">Día más lluvioso</div><div class="stat" id="sMax">—</div><div id="sMaxD"></div></div>
+  </div>
+  <div class="row" style="margin-top:1em">
+    <button id="bSay" type="button">Escuchar el resumen</button>
+    <button id="bCopy" type="button">Copiar la tabla</button>
+    <button id="bDown" type="button" hidden>Descargar (Excel CSV)</button>
+  </div>
+  <h2 style="margin-top:1.2em">Lluvia de cada día</h2>
+  <p class="muted">Toque un día para anotarlo o corregirlo. En rojo, los días con mucha lluvia.</p>
+  <div class="bars" id="bars"></div>
+</section>
+
+<section id="aprender" hidden aria-labelledby="h-aprender">
+  <h1 id="h-aprender" tabindex="-1">Aprender: el pluviómetro</h1>
+  <div id="lIndex">
+    <p>Lecciones cortas del manual comunitario. Cada una se puede escuchar.</p>
+    <div class="cards" id="lessons"></div>
+  </div>
+  <article id="lView" hidden>
+    <p class="muted" id="lNum"></p>
+    <h2 id="lTitle" tabindex="-1"></h2>
+    <div id="lBody"></div>
+    <div class="row" style="margin-top:1em">
+      <button id="lPrev" type="button">◀ Anterior</button>
+      <button id="lSay" type="button" class="pri">Escuchar la lección</button>
+      <button id="lNext" type="button">Siguiente ▶</button>
+    </div>
+    <button id="lBack" type="button" style="margin-top:.6em;width:100%">Ver todas las lecciones</button>
+  </article>
+</section>
+
+<section id="tecnico" hidden aria-labelledby="h-tecnico">
+  <h1 id="h-tecnico" tabindex="-1">Mantenimiento del SAT</h1>
+  <p>Fichas del manual técnico para la UGR y la COLRED. Frecuencias: D diaria, S semanal, M mensual, T trimestral, L antes y después de las lluvias.</p>
+  <div class="key">Revisar, registrar y reportar. Si las condiciones no son seguras, suspenda y avise.</div>
+  <h2>Listas de verificación de este mes</h2>
+  <div id="tChecks"></div>
+  <h2 style="margin-top:1.2em">Fichas de cada equipo</h2>
+  <div id="tFichas"></div>
+</section>
+
+<section id="avisar" hidden aria-labelledby="h-avisar">
+  <h1 id="h-avisar" tabindex="-1">Avisar</h1>
+  <div class="grid2">
+    <div class="sos">
+      <h2 style="margin:0">Emergencias CONRED</h2>
+      <div class="num">119</div>
+      <a class="btn" href="tel:119">Llamar al 119</a>
+      <p style="margin:0">Si llueve muy fuerte o el río crece: avise ya. No salga con rayos. No cruce ríos crecidos.</p>
+    </div>
+    <div class="card">
+      <h2>Escribir un aviso</h2>
+      <p>Para personas que no pueden llamar: arme el mensaje y envíelo por texto o WhatsApp.</p>
+      <div class="types" id="what" role="group" aria-label="¿Qué pasó?"></div>
+      <label for="fMsg">Mensaje</label>
+      <textarea id="fMsg" rows="4"></textarea>
+      <div class="row" style="margin-top:.6em">
+        <button id="bMsgCopy" type="button" class="pri">Copiar mensaje</button>
+        <a id="aWa" class="btn" href="https://wa.me/">Abrir WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  <h2 style="margin-top:1.4em">Mis contactos</h2>
+  <p>Al avisar diga: su nombre, su comunidad y qué pasó.</p>
+  <div class="cards" id="contacts"></div>
+</section>
+
+<section id="ajustes" hidden aria-labelledby="h-ajustes">
+  <h1 id="h-ajustes" tabindex="-1">Ajustes</h1>
+  <div class="grid2">
+    <div class="card">
+      <h2>Mis datos</h2>
+      <label for="pNombre">Nombre</label><input id="pNombre" autocomplete="name">
+      <label for="pCom">Comunidad</label><input id="pCom">
+      <label for="pUmb">Avisar cuando la lluvia del día sea de (mm) o más</label><input id="pUmb" inputmode="decimal">
+      <p class="muted">Con esa cantidad la pantalla se pone roja, el teléfono vibra y la app le recuerda avisar.</p>
+    </div>
+    <div class="card">
+      <h2>Ver, oír y sentir</h2>
+      <ul class="list" id="opts"></ul>
+      <label for="pSize">Tamaño de letra</label><input id="pSize" type="range" min="1" max="2" step="0.1">
+      <label for="pRate">Velocidad de la voz</label><input id="pRate" type="range" min="0.6" max="1.4" step="0.1">
+      <button id="bTest" type="button" style="margin-top:.8em;width:100%">Probar voz y vibración</button>
+    </div>
+    <div class="card">
+      <h2>Tipos de lluvia</h2>
+      <p class="muted">Estos son los tipos acordados para el cuaderno. Solo cámbielos si la red de observadores decide otros nombres.</p>
+      <div id="tipoEdit"></div>
+    </div>
+  </div>
+  <p class="muted" id="syncMsg" style="margin-top:1em"></p>
+</section>
+</main>
+
+<div id="toast" role="status" aria-live="assertive"></div>
+<div id="flash" role="alertdialog" aria-modal="true" aria-labelledby="flT">
+  <svg viewBox="0 0 24 24" width="96" height="96" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>
+  <h2 id="flT">¡Mucha lluvia!</h2>
+  <p id="flP"></p>
+  <a class="btn" href="tel:119">Llamar a CONRED 119</a>
+  <button id="flGo" type="button">Ir a Avisar</button>
+  <button id="flX" type="button">Cerrar</button>
+</div>
+<div id="live" class="sr" aria-live="polite"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const ico={
+ home:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',
+ pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+ book:'<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5"/><path d="M20 4v14h-6"/>',
+ learn:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/>',
+ tool:'<path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9a4 4 0 0 0-2-2z"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'
+};
+const svgI=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ico[k]}</svg>`;
+/* ---------- pictogramas ---------- */
+const K='#0a1726',ST=`stroke="${K}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`,S2=`stroke="${K}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`;
+const bgc=c=>`<circle cx="32" cy="32" r="31" fill="${c}" stroke="${K}" stroke-width="2"/>`;
+const cloud=(f='#f4f7fb',y=0)=>`<path d="M15 ${36+y}a8 8 0 0 1 2-16 12 12 0 0 1 23-2 9 9 0 0 1 8 18z" fill="${f}" ${ST}/>`;
+const drop=(x,y,s=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0c-3 5-4 7-4 9a4 4 0 0 0 8 0c0-2-1-4-4-9z" fill="#1f7ae0" ${S2}/>`;
+const bolt=(x=0,y=0)=>`<path transform="translate(${x} ${y})" d="M34 36l-7 11h6l-4 11 12-15h-6l4-7z" fill="#ffd400" ${S2}/>`;
+const tube=(x,y,h=34,lv=.45,f='#fff')=>`<rect x="${x}" y="${y}" width="14" height="${h}" rx="3" fill="${f}" ${ST}/><rect x="${x+2}" y="${y+h*(1-lv)}" width="10" height="${h*lv-2}" fill="#1f7ae0"/><path d="M${x} ${y+h*.25}h5M${x} ${y+h*.5}h5M${x} ${y+h*.75}h5" ${S2}/>`;
+const gaugeMini=(x=0,y=0)=>`<g transform="translate(${x} ${y})"><path d="M20 10h24l-7 9h-10z" fill="#e8f1fb" ${ST}/><rect x="23" y="19" width="18" height="26" rx="4" fill="#cfe2f7" ${ST}/><rect x="28" y="32" width="8" height="11" fill="#1f7ae0"/><rect x="30" y="45" width="4" height="12" fill="#8a5a2b" ${S2}/></g>`;
+const cal=(mark)=>`<rect x="13" y="16" width="38" height="34" rx="4" fill="#fff" ${ST}/><path d="M13 25h38" ${ST}/><rect x="13" y="16" width="38" height="9" fill="#e8251a" ${ST}/><path d="M22 12v7M42 12v7" ${ST}/>${mark}`;
+const check=(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="#0b8a3d" ${S2}/><path d="M${x-4} ${y}l3 3 6-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+const cross=(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="#d0021b" ${S2}/><path d="M${x-4} ${y-4}l8 8M${x+4} ${y-4}l-8 8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+const sunP=(x,y,r)=>`<g ${ST}><path d="M${x} ${y-r-8}v5M${x} ${y+r+3}v5M${x-r-8} ${y}h5M${x+r+3} ${y}h5M${x-r-4} ${y-r-4}l4 4M${x+r+4} ${y+r+4}l-4-4M${x-r-4} ${y+r+4}l4-4M${x+r+4} ${y-r-4}l-4 4"/></g><circle cx="${x}" cy="${y}" r="${r}" fill="#ffc400" ${ST}/>`;
+const P={
+ t1:bgc('#fff3b0')+sunP(32,32,11),
+ t2:bgc('#e3f0ff')+cloud()+drop(24,42,.6)+drop(38,44,.6),
+ t3:bgc('#d6e9ff')+cloud()+drop(20,42,.8)+drop(32,45,.8)+drop(44,42,.8),
+ t4:bgc('#c4ddff')+cloud('#dfe6ee')+drop(18,40,.75)+drop(28,46,.75)+drop(38,40,.75)+drop(48,46,.75)+drop(33,52,.6),
+ t5:bgc('#a9c9f0')+cloud('#9aa7b4')+`<path d="M18 42l-4 9M26 42l-4 12M34 42l-4 12M42 42l-4 12M50 42l-4 9" stroke="#1f7ae0" stroke-width="3.5" stroke-linecap="round"/>`,
+ t6:bgc('#6f87a6')+cloud('#4d5d70',-2)+`<path d="M16 40l-4 10M24 42l-4 12M46 40l-4 12M52 40l-3 8" stroke="#8fd0ff" stroke-width="3.5" stroke-linecap="round"/>`+bolt(),
+ home:bgc('#ffe08a')+`<path d="M14 32l18-16 18 16" fill="none" ${ST}/><path d="M19 29v20h26V29" fill="#fff" ${ST}/><rect x="28" y="37" width="8" height="12" fill="#8a5a2b" ${S2}/>`,
+ pen:bgc('#bfe0ff')+gaugeMini(-6,2)+`<path d="M40 50l3-9 11-11 5 5-11 11z" fill="#ffd400" ${ST}/>`,
+ book:bgc('#c9f0d6')+`<rect x="12" y="14" width="40" height="36" rx="3" fill="#fff" ${ST}/><rect x="18" y="34" width="6" height="12" fill="#1f7ae0"/><rect x="27" y="24" width="6" height="22" fill="#1f7ae0"/><rect x="36" y="30" width="6" height="16" fill="#1f7ae0"/><rect x="45" y="38" width="4" height="8" fill="#d0021b"/>`,
+ learn:bgc('#ffd6c2')+`<path d="M10 20c8-3 15-3 22 2 7-5 14-5 22-2v28c-8-3-15-3-22 2-7-5-14-5-22-2z" fill="#fff" ${ST}/><path d="M32 22v28" ${ST}/>`+drop(21,27,.7)+drop(43,27,.7),
+ tool:bgc('#e2d9ff')+`<path d="M40 12a10 10 0 0 0-9 14L13 44a4 4 0 0 0 6 6l18-18a10 10 0 0 0 14-9l-6 4-6-2-1-6z" fill="#9aa7b4" ${ST}/>`,
+ bell:bgc('#ffc2c7')+`<path d="M22 14h20a3 3 0 0 1 3 3v31a3 3 0 0 1-3 3H22a3 3 0 0 1-3-3V17a3 3 0 0 1 3-3z" fill="#fff" ${ST}/><path d="M28 46h8" ${ST}/><path d="M47 22a10 10 0 0 1 0 14M51 18a16 16 0 0 1 0 22" fill="none" stroke="#d0021b" stroke-width="3" stroke-linecap="round"/><text x="32" y="37" text-anchor="middle" font-size="12" font-weight="700" fill="#d0021b" font-family="sans-serif">119</text>`,
+ gear:bgc('#e6e6e6')+`<path d="M32 12l4 6 7-2 1 7 7 2-3 6 4 5-6 4 1 7-7-1-3 6-5-5-5 5-3-6-7 1 1-7-6-4 4-5-3-6 7-2 1-7 7 2z" fill="#9aa7b4" ${ST}/><circle cx="32" cy="33" r="7" fill="#fff" ${ST}/>`,
+ l1:bgc('#d6e9ff')+drop(22,8,.8)+drop(42,10,.8)+gaugeMini(0,6),
+ l2:bgc('#fff')+gaugeMini(-4,4)+`<g font-family="sans-serif" font-size="9" font-weight="700" fill="#fff">${[[50,16,1],[50,30,2],[50,42,3],[50,56,4]].map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="6" fill="#0046ad"/><text x="${x}" y="${y+3}" text-anchor="middle">${n}</text>`).join('')}</g>`,
+ l3:bgc('#e0f6d8')+`<path d="M4 50h56" ${ST}/>`+gaugeMini(2,-4)+`<path d="M12 50V36" ${ST}/><circle cx="12" cy="30" r="7" fill="#2e9e4f" ${S2}/>`+cross(12,18)+check(50,18),
+ l4:bgc('#fff3d6')+`<path d="M6 30c6-8 20-8 26 0-6 8-20 8-26 0z" fill="#fff" ${ST}/><circle cx="19" cy="30" r="4" fill="${K}"/><path d="M33 30h6" stroke="#d0021b" stroke-width="3" stroke-dasharray="2 3"/>`+tube(40,12,40,.55),
+ l5:bgc('#d9f2ff')+`<rect x="12" y="12" width="32" height="40" rx="3" fill="#fff" ${ST}/><path d="M18 22h20M18 30h20M18 38h12" ${S2}/><path d="M40 52l3-9 12-12 5 5-12 12z" fill="#ffd400" ${ST}/>`,
+ l6:bgc('#d6f5f0')+`<g transform="rotate(35 26 30)">${tube(20,10,34,.5)}</g>`+drop(42,40,.7)+drop(48,48,.7)+`<path d="M38 56h18" ${ST}/>`,
+ l7:bgc('#fff')+cal(check(40,40)+`<path d="M18 32h6M18 40h6" ${S2}/>`),
+ l8:bgc('#ffe3e3')+`<rect x="20" y="10" width="16" height="40" rx="3" fill="#fff" ${ST}/><path d="M28 14l-4 10 6 6-5 10" stroke="#d0021b" stroke-width="3" fill="none" stroke-linecap="round"/>`+cross(46,46),
+ l9:bgc('#efe3ff')+tube(25,16,30,.4)+`<path d="M14 22a20 20 0 0 1 30-8" fill="none" ${ST}/><path d="M44 8v7h-7" fill="none" ${ST}/><path d="M50 42a20 20 0 0 1-30 8" fill="none" ${ST}/><path d="M20 56v-7h7" fill="none" ${ST}/>`,
+ l10:bgc('#ffe3e3')+cloud('#4d5d70',-6)+bolt(-2,-6)+`<path d="M8 54c6-4 10 4 16 0s10 4 16 0 10 4 16 0" fill="none" stroke="#1f7ae0" stroke-width="3.5" stroke-linecap="round"/>`,
+ l11:bgc('#fff')+cal(`<g fill="#1f7ae0">${[0,1,2,3].flatMap(r=>[0,1,2,3].map(c=>`<circle cx="${20+c*8}" cy="${31+r*5}" r="1.8"/>`)).join('')}</g>`),
+ l12:bgc('#ffc2c7')+`<path d="M22 12h20a3 3 0 0 1 3 3v34a3 3 0 0 1-3 3H22a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z" fill="#fff" ${ST}/><path d="M28 47h8" ${ST}/><text x="32" y="35" text-anchor="middle" font-size="18" font-weight="700" fill="#d0021b" font-family="sans-serif">!</text>`,
+ river:bgc('#c4ddff')+`<path d="M6 44c6-4 10 4 16 0s10 4 16 0 10 4 16 0" fill="none" stroke="#1f7ae0" stroke-width="4" stroke-linecap="round"/><path d="M6 54c6-4 10 4 16 0s10 4 16 0 10 4 16 0" fill="none" stroke="#1f7ae0" stroke-width="4" stroke-linecap="round"/><path d="M32 36V12M24 20l8-8 8 8" fill="none" stroke="#d0021b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,
+ cant:bgc('#fff3d6')+`<circle cx="32" cy="32" r="16" fill="#fff" ${ST}/><path d="M32 22v10l7 4" ${ST} fill="none"/>`+cross(48,48),
+ f1:bgc('#d6e9ff')+`<rect x="20" y="10" width="24" height="12" rx="2" fill="#9aa7b4" ${ST}/><path d="M32 22v24" stroke="#d0021b" stroke-width="3" stroke-dasharray="3 3"/><path d="M8 50c6-4 10 4 16 0s10 4 16 0 10 4 16 0" fill="none" stroke="#1f7ae0" stroke-width="4" stroke-linecap="round"/>`,
+ f2:bgc('#fff3b0')+sunP(46,16,6)+`<path d="M10 46l8-20h28l-8 20z" fill="#1f4fa0" ${ST}/><path d="M14 36h28M27 26l-4 20" stroke="#cfe2f7" stroke-width="2"/><path d="M28 46v10" ${ST}/>`,
+ f3:bgc('#e2d9ff')+`<path d="M32 22v34" ${ST}/><circle cx="32" cy="20" r="4" fill="#d0021b" ${S2}/><path d="M22 12a14 14 0 0 0 0 16M42 12a14 14 0 0 1 0 16M16 8a22 22 0 0 0 0 24M48 8a22 22 0 0 1 0 24" fill="none" ${S2}/>`,
+ f4:bgc('#e6e6e6')+`<rect x="12" y="22" width="30" height="22" rx="4" fill="#4d5d70" ${ST}/><circle cx="27" cy="33" r="7" fill="#9fd3ff" ${ST}/><path d="M42 28l10-6v22l-10-6z" fill="#4d5d70" ${ST}/>`,
+ f5:bgc('#f0e6d6')+`<rect x="14" y="14" width="36" height="36" rx="3" fill="#e9eef5" ${ST}/><path d="M22 24h20M22 32h20M22 40h12" stroke="#1f7ae0" stroke-width="3" stroke-linecap="round"/>`,
+ f6:bgc('#e6e6e6')+`<path d="M24 56l8-44 8 44M27 40h10M26 48h12M29 28h6" fill="none" ${ST}/>`,
+ f7:bgc('#d6f5f0')+`<rect x="10" y="14" width="44" height="30" rx="4" fill="#fff" ${ST}/><rect x="15" y="19" width="34" height="20" fill="#0a1726"/><text x="32" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#7dff9b" font-family="sans-serif">20°C</text><path d="M26 52h12M32 44v8" ${ST}/>`,
+ f8:bgc('#d6e9ff')+`<path d="M32 30v28" ${ST}/><path d="M16 24h32" ${ST}/><circle cx="16" cy="24" r="5" fill="#ffd400" ${S2}/><circle cx="48" cy="24" r="5" fill="#ffd400" ${S2}/><circle cx="32" cy="14" r="5" fill="#ffd400" ${S2}/><path d="M32 24V14" ${ST}/>`,
+ f9:bgc('#efe3ff')+`<path d="M10 22h30a6 6 0 1 0-6-6M10 32h40a6 6 0 1 1-6 6M10 42h22" fill="none" ${ST}/><g fill="#9aa7b4"><circle cx="46" cy="50" r="2"/><circle cx="52" cy="46" r="2"/><circle cx="40" cy="54" r="2"/></g>`
+};
+const pic=(k,cls='pic')=>`<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">${P[k]||''}</svg>`;
+const GAUGE_LAB=`<svg viewBox="0 0 300 300" role="img" aria-label="Partes del pluviómetro: 1 embudo, 2 probeta graduada, 3 vaso protector, 4 soporte" style="width:100%;max-width:360px;color:var(--ink)">
+<rect x="60" y="270" width="160" height="12" rx="4" fill="#8a5a2b"/><rect x="132" y="206" width="16" height="66" fill="#9aa7b4" stroke="${K}" stroke-width="2"/>
+<path d="M88 30h104l-36 46h-32z" fill="#e8f1fb" stroke="${K}" stroke-width="3"/>
+<rect x="102" y="76" width="76" height="134" rx="10" fill="#cfe2f7" stroke="${K}" stroke-width="3"/>
+<rect x="122" y="84" width="36" height="118" rx="5" fill="#fff" stroke="${K}" stroke-width="2"/><rect x="124" y="150" width="32" height="50" rx="3" fill="#1f7ae0"/>
+<path d="M122 104h10M122 126h10M122 148h10M122 170h10M122 192h10" stroke="${K}" stroke-width="2"/>
+${[[230,48,1,'Embudo',192,50],[230,120,2,'Probeta',158,120],[230,196,3,'Vaso',178,196],[230,250,4,'Soporte',148,250]].map(([x,y,n,t,lx,ly])=>`<path d="M${lx} ${ly}H${x-14}" stroke="currentColor" stroke-width="2"/><circle cx="${x}" cy="${y}" r="13" fill="#0046ad"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="#fff" class="lab">${n}</text><text x="${x+18}" y="${y+5}" class="lab">${t}</text>`).join('')}
+</svg>`;
+P.clock=bgc('#fff3b0')+`<circle cx="32" cy="32" r="20" fill="#fff" ${ST}/><path d="M32 18v14l-8 0" fill="none" ${ST}/><text x="32" y="48" text-anchor="middle" font-size="9" font-weight="700" font-family="sans-serif" fill="${K}">7 a.m.</text>`;
+P.out=bgc('#d6e9ff')+`<rect x="16" y="30" width="32" height="26" rx="5" fill="#cfe2f7" ${ST}/>`+tube(25,12,34,.4)+`<path d="M50 30V12M44 18l6-6 6 6" fill="none" stroke="#0b8a3d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+P.read=bgc('#e0f6d8')+tube(14,12,42,.5)+`<path d="M30 33h6" stroke="#d0021b" stroke-width="3"/><text x="48" y="39" text-anchor="middle" font-size="16" font-weight="700" font-family="sans-serif" fill="${K}">10</text>`;
+const SCENE=`<svg class="scene" viewBox="0 0 600 400" role="img" aria-label="Dibujo: lluvia sobre las montañas, un río, una casa de la comunidad y el pluviómetro en su poste, en un lugar abierto">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f7f9f"/><stop offset="1" stop-color="#bcd3e6"/></linearGradient><linearGradient id="riv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b8ae8"/><stop offset="1" stop-color="#1259a8"/></linearGradient></defs>
+<rect width="600" height="400" fill="url(#sky)"/>
+<g fill="#e9eef5" stroke="${K}" stroke-width="3"><path d="M60 110a30 30 0 0 1 8-58 40 40 0 0 1 76-6 30 30 0 0 1 26 64z"/><path d="M330 90a26 26 0 0 1 6-50 36 36 0 0 1 68-6 28 28 0 0 1 24 56z" fill="#c7d2de"/></g>
+<g stroke="#e3f0ff" stroke-width="4" stroke-linecap="round" opacity=".9">${Array.from({length:22},(_,i)=>{const x=40+i*26,y=120+(i%3)*18;return `<path d="M${x} ${y}l-8 22"/>`}).join('')}</g>
+<path d="M0 230l90-70 70 40 90-80 110 90 80-50 160 90v150H0z" fill="#7b9ab3"/>
+<path d="M0 260l120-60 100 50 120-70 120 70 140-40v190H0z" fill="#4f8a5b"/>
+<path d="M0 300c120-30 220 10 320-10s200-20 280 0v110H0z" fill="#6aae5c"/>
+<path d="M0 350c80-30 160-10 230-30s140-10 210 10 120 0 160-10v90H0z" fill="url(#riv)" stroke="${K}" stroke-width="3"/>
+<path d="M40 360c20-6 30 6 50 0M260 340c20-6 30 6 50 0M440 356c20-6 30 6 50 0" stroke="#bfe0ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g stroke="${K}" stroke-width="3" stroke-linejoin="round"><path d="M70 300v-50h80v50z" fill="#f2d6a2"/><path d="M60 254l50-36 50 36z" fill="#b5462e"/><rect x="100" y="270" width="18" height="30" fill="#8a5a2b"/><rect x="128" y="262" width="14" height="14" fill="#bfe0ff"/></g>
+<g transform="translate(400 150)" stroke="${K}" stroke-width="3" stroke-linejoin="round">
+<rect x="36" y="96" width="12" height="104" fill="#9aa7b4"/><path d="M14 0h56l-18 24h-20z" fill="#f4f7fb"/><rect x="20" y="24" width="44" height="74" rx="8" fill="#cfe2f7"/><rect x="34" y="30" width="16" height="64" rx="3" fill="#fff" stroke-width="2"/><rect x="36" y="62" width="12" height="30" fill="#1f7ae0" stroke="none"/></g>
+<g font-family="Atkinson Hyperlegible,Verdana,sans-serif" font-weight="700" font-size="20"><rect x="476" y="196" width="112" height="34" rx="8" fill="#ffd400" stroke="${K}" stroke-width="2"/><text x="532" y="219" text-anchor="middle" fill="${K}">Pluviómetro</text><path d="M476 213h-12" stroke="${K}" stroke-width="3"/>
+<rect x="250" y="372" width="66" height="24" rx="6" fill="#fff"/><text x="283" y="390" text-anchor="middle" fill="#0046ad" font-size="16">Río</text></g>
+</svg>`;
+
+const VIEWS=[['inicio','Inicio','home'],['anotar','Anotar','pen'],['cuaderno','Cuaderno','book'],['aprender','Aprender','learn'],['tecnico','Técnico','tool'],['avisar','Avisar','bell'],['ajustes','Ajustes','gear']];
+
+const DEF={perfil:{nombre:'',comunidad:'',umbral:50},ajustes:{fs:1.2,hc:false,voz:true,auto:false,toque:false,vib:true,rate:1},
+ tipos:['Sin lluvia','Llovizna','Lluvia débil','Lluvia moderada','Lluvia fuerte','Aguacero o tormenta'],
+ contactos:{colred:'',ugr:'',red:''},regs:{},checks:{}};
+let S;
+try{S=JSON.parse(localStorage.getItem('sat-obs-v1'))}catch(e){}
+S=Object.assign(structuredClone(DEF),S||{});
+for(const k of ['perfil','ajustes','contactos'])S[k]=Object.assign(structuredClone(DEF[k]),S[k]||{});
+
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const fmtDate=s=>{const [y,m,d]=s.split('-').map(Number);return d+' de '+MES[m-1]};
+const num=v=>Math.round(v*10)/10;
+const show=v=>String(num(v)).replace('.',',');
+const parse=t=>{t=String(t).trim().replace(',','.');const n=parseFloat(t);return isFinite(n)&&n>=0?n:null};
+
+/* ---------- guardar: navegador + base de datos ---------- */
+let db=null,uid=null;
+function saveLocal(){try{localStorage.setItem('sat-obs-v1',JSON.stringify(S))}catch(e){}}
+const pend=new Set();let tmr;
+function save(...docs){saveLocal();docs.forEach(d=>pend.add(d));clearTimeout(tmr);tmr=setTimeout(flush,600)}
+async function flush(){
+ if(!db||!uid)return;
+ const list=[...pend];pend.clear();
+ for(const d of list){
+  try{
+   const ref=db.doc('data/users/'+uid+'/'+d);
+   if(d==='perfil')await ref.set({perfil:S.perfil,ajustes:S.ajustes,tipos:S.tipos,contactos:S.contactos});
+   else{const m=d.slice(2);const regs={};for(const k in S.regs)if(k.startsWith(m))regs[k]=S.regs[k];await ref.set({regs,checks:S.checks[m]||{}})}
+  }catch(e){pend.add(d)}
+ }
+ $('syncMsg').textContent=pend.size?'Sin conexión: sus datos quedan en este teléfono y se guardarán después.':'Sus datos están guardados en su cuenta.';
+}
+
+/* ---------- voz, vibración y avisos ---------- */
+let tts=null;
+function speak(t,force){
+ if(!S.ajustes.voz&&!force)return;
+ try{
+  if(window.speechSynthesis){
+   speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-GT';u.rate=S.ajustes.rate;
+   const v=speechSynthesis.getVoices().find(v=>/^es/i.test(v.lang));if(v)u.voice=v;
+   speechSynthesis.speak(u);return;
+  }
+  if(tts)tts.speak(t,{language:'es',rate:Math.min(1.4,Math.max(.7,S.ajustes.rate))}).catch(()=>{});
+ }catch(e){}
+}
+function stopSpeak(){try{speechSynthesis?.cancel();tts?.stop()}catch(e){}}
+function vib(p){if(S.ajustes.vib)try{navigator.vibrate?.(p)}catch(e){}}
+let tt;
+function notify(text,kind='ok'){
+ const t=$('toast');t.className='on '+kind;t.textContent=(kind==='ok'?'✓ ':kind==='bad'?'✕ ':'')+text;
+ clearTimeout(tt);tt=setTimeout(()=>t.className='',4500);
+ vib(kind==='ok'?[90]:kind==='bad'?[200,100,200]:[60]);speak(text);
+}
+function alarm(text){
+ $('flP').textContent=text;$('flash').classList.add('on');$('flX').focus();
+ vib([600,250,600,250,600]);speak('Atención. '+text+' Avise ahora.',true);
+}
+$('flX').onclick=()=>{$('flash').classList.remove('on');stopSpeak()};
+$('flGo').onclick=()=>{$('flash').classList.remove('on');location.hash='avisar'};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('flash').classList.contains('on'))$('flX').click()});
+
+/* ---------- apariencia ---------- */
+function applyLook(){
+ document.documentElement.style.setProperty('--fs',S.ajustes.fs);
+ document.documentElement.classList.toggle('hc',S.ajustes.hc);
+ $('bHc').setAttribute('aria-pressed',S.ajustes.hc);
+}
+$('bPlus').onclick=()=>{S.ajustes.fs=Math.min(2,num(S.ajustes.fs+.1));applyLook();save('perfil');$('pSize').value=S.ajustes.fs;notify('Letra más grande','info')};
+$('bMinus').onclick=()=>{S.ajustes.fs=Math.max(1,num(S.ajustes.fs-.1));applyLook();save('perfil');$('pSize').value=S.ajustes.fs;notify('Letra más pequeña','info')};
+$('bHc').onclick=()=>{S.ajustes.hc=!S.ajustes.hc;applyLook();save('perfil');renderOpts();notify(S.ajustes.hc?'Alto contraste encendido':'Alto contraste apagado','info')};
+$('bRead').onclick=()=>{
+ const sec=document.querySelector('main section:not([hidden])');
+ const txt=[...sec.querySelectorAll('h1,h2,h3,p,li,label,.stat,.readout,summary,button:not(.bar):not([data-d]),.bar')].filter(e=>e.offsetParent).map(e=>e.getAttribute('aria-label')||e.innerText).join('. ');
+ speak(txt.replace(/\s+/g,' ').slice(0,4000),true);
+};
+
+/* ---------- navegación ---------- */
+$('tabs').innerHTML=VIEWS.map(([id,n,k])=>`<button type="button" data-v="${id}">${svgI(k)}${n}</button>`).join('');
+$('homeTiles').innerHTML=VIEWS.slice(1).map(([id,n,k])=>`<a class="btn tile" href="#${id}">${pic(k)}${n}</a>`).join('');
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.v};
+let view='inicio';
+function route(first){
+ const h=location.hash.slice(1);view=VIEWS.some(v=>v[0]===h)?h:'inicio';
+ VIEWS.forEach(([id])=>$(id).hidden=id!==view);
+ document.querySelectorAll('#tabs button').forEach(b=>b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ R[view]?.();
+ if(!first){const h1=$('h-'+view);h1?.focus();scrollTo(0,0);if(S.ajustes.auto)speak(h1.innerText)}
+}
+addEventListener('hashchange',()=>route());
+
+/* "Leer lo que toco" */
+document.addEventListener('focusin',e=>{
+ if(!S.ajustes.toque)return;const el=e.target.closest('button,a,input,select,textarea,summary');if(!el)return;
+ const lab=el.getAttribute('aria-label')||el.labels?.[0]?.innerText||el.innerText||el.placeholder||'';
+ speak(lab+(el.value&&el.tagName!=='BUTTON'?'. '+el.value:''),true);
+});
+
+/* ---------- INICIO ---------- */
+function rInicio(){
+ $('hiName').textContent=S.perfil.nombre?', '+S.perfil.nombre:'';
+ const r=S.regs[today()];
+ $('todayState').textContent=r?`Hoy ya anotó ${show(r.mm)} milímetros.`:'Todavía no ha anotado la lluvia de hoy.';
+}
+
+/* ---------- ANOTAR ---------- */
+let v=0,tipo=0;
+function setV(x,from){
+ v=Math.max(0,Math.min(500,num(x)));$('vOut').textContent=show(v);
+ if(from!=='input')$('fMm').value=v?show(v):'';
+ drawTube();sumMsg();
+}
+function sumMsg(){const b=parse($('fMm2').value);$('sumOut').textContent=b?`${show(v)} + ${show(b)} = ${show(v+b)} mm de lluvia`:''}
+function total(){const b=parse($('fMm2').value)||0;return num(v+b)}
+function drawTube(){
+ const tot=total(),inT=Math.min(tot,25),extra=Math.max(0,tot-25);
+ const top=30,bot=330,h=bot-top,lv=bot-h*inT/25;
+ let s=`<rect x="70" y="${top}" width="70" height="${h}" rx="8" fill="var(--soft)" stroke="currentColor" stroke-width="4"/>`;
+ s+=`<rect x="74" y="${lv}" width="62" height="${bot-lv-4}" rx="4" fill="var(--water)"/>`;
+ for(let m=0;m<=25;m++){const y=bot-h*m/25;const L=m%5===0;s+=`<path d="M70 ${y}h${L?24:12}" stroke="currentColor" stroke-width="${L?3:1.5}"/>`;if(L)s+=`<text class="lab" x="62" y="${y+5}" text-anchor="end">${m}</text>`}
+ s+=`<path d="M140 ${lv}h20" stroke="var(--acc)" stroke-width="5"/><text class="lab" x="164" y="${lv+6}" style="font-size:22px">${show(inT)}</text>`;
+ if(extra)s+=`<text class="lab" x="105" y="372" text-anchor="middle" style="font-size:17px">+ ${show(extra)} mm en el vaso</text>`;
+ else s+=`<text class="lab" x="105" y="372" text-anchor="middle">milímetros</text>`;
+ $('tube').innerHTML=s;
+ $('tube').setAttribute('aria-label',`Probeta con ${show(tot)} milímetros`+(extra?', la probeta está llena y hay agua en el vaso':''));
+}
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{setV(v+ +b.dataset.d);vib([30]);if(S.ajustes.voz)speak(show(v)+' milímetros')});
+$('fMm').oninput=()=>{const n=parse($('fMm').value);if(n!==null)setV(n,'input');else if(!$('fMm').value.trim())setV(0,'input')};
+$('fMm2').oninput=()=>{drawTube();sumMsg()};
+function renderTypes(){
+ $('types').innerHTML=S.tipos.map((n,i)=>`<button type="button" data-t="${i+1}" aria-pressed="${tipo===i+1}">${pic('t'+(i+1))}<span>${i+1}. ${esc(n)}</span></button>`).join('');
+}
+$('types').onclick=e=>{const b=e.target.closest('button');if(!b)return;tipo=+b.dataset.t;renderTypes();vib([30]);speak('Tipo '+tipo+', '+S.tipos[tipo-1]);$('types').querySelector(`[data-t="${tipo}"]`).focus()};
+function loadDay(){
+ const d=$('fDate').value||today();const r=S.regs[d];
+ $('fMm2').value='';$('dSum').open=false;
+ setV(r?r.mm:0);tipo=r?r.tipo||0:0;renderTypes();
+ $('bDel').disabled=!r;
+}
+$('fDate').onchange=loadDay;
+function saveDay(mm){
+ const d=$('fDate').value;if(!d){notify('Elija el día primero','bad');return}
+ if(d>today()){notify('Ese día todavía no ha llegado','bad');return}
+ const t=tipo||(mm===0?1:0);
+ S.regs[d]={mm,tipo:t,t:Date.now()};save('m-'+d.slice(0,7));
+ $('bDel').disabled=false;
+ const msg=`Anotado: ${show(mm)} milímetros el ${fmtDate(d)}.`;
+ if(mm>=S.perfil.umbral)alarm(`Se anotaron ${show(mm)} milímetros el ${fmtDate(d)}. Llueve mucho.`);
+ else notify(msg+(t?'':' Puede elegir el tipo de lluvia.'));
+}
+$('bSave').onclick=()=>{const m=total();setV(m);$('fMm2').value='';saveDay(m)};
+$('bZero').onclick=()=>{setV(0);$('fMm2').value='';tipo=1;renderTypes();saveDay(0)};
+$('bDel').onclick=()=>{const d=$('fDate').value;if(!S.regs[d])return;delete S.regs[d];save('m-'+d.slice(0,7));loadDay();notify('Se borró el '+fmtDate(d),'info')};
+function rAnotar(){if(!$('fDate').value){$('fDate').value=today();$('fDate').max=today()}loadDay()}
+
+/* dictado */
+const W={cero:0,un:1,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciséis:16,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,veintiuno:21,veintiún:21,veintidós:22,veintidos:22,veintitrés:23,veintitres:23,veinticuatro:24,veinticinco:25,veintiséis:26,veintiseis:26,veintisiete:27,veintiocho:28,veintinueve:29,treinta:30,cuarenta:40,cincuenta:50,sesenta:60,setenta:70,ochenta:80,noventa:90,cien:100,ciento:100,doscientos:200};
+function words(t){
+ t=t.toLowerCase().replace(/milímetros?|milimetros?|mm/g,' ');
+ const m=t.match(/\d+(?:[.,]\d+)?/);if(m)return parse(m[0]);
+ let parts=t.split(/\s+(?:punto|coma|con)\s+/);let a=0,b=null,f=false;
+ const sum=s=>{let n=0,ok=false;for(const w of s.split(/[\s-]+/)){if(w in W){n+=W[w];ok=true}}return ok?n:null};
+ a=sum(parts[0]);if(parts[1])b=sum(parts[1]);if(/y medio/.test(t)){f=true}
+ if(a===null)return null;return num(a+(b!==null?b/(b<10?10:100):0)+(f?.5:0));
+}
+(async()=>{
+ const d=await window.claude?.use?.('dictation');if(!d)return;
+ const b=$('bMic');b.hidden=false;let on=false;
+ d.onPartial(({text})=>$('micMsg').textContent='Escuchando: '+text);
+ d.onFinal(({text})=>{const n=words(text);if(n!==null){setV(n);notify('Escuché '+show(n)+' milímetros','info')}else $('micMsg').textContent='No entendí un número. Diga por ejemplo: doce punto cinco.'});
+ d.onState(({state})=>{on=state==='listening';b.querySelector('span').textContent=on?'Detener':'Decir el número';if(!on)$('micMsg').textContent=''});
+ b.onclick=()=>{if(on){d.stop().catch(()=>{});return}stopSpeak();d.start().catch(e=>{$('micMsg').textContent=e?.code==='not_granted'?'El micrófono no tiene permiso. Escriba el número.':'No se pudo usar el micrófono.'})};
+})();
+
+/* ---------- CUADERNO ---------- */
+let mCur=today().slice(0,7);
+const shift=(ym,k)=>{let [y,m]=ym.split('-').map(Number);m+=k;while(m<1){m+=12;y--}while(m>12){m-=12;y++}return y+'-'+pad(m)};
+function monthRows(ym){
+ const [y,m]=ym.split('-').map(Number);const n=new Date(y,m,0).getDate();
+ return Array.from({length:n},(_,i)=>{const d=ym+'-'+pad(i+1);return{d,dia:i+1,r:S.regs[d]}});
+}
+function rCuaderno(){
+ const [y,m]=mCur.split('-').map(Number);
+ $('mName').textContent=MES[m-1][0].toUpperCase()+MES[m-1].slice(1)+' '+y;
+ $('mNext').disabled=mCur>=today().slice(0,7);
+ $('mWho').textContent=[S.perfil.nombre&&'Observador: '+S.perfil.nombre,S.perfil.comunidad&&'Comunidad: '+S.perfil.comunidad].filter(Boolean).join(' · ')||'Escriba su nombre y comunidad en Ajustes.';
+ const rows=monthRows(mCur);const withR=rows.filter(x=>x.r);
+ const tot=num(withR.reduce((a,x)=>a+x.r.mm,0));const wet=withR.filter(x=>x.r.mm>0);
+ const mx=withR.reduce((a,x)=>!a||x.r.mm>a.r.mm?x:a,null);
+ $('sTot').textContent=show(tot);$('sDays').textContent=wet.length;$('sOf').textContent=`de ${withR.length} días anotados`;
+ $('sMax').textContent=mx&&mx.r.mm>0?show(mx.r.mm):'—';$('sMaxD').textContent=mx&&mx.r.mm>0?'mm, día '+mx.dia:'';
+ const top=Math.max(25,...withR.map(x=>x.r.mm));const tdy=today();
+ $('bars').innerHTML=rows.map(x=>{
+  const fut=x.d>tdy;const mm=x.r?.mm;const big=x.r&&mm>=S.perfil.umbral;
+  const tl=x.r?.tipo?S.tipos[x.r.tipo-1]:'';
+  const lab=`Día ${x.dia}: `+(x.r?`${show(mm)} milímetros${tl?', '+tl:''}`:fut?'todavía no llega':'sin anotar');
+  return `<button type="button" class="bar${big?' big':''}${x.r?'':' none'}" data-d="${x.d}" ${fut?'disabled':''} aria-label="${esc(lab)}"><span>Día ${x.dia}</span><span class="t" style="width:${x.r?Math.max(1,mm/top*100):0}%"></span><span class="n">${x.r?show(mm)+' mm':fut?'':'—'}</span></button>`;
+ }).join('');
+}
+$('bars').onclick=e=>{const b=e.target.closest('button[data-d]');if(!b)return;$('fDate').value=b.dataset.d;location.hash='anotar'};
+$('mPrev').onclick=()=>{mCur=shift(mCur,-1);rCuaderno();speak($('mName').textContent)};
+$('mNext').onclick=()=>{mCur=shift(mCur,1);rCuaderno();speak($('mName').textContent)};
+$('bSay').onclick=()=>{
+ const rows=monthRows(mCur).filter(x=>x.r);
+ speak(`${$('mName').textContent}. Total ${$('sTot').textContent} milímetros. ${$('sDays').textContent} días con lluvia. `+rows.filter(x=>x.r.mm>0).map(x=>`Día ${x.dia}, ${show(x.r.mm)}`).join('. '),true);
+};
+function csv(){
+ const rows=monthRows(mCur);
+ return ['Día,Lluvia (mm),Tipo de lluvia',...rows.map(x=>`${x.dia},${x.r?x.r.mm:''},${x.r?.tipo?x.r.tipo+' '+S.tipos[x.r.tipo-1]:''}`),`Total,${$('sTot').textContent.replace(',','.')},`].join('\n');
+}
+$('bCopy').onclick=async()=>{try{await navigator.clipboard.writeText(csv());notify('Tabla copiada. Péguela en Excel o en un mensaje.')}catch(e){notify('No se pudo copiar','bad')}};
+(async()=>{const dl=await window.claude?.use?.('downloads');if(!dl)return;$('bDown').hidden=false;
+ $('bDown').onclick=()=>dl.save({filename:`lluvia-${mCur}.csv`,data:'\ufeff'+csv()}).then(()=>notify('Archivo descargado')).catch(()=>{})})();
+
+/* ---------- APRENDER ---------- */
+const L=[
+ {t:'¿Para qué sirve el pluviómetro?',b:['El pluviómetro mide cuánta lluvia cae en su comunidad.','La lluvia se mide en milímetros (mm).','1 milímetro de lluvia es 1 litro de agua en cada metro cuadrado.'],k:'Medir la lluvia nos ayuda a estar preparados.'},
+ {t:'Conozca su pluviómetro',b:['Embudo: dirige el agua hacia la probeta.','Probeta graduada: permite medir la lluvia. Mide hasta 25 milímetros.','Vaso protector: recoge y guarda el agua de lluvia.','Soporte: estructura fijada al poste donde va el pluviómetro.'],k:'Cada parte tiene una función.'},
+ {t:'Ubicación correcta',b:['Lugar abierto.','Lejos de árboles, techos y paredes.','Sobre una base o poste firme.','Bien nivelado.','No lo ponga cerca de techos, árboles o muros: tapan la lluvia o le echan más agua.'],k:'Un buen lugar da una buena medida.'},
+ {t:'Cómo leer la lluvia',b:['Todos los días a las 7 de la mañana.','Saque la probeta del vaso protector.','Mire a la altura de los ojos.','Lea el número donde llega el agua. Ese número es la lluvia del día.','Si hay agua también en el vaso: anote lo de la probeta, vacíela, llénela con el agua del vaso y lea otra vez. Sume las dos. Ejemplo: 25 más 10 son 35 milímetros.'],k:'Lea la lluvia a la misma hora cada día.',practice:true,strip:[['clock','1. A las 7 de la mañana'],['out','2. Saque la probeta'],['l4','3. Mire a la altura de los ojos'],['read','4. Lea el número']]},
+ {t:'Cómo anotar',b:['Anote el número en la hoja del mes o en esta app.','Si no llovió, anote 0.','Elija el tipo de lluvia.','Si llueve mucho, avise de inmediato.'],k:'Un dato anotado puede ayudar a proteger a la comunidad.'},
+ {t:'Cómo vaciar y limpiar',b:['Después de anotar, vacíe la probeta y el vaso protector.','Quite hojas, tierra e insectos del embudo.','Lave las piezas con agua limpia y vuelva a armar el pluviómetro.'],k:'Mantenerlo limpio ayuda a medir bien la lluvia.'},
+ {t:'Revisión cada mes',b:['Revise que esté derecho.','Revise que funcione bien.','Revise que los números se lean bien.'],k:'Revise el pluviómetro una vez al mes.',check:true},
+ {t:'Revise si está dañado',b:['Rajaduras.','Hoyos.','Probeta quebrada.','Soporte flojo.','No lo pegue. Avise.'],k:'Avisar pronto ayuda a reparar o reponer el equipo.'},
+ {t:'Reposición y garantía',b:['Si una pieza se rompe, avise.','Guarde las piezas rotas para facilitar la reposición.'],k:'Avise y guarde las piezas.'},
+ {t:'Su seguridad',b:['No salga con rayos.','No cruce ríos crecidos.'],k:'Su vida es lo más importante.'},
+ {t:'Calendario de cuidados',b:['Cada día: vaciar y anotar.','Cada semana: revisar si está dañado.','Cada mes: limpiar y revisar.','Cada 3 meses: revisar todo el equipo.','Antes de las lluvias, en abril: preparar el equipo.','Después de las lluvias, en noviembre: revisar y guardar.'],k:'Un calendario ayuda a no olvidar los cuidados.'},
+ {t:'¿Cuándo pedir ayuda?',b:['El pluviómetro está roto o rajado.','Se cayó o está torcido.','Se perdió o se mojó la hoja de anotar.','No puede ir a leer el pluviómetro.','Llueve muy fuerte o el río crece: avise ya.'],k:'Pida ayuda. No lo repare usted solo.',avisar:true}
+];
+const MCHK=['El pluviómetro está derecho y firme.','Los números de la probeta se leen bien.','No tiene rajaduras ni hoyos.','El embudo y la probeta están limpios.','No hay ramas ni techos nuevos cerca.','La hoja de registro está al día.'];
+let li=-1;
+$('lessons').innerHTML=L.map((l,i)=>`<button type="button" class="tile" data-l="${i}">${pic('l'+(i+1))}<span class="muted">Lección ${i+1}</span>${esc(l.t)}</button>`).join('');
+$('lessons').onclick=e=>{const b=e.target.closest('[data-l]');if(b)openL(+b.dataset.l)};
+function checklist(key,items,id){
+ const m=today().slice(0,7);const c=(S.checks[m]||={})[key]||=[];
+ return `<ul class="list" data-ck="${key}">${items.map((t,i)=>`<li><button type="button" class="chk" data-i="${i}" aria-pressed="${!!c[i]}"><span class="box" aria-hidden="true">${c[i]?'✓':''}</span>${esc(t)}</button></li>`).join('')}</ul>`;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.chk');if(!b)return;const ul=b.closest('[data-ck]');const m=today().slice(0,7);
+ const c=((S.checks[m]||={})[ul.dataset.ck]||=[]);const i=+b.dataset.i;c[i]=!c[i];
+ b.setAttribute('aria-pressed',!!c[i]);b.querySelector('.box').textContent=c[i]?'✓':'';
+ save('m-'+m);vib([40]);speak((c[i]?'Marcado: ':'Sin marcar: ')+b.innerText);
+ const all=[...ul.querySelectorAll('.chk')].every(x=>x.getAttribute('aria-pressed')==='true');if(all&&c[i])notify('Lista completa. ¡Bien hecho!');
+});
+function openL(i){
+ li=i;const l=L[i];$('lIndex').hidden=true;$('lView').hidden=false;
+ $('lNum').textContent=`Lección ${i+1} de ${L.length}`;$('lTitle').textContent=l.t;
+ let h=(i===1?`<div style="text-align:center">${GAUGE_LAB}</div>`:pic('l'+(i+1),'pic lpic'))+(l.strip?`<div class="strip">${l.strip.map(([k,t])=>`<div>${pic(k)}${esc(t)}</div>`).join('')}</div>`:'')+`<ol class="big">${l.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="key">Mensaje clave: ${esc(l.k)}</div>`;
+ if(l.practice)h+=`<div class="card"><h3>Practique</h3><p>Mueva el agua y lea la probeta como lo haría a las 7 de la mañana.</p><label for="pr">Nivel del agua</label><input id="pr" type="range" min="0" max="25" step="0.5" value="10"><div class="row" style="align-items:center"><svg id="prT" viewBox="0 0 64 200" aria-hidden="true" style="max-width:90px;height:200px;flex:0 0 90px"></svg><p class="readout" style="font-size:3rem" aria-live="polite"><span id="prO">10</span> <small>mm</small></p></div></div>`;
+ if(l.check)h+=`<h3>Lista de revisión de este mes</h3>${checklist('mes',MCHK)}`;
+ if(l.avisar)h+=`<a class="btn pri" href="#avisar" style="width:100%;margin-top:1em">Ir a Avisar</a>`;
+ $('lBody').innerHTML=h;
+ const pr=$('pr');if(pr){const dr=()=>{const x=+pr.value,lv=186-170*x/25;let g=`<rect x="18" y="10" width="28" height="180" rx="5" fill="#fff" stroke="#0a1726" stroke-width="3"/><rect x="21" y="${lv}" width="22" height="${188-lv}" fill="#1f7ae0"/>`;for(let m=0;m<=25;m+=5)g+=`<path d="M18 ${186-170*m/25}h10" stroke="#0a1726" stroke-width="2"/>`;$('prT').innerHTML=g;$('prO').textContent=show(x)};dr();pr.oninput=()=>{dr();vib([15])}}
+ $('lPrev').disabled=i===0;$('lNext').disabled=i===L.length-1;
+ $('lTitle').focus();if(S.ajustes.auto)sayL();
+}
+function sayL(){const l=L[li];speak(l.t+'. '+l.b.join('. ')+'. Mensaje clave: '+l.k,true)}
+$('lSay').onclick=sayL;$('lPrev').onclick=()=>openL(li-1);$('lNext').onclick=()=>openL(li+1);
+$('lBack').onclick=()=>{li=-1;$('lIndex').hidden=false;$('lView').hidden=true;stopSpeak();$('h-aprender').focus()};
+
+/* ---------- TÉCNICO ---------- */
+const CK=[
+ ['ema-m','Visita mensual · Estación meteorológica (EMA)',['Datos llegan en tiempo real a la plataforma','Embudo y malla del colector limpios','Balancín se mueve libre','Abrigo de temperatura y humedad limpio','Cazoletas y veleta giran libres','Panel solar del ISS limpio y sin sombras','Rejillas del AirLink libres; luz de estado correcta','Datos descargados y respaldados','Baterías de la consola revisadas','Bitácora llenada']],
+ ['ema-t','Visita trimestral · EMA (además de la mensual)',['Prueba del colector con volumen conocido (214 ml ≈ 10 mm)','ISS nivelado','Veleta orientada al norte','Temperatura comparada con referencia','AirLink comparado con el ISS','Hora de la consola correcta','Batería CR123A del ISS revisada','Tornillos y abrazaderas del ISS firmes']],
+ ['rio','Visita mensual y trimestral · Estación de río',['Datos del nivel llegan y son coherentes','Cara del sensor limpia y haz despejado','Panel limpio y sin sombras','Voltaje de batería anotado','Caja seca, desecante cambiado','Antena y conectores firmes y sellados; saldo de SIM','Lente de la cámara limpio','(Trimestral) Sensor comparado con la regla: menos de 2 cm','(Trimestral) Estructura sin corrosión ni movimiento']],
+ ['lluvias','Antes y después de la época de lluvias',['Limpieza completa de todos los equipos','Cauce despejado y referencia del sensor revisada','Protección contra rayos y tierra física','Prueba de autonomía de batería','Plan de datos e internet pagados para la temporada','Respaldo de datos de la temporada','Revisión completa del AirLink antes de la época de quemas']]
+];
+const F=[
+ ['6.1 Sensor de nivel LIDAR (láser)','Mide desde arriba la distancia hasta el agua con luz láser y calcula el nivel del río. Es el dato principal para avisar de una crecida.',['Anotar la lectura de la plataforma y la hora.','Limpiar el lente con paño de microfibra, sin rayarlo.','Quitar ramas, telarañas o nidos del camino del láser.','Revisar con el nivel de burbuja que el sensor esté vertical.','Medir con la regla o con cinta y plomada.','Comparar con la plataforma en el mismo minuto.'],'La diferencia con la regla debe ser menor de 2 cm.','Trabajar desde el puente, nunca dentro del cauce. En pareja y con chaleco salvavidas. No trabajar con crecida. No abrir el sensor: anula la garantía.'],
+ ['6.2 Energía: panel solar, batería y controlador','Sin energía no hay datos ni alerta.',['Limpiar el panel temprano o al final de la tarde, con agua y paño suave.','Revisar que nada le haga sombra.','Revisar las luces del controlador.','Medir y anotar el voltaje de la batería.','Limpiar bornes sulfatados y poner grasa dieléctrica.','Medir la salida de los reguladores.'],'Batería de 12 V en reposo: 12.4 V o más. Cargando: entre 13.2 y 14.4 V.','Desconectar primero el panel y después la batería. Nunca juntar los bornes.'],
+ ['6.3 Transmisor de datos','Envía los datos a la plataforma por red celular.',['Ver la hora del último dato y la señal.','Revisar que la antena esté firme.','Revisar que el cable no esté pelado.','Conectores secos, apretados y sellados.','Confirmar el saldo de la SIM.'],'Después de la visita debe llegar un dato nuevo en el intervalo programado.','No trabajar en la antena con tormenta eléctrica.'],
+ ['6.4 Cámara','Envía imágenes del río para confirmar lo que mide el sensor.',['Limpiar el lente con paño húmedo.','Revisar que la imagen muestre la regla y el cauce.','Revisar en la plataforma que la imagen se vea nítida.'],'La regla limnimétrica debe leerse en la imagen.','No inclinarse sobre el cauce.'],
+ ['6.5 Caja de protección y cableado','Protege el registrador y las conexiones de lluvia, polvo y animales.',['Abrir con cuidado y revisar si hay animales.','Revisar humedad y cambiar el desecante.','Revisar cables amarrados y etiquetados.','Cerrar y comprobar el sello.'],'La caja queda seca, cerrada y con todas las entradas selladas.','Revisar si hay insectos o animales antes de meter la mano.'],
+ ['6.6 Estructura de anclaje','Sostiene sensor, panel y caja, también durante una crecida.',['Empujar la estructura para ver si se mueve.','Apretar tornillos.','Pintar el óxido con anticorrosivo.','Revisar si la base tiene tierra lavada o grietas.'],'La estructura no se mueve y el sensor queda vertical.','Si la base está socavada: no subir y reportar a la UGR.'],
+ ['7.1 Consola y transmisión en tiempo real (EMA)','Recibe los datos del ISS, los muestra, los guarda y los publica en Weather Underground (ICAMOT2).',['Revisar que la pantalla muestre datos actuales.','Revisar el indicador de recepción.','Descargar y guardar los datos en dos lugares.','Revisar la hora.','Revisar el data logger USB, WeatherLink y Cumulus.','Esperar un dato nuevo en Weather Underground.'],'Los datos de la plataforma coinciden con la consola.','No abrir la consola con las manos mojadas.'],
+ ['7.2 Conjunto integrado de sensores (ISS)','Mide lluvia, temperatura, humedad y viento. El colector de lluvia es lo más importante para el SAT.',['Quitar el embudo girándolo con cuidado.','Sacar hojas, insectos y tierra; lavar con agua.','Limpiar el balancín sin doblarlo.','Revisar que esté nivelado.','Limpiar el abrigo sin mojar el sensor.','Girar cazoletas y veleta con la mano.','Volver a colocar el embudo.'],'Prueba trimestral: 214 ml en 30 minutos o más debe marcar 10 mm, con menos de 5 % de diferencia.','No subir con viento fuerte.'],
+ ['7.3 Monitor de calidad del aire AirLink','Mide humo y polvo (PM1, PM2.5, PM10), temperatura y humedad.',['Desconectar el cable USB.','Limpiar la carcasa con paño apenas húmedo.','Quitar telarañas de las rejillas con brocha suave.','Revisar que cuelgue con las entradas hacia abajo, bajo techo.','Reconectar y esperar la luz de estado.','Revisar en la aplicación que lleguen datos.'],'Temperatura y humedad parecidas al ISS: menos de 2 °C y 10 %.','Nunca usar agua ni aire a presión en las entradas.']
+];
+function rTecnico(){
+ $('tChecks').innerHTML=CK.map(([k,t,it])=>`<details><summary>${esc(t)}</summary><div>${checklist(k,it)}</div></details>`).join('');
+ $('tFichas').innerHTML=F.map(([t,p,s,v,seg],i)=>`<details><summary>${pic('f'+(i+1))}${esc(t)}</summary><div><p><b>¿Para qué sirve?</b> ${esc(p)}</p><div class="key" style="border-color:var(--bad)">Seguridad: ${esc(seg)}</div><h3>Paso a paso</h3><ol class="big">${s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p><b>Verificación:</b> ${esc(v)}</p><button type="button" data-f="${i}">Escuchar esta ficha</button></div></details>`).join('')+
+ `<details><summary>Ruta para reportar una falla</summary><div><ol class="big"><li>Técnico o encargado local: sigue los pasos y anota la falla en la bitácora.</li><li>UGR municipal: revisa la bitácora y coordina la visita técnica.</li><li>COLRED: se le informa de inmediato si la falla afecta las alertas.</li><li>Proveedor o distribuidor: repara o cambia el equipo con la evidencia de mantenimiento.</li></ol><p>Sin bitácora, el proveedor puede negar la garantía.</p></div></details>`;
+}
+$('tFichas').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const [t,p,s,v,seg]=F[+b.dataset.f];speak(`${t}. ${p} Seguridad: ${seg} Paso a paso: ${s.join(' ')} Verificación: ${v}`,true)};
+
+/* ---------- AVISAR ---------- */
+const WHAT=['Llueve muy fuerte','El río está creciendo','El pluviómetro está roto','No puedo leer el pluviómetro'];
+let what=0;
+$('what').innerHTML=WHAT.map((w,i)=>`<button type="button" data-w="${i}" aria-pressed="false">${pic(['t6','river','l8','cant'][i])}${esc(w)}</button>`).join('');
+function msg(){
+ const p=S.perfil;const r=S.regs[today()];
+ return `Aviso del observador de lluvia. Soy ${p.nombre||'(mi nombre)'}, de la comunidad ${p.comunidad||'(mi comunidad)'}. Qué pasó: ${WHAT[what]}.`+(r?` Lluvia de hoy: ${show(r.mm)} mm.`:'');
+}
+function setMsg(){$('fMsg').value=msg();$('aWa').href='https://wa.me/?text='+encodeURIComponent($('fMsg').value);$('what').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===what))}
+$('what').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;what=+b.dataset.w;setMsg();speak(WHAT[what])};
+$('fMsg').oninput=()=>$('aWa').href='https://wa.me/?text='+encodeURIComponent($('fMsg').value);
+$('bMsgCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('fMsg').value);notify('Mensaje copiado. Péguelo en un mensaje de texto o WhatsApp.')}catch(e){notify('No se pudo copiar','bad')}};
+const CT=[['colred','COLRED de su comunidad'],['ugr','UGR de la Municipalidad'],['red','Coordinador de la red de observadores']];
+$('contacts').innerHTML=CT.map(([k,n])=>`<div class="card"><label for="c-${k}">${n} (teléfono)</label><input id="c-${k}" inputmode="tel" autocomplete="off"><a class="btn pri" id="a-${k}" style="width:100%;margin-top:.6em">Llamar</a><p class="muted" id="t-${k}"></p></div>`).join('');
+function syncCt(){CT.forEach(([k])=>{const n=S.contactos[k];$('c-'+k).value=n;const a=$('a-'+k);a.hidden=!n;a.href='tel:'+n.replace(/[^\d+]/g,'');$('t-'+k).textContent=n?'Número: '+n:'Escriba el número para poder llamar.'})}
+CT.forEach(([k])=>$('c-'+k).onchange=()=>{S.contactos[k]=$('c-'+k).value.trim();save('perfil');syncCt();notify('Contacto guardado')});
+function rAvisar(){setMsg();syncCt()}
+
+/* ---------- AJUSTES ---------- */
+const OPT=[['voz','Hablar cuando guardo o toco botones'],['auto','Leer el título de cada pantalla al entrar'],['toque','Leer en voz alta lo que toco (para quien no usa TalkBack)'],['vib','Vibrar al guardar y en las alertas'],['hc','Alto contraste: letras amarillas sobre negro']];
+function renderOpts(){$('opts').innerHTML=OPT.map(([k,n])=>`<li><button type="button" class="chk" data-o="${k}" aria-pressed="${!!S.ajustes[k]}"><span class="box" aria-hidden="true">${S.ajustes[k]?'✓':''}</span>${n}</button></li>`).join('')}
+$('opts').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;e.stopPropagation();const k=b.dataset.o;S.ajustes[k]=!S.ajustes[k];applyLook();save('perfil');renderOpts();$('opts').querySelector(`[data-o="${k}"]`).focus();notify((S.ajustes[k]?'Encendido: ':'Apagado: ')+OPT.find(o=>o[0]===k)[1],'info')};
+function renderTipoEdit(){$('tipoEdit').innerHTML=S.tipos.map((t,i)=>`<label for="tp${i}">Tipo ${i+1}</label><input id="tp${i}" value="${esc(t)}">`).join('');
+ S.tipos.forEach((_,i)=>$('tp'+i).onchange=()=>{S.tipos[i]=$('tp'+i).value.trim()||DEF.tipos[i];save('perfil');renderTypes()})}
+function rAjustes(){
+ $('pNombre').value=S.perfil.nombre;$('pCom').value=S.perfil.comunidad;$('pUmb').value=show(S.perfil.umbral);
+ $('pSize').value=S.ajustes.fs;$('pRate').value=S.ajustes.rate;renderOpts();renderTipoEdit();
+}
+$('pNombre').onchange=()=>{S.perfil.nombre=$('pNombre').value.trim();save('perfil');notify('Nombre guardado')};
+$('pCom').onchange=()=>{S.perfil.comunidad=$('pCom').value.trim();save('perfil');notify('Comunidad guardada')};
+$('pUmb').onchange=()=>{const n=parse($('pUmb').value);if(n){S.perfil.umbral=n;save('perfil');notify('Alerta desde '+show(n)+' milímetros')}else{$('pUmb').value=show(S.perfil.umbral);notify('Escriba un número','bad')}};
+$('pSize').oninput=()=>{S.ajustes.fs=+$('pSize').value;applyLook();save('perfil')};
+$('pRate').onchange=()=>{S.ajustes.rate=+$('pRate').value;save('perfil');speak('Así suena la voz',true)};
+$('bTest').onclick=()=>{vib([90,80,90]);speak('Hola. Esta es la voz de la aplicación.',true);notify('Prueba de aviso: si ve este cuadro, los avisos funcionan.','info')};
+
+const R={inicio:rInicio,anotar:rAnotar,cuaderno:rCuaderno,tecnico:rTecnico,avisar:rAvisar,ajustes:rAjustes};
+
+/* ---------- arranque ---------- */
+$('scene').innerHTML=SCENE;applyLook();renderTypes();route(true);
+addEventListener('claude:export',e=>e.detail.setRows('#bars',monthRows(mCur).map(x=>({'Día':String(x.dia),'Lluvia (mm)':x.r?show(x.r.mm):'','Tipo':x.r?.tipo?S.tipos[x.r.tipo-1]:''}))));
+
+(async()=>{
+ try{tts=await window.claude?.use?.('tts')}catch(e){}
+ try{
+  const [d,u]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);
+  if(!d||!u){$('syncMsg').textContent='Sus datos se guardan solo en este teléfono.';return}
+  uid=await u.id();db=d;
+  const to=setTimeout(()=>$('syncMsg').textContent='Sin conexión: sus datos quedan en este teléfono.',10000);
+  const snap=await db.collection('data/users/'+uid).get();clearTimeout(to);
+  if(snap.metadata?.fromCache&&!snap.docs.length)return;
+  let changed=false;
+  for(const doc of snap.docs){
+   const x=doc.data();
+   if(doc.id==='perfil'){for(const k of ['perfil','ajustes','contactos'])S[k]=Object.assign(S[k],x[k]||{});if(x.tipos)S.tipos=[...x.tipos];changed=true}
+   else if(doc.id.startsWith('m-')){
+    const m=doc.id.slice(2);
+    for(const [k,r] of Object.entries(x.regs||{}))if(!S.regs[k]||(r.t||0)>=(S.regs[k].t||0))S.regs[k]={...r};
+    if(x.checks)S.checks[m]=Object.assign(JSON.parse(JSON.stringify(x.checks)),S.checks[m]||{});
+    changed=true;
+   }
+  }
+  // subir lo que estaba solo en este teléfono
+  const months=new Set(Object.keys(S.regs).map(k=>k.slice(0,7)).concat(Object.keys(S.checks)));
+  const have=new Set(snap.docs.map(x=>x.id));
+  if(!have.has('perfil'))pend.add('perfil');months.forEach(m=>pend.add('m-'+m));
+  if(changed){saveLocal();applyLook();R[view]?.();if(view==='anotar')loadDay()}
+  flush();
+ }catch(e){$('syncMsg').textContent='Sus datos se guardan en este teléfono.'}
+})();
+
+const h=window.claude?.hot;
+h?.snapshot?.(()=>({view,date:$('fDate').value,v,tipo,mCur}));
+h?.ready?.(d=>{if(!d)return;if(d.mCur)mCur=d.mCur;if(d.date){$('fDate').value=d.date;}if(d.view==='anotar'&&location.hash.slice(1)==='anotar'){rAnotar();if(d.v!=null)setV(d.v);tipo=d.tipo||0;renderTypes()}else R[view]?.()});
+}
+</script>
+</body>
+</html>
