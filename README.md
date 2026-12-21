@@ -9,7 +9,7 @@ Se basa en tres materiales de la Asociación Rompiendo Límites y CBM:
 
 ## Qué hace
 - **Anotar:** probeta dibujada que se llena al anotar, botones grandes (+1, +0.1), suma del agua del vaso protector y 6 tipos de lluvia con pictogramas.
-- **Cuaderno:** gráfica de barras por día, total del mes, días con lluvia y día más lluvioso. Se puede copiar como tabla.
+- **Cuaderno:** la hoja del mes igual a la del cuaderno impreso (tabla de días, gráfica de precipitación, leyenda de los 8 tipos y resumen del mes), que se llena sola. Se puede descargar como imagen o imprimir, y tiene una vista en letra grande.
 - **Aprender:** 13 lecciones con las páginas ilustradas del manual comunitario (carpeta `img/`), pictogramas y lectura en voz alta.
 - **Técnico:** 9 fichas de mantenimiento y 4 listas de verificación.
 - **Avisar:** llamada a CONRED 119, contactos de COLRED, UGR y red de observadores, y un mensaje listo para WhatsApp o mensaje de texto.

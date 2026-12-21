@@ -105,6 +105,14 @@ summary{display:flex;align-items:center;gap:.7em}summary .pic{width:52px;height:
 .man{margin:0 0 1em}.mz{overflow:auto;border:3px solid var(--line);border-radius:14px;max-height:85vh;background:#fff}
 .mz img{width:100%;display:block}.mz.big img{width:220%;max-width:none}
 .cover{width:100%;max-height:460px;object-fit:contain;border-radius:16px;display:block;background:#fff}
+.cbanner img{width:100%;max-height:260px;object-fit:cover;object-position:center 30%;border-radius:18px;display:block;margin-bottom:1em}
+.sheetwrap{background:#fff;border:3px solid var(--line);border-radius:14px;color:#0a1726}
+#sheet{display:block;width:100%;min-width:860px;height:auto}
+.sheetwrap.big #sheet{min-width:1700px}
+#sheet text{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
+#sheet .dc{cursor:pointer}#sheet .dc:hover rect,#sheet .dc:focus rect{fill:#fff3b0}
+#sheet .dc:focus{outline:none}#sheet .dc:focus rect{stroke:#ffb800;stroke-width:4}
+@media print{header.top,nav.tabs,#cuaderno>*:not(#sheetWrap){display:none!important}main{padding:0}#sheet{min-width:0}.sheetwrap{border:0}@page{size:landscape;margin:8mm}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%}th,td{border:2px solid var(--line);padding:.4em .6em;text-align:left}
@@ -190,6 +198,7 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
 </section>
 
 <section id="cuaderno" hidden aria-labelledby="h-cuaderno">
+  <div class="cbanner"><img src="img/cuaderno-portada.jpg" alt="Portada del Cuaderno del Observador Climático Comunitario, Camotán, Chiquimula"></div>
   <h1 id="h-cuaderno" tabindex="-1">Cuaderno del observador</h1>
   <div class="row" style="margin-bottom:1em">
     <button id="mPrev" type="button" aria-label="Mes anterior">◀ Anterior</button>
@@ -197,6 +206,14 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
     <button id="mNext" type="button" aria-label="Mes siguiente">Siguiente ▶</button>
   </div>
   <p class="muted" id="mWho"></p>
+  <p class="muted">La hoja del mes se llena sola con lo que anota. Toque un día de la tabla para anotarlo o corregirlo.</p>
+  <div class="sheetwrap scroll" id="sheetWrap"><svg id="sheet" viewBox="0 0 1400 860" role="img" aria-labelledby="sheetLab"><title id="sheetLab">Hoja del mes</title></svg></div>
+  <div class="row" style="margin-top:.8em">
+    <button id="bSheetBig" type="button" aria-pressed="false">Ver la hoja más grande</button>
+    <button id="bPng" type="button" class="pri">Descargar la hoja (imagen)</button>
+    <button id="bPrint" type="button" hidden>Imprimir la hoja</button>
+  </div>
+  <h2 style="margin-top:1.2em">Resumen en letra grande</h2>
   <div class="cards">
     <div class="card"><div class="muted">Total del mes</div><div class="stat" id="sTot">0</div><div>milímetros</div></div>
     <div class="card"><div class="muted">Días con lluvia</div><div class="stat" id="sDays">0</div><div id="sOf"></div></div>
@@ -210,7 +227,7 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
     <button id="bCopy" type="button">Copiar la tabla</button>
     <button id="bDown" type="button" hidden>Descargar (Excel CSV)</button>
   </div>
-  <h2 style="margin-top:1.2em">Lluvia de cada día</h2>
+  <h2 style="margin-top:1.2em">Lluvia de cada día, en lista</h2>
   <p class="muted">Toque un día para anotarlo o corregirlo. En rojo, los días con mucha lluvia.</p>
   <div class="bars" id="bars"></div>
 </section>
@@ -606,6 +623,7 @@ function rCuaderno(){
  $('sTot').textContent=show(tot);$('sDry').textContent=withR.filter(x=>x.r.mm===0).length;$('sLt5').textContent=wet.filter(x=>x.r.mm<5).length;$('sGt40').textContent=wet.filter(x=>x.r.mm>40).length;$('sDays').textContent=wet.length;$('sOf').textContent=`de ${withR.length} días anotados`;
  $('sMax').textContent=mx&&mx.r.mm>0?show(mx.r.mm):'—';$('sMaxD').textContent=mx&&mx.r.mm>0?'mm, día '+mx.dia:'';
  const top=Math.max(25,...withR.map(x=>x.r.mm));const tdy=today();
+ drawSheet(rows,tot,withR.length,wet.length);
  $('bars').innerHTML=rows.map(x=>{
   const fut=x.d>tdy;const mm=x.r?.mm;const big=x.r&&mm>=S.perfil.umbral;
   const tl=x.r?.tipo?S.tipos[x.r.tipo-1]:'';
@@ -613,6 +631,65 @@ function rCuaderno(){
   return `<button type="button" class="bar${big?' big':''}${x.r?'':' none'}" data-d="${x.d}" ${fut?'disabled':''} aria-label="${esc(lab)}"><span>Día ${x.dia}</span><span class="t" style="width:${x.r?Math.max(1,mm/top*100):0}%"></span><span class="n">${x.r?show(mm)+' mm':fut?'':'—'}</span></button>`;
  }).join('');
 }
+
+function drawSheet(rows,tot,nRec,nWet){
+ const [y,m]=mCur.split('-').map(Number),N=rows.length,X0=50,LW=126,TX=1240,cw=(TX-X0-LW)/N,R='#c8102e',BL='#3b6cc4',G='#c9d6ea',K2='#0a1726';
+ const mm=rows.map(x=>x.r?x.r.mm:null),mx=Math.max(100,...mm.filter(v=>v!=null).map(v=>Math.ceil(v/10)*10));
+ const t=(x,y,s,o='')=>`<text x="${x}" y="${y}" ${o}>${esc(s)}</text>`;
+ let g=`<rect width="1400" height="860" fill="#fff"/><rect width="467" height="10" fill="#1d3a7a"/><rect x="467" width="466" height="10" fill="#18a08c"/><rect x="933" width="467" height="10" fill="#6a4ca0"/>`;
+ g+=`<g font-size="17" font-weight="700" fill="#1d3a7a">${t(52,54,'Nombre: '+(S.perfil.nombre||'____________________'))}${t(400,54,'Comunidad: '+(S.perfil.comunidad||'____________________'))}${t(1348,54,'Año: '+y,'text-anchor="end"')}</g>`;
+ g+=t(700,58,MES[m-1].toUpperCase(),'text-anchor="middle" font-size="30" font-weight="700"');
+ // tabla
+ const ty=[95,152,189,226];
+ g+=`<g stroke="${K2}" stroke-width="1.5" fill="none"><rect x="${X0}" y="95" width="${TX-X0}" height="131"/><path d="M${X0} 152H${TX+96}M${X0} 189H${TX}M${X0+LW} 95V226M${TX} 95V226"/><rect x="${TX}" y="95" width="96" height="94"/>${rows.map((_,i)=>`<path d="M${X0+LW+cw*i} 95V226"/>`).join('')}</g>`;
+ g+=`<g font-size="17" font-weight="700" text-anchor="middle">${t(X0+LW/2,130,'Días')}${t(X0+LW/2,177,'Lluvia (mm)')}${t(X0+LW/2,214,'Tipo de Lluvia')}${t(TX+48,118,'Total de','font-size="15"')}${t(TX+48,138,'Lluvia (mm)','font-size="15"')}</g>`;
+ const fs=N>30?16:17;
+ g+=rows.map((x,i)=>{const cx=X0+LW+cw*i+cw/2,fut=x.d>today(),lab=`Día ${x.dia}: `+(x.r?`${show(x.r.mm)} milímetros`+(x.r.tipo?`, tipo ${x.r.tipo} ${S.tipos[x.r.tipo-1]}`:''):fut?'todavía no llega':'sin anotar');
+  return `<g class="dc" data-d="${x.d}" ${fut?'':'tabindex="0" role="button"'} aria-label="${esc(lab)}"><rect x="${X0+LW+cw*i+1}" y="96" width="${cw-2}" height="129" fill="transparent"/>${t(cx,130,x.dia,`text-anchor="middle" font-size="${fs}" font-weight="700"`)}${x.r?t(cx,176,String(num(x.r.mm)),`text-anchor="middle" font-size="${String(num(x.r.mm)).length>3?12:14}" font-weight="700" fill="${R}"`):''}${x.r?.tipo?t(cx,213,x.r.tipo,`text-anchor="middle" font-size="14" font-weight="700" fill="${R}"`):''}</g>`}).join('');
+ if(nRec)g+=t(TX+48,178,String(num(tot)),`text-anchor="middle" font-size="18" font-weight="700" fill="${R}"`);
+ // gráfica
+ const px0=177,px1=1245,py0=272,py1=612,yy=v=>py1-(py1-py0)*v/mx,pw=(px1-px0)/N;
+ g+=t(690,258,'PRECIPITACIÓN (MM)','text-anchor="middle" font-size="14" font-weight="700" fill="#4a6fa5"');
+ let gl='';for(let v=0;v<=mx;v+=mx>100?10:5){const maj=v%(mx>100?50:10)===0;gl+=`<path d="M${px0} ${yy(v)}H${px1}" stroke="${maj?'#7a8aa0':G}" stroke-width="${maj?1.2:.8}"/>`+(maj||mx<=100?t(px0-6,yy(v)+5,v,`text-anchor="end" font-size="${maj?15:10}" font-weight="700"`):'')}
+ for(let i=0;i<=N;i++)gl+=`<path d="M${px0+pw*i} ${py0}V${py1}" stroke="${G}" stroke-width=".8"/>`;
+ g+=gl+`<path d="M${px0} ${py0}V${py1}H${px1}" stroke="${K2}" stroke-width="1.5" fill="none"/>`;
+ g+=rows.map((x,i)=>{const cx=px0+pw*i+pw/2;let b='';if(x.r&&x.r.mm>0){const h=Math.max(1.5,py1-yy(Math.min(x.r.mm,mx)));b=`<rect x="${cx-4}" y="${py1-h}" width="8" height="${h}" fill="${x.r.mm>=S.perfil.umbral?R:BL}"/>`}return b+t(cx,634,x.dia,'text-anchor="middle" font-size="14" font-weight="700"')}).join('');
+ g+=t(690,654,'Días','text-anchor="middle" font-size="15"')+t(100,450,'mm','text-anchor="middle" font-size="18" transform="rotate(-90 100 450)"');
+ // leyenda y resumen
+ g+=`<rect x="52" y="668" width="958" height="137" fill="#fff" stroke="${K2}" stroke-width="3"/><image href="img/tipos-lluvia.jpg" x="53" y="669" width="956" height="135"/>`;
+ const res=[['Días Con Lluvia',nWet],['Días Sin Lluvia',rows.filter(x=>x.r&&x.r.mm===0).length],['Lluvia menor a 5 mm',rows.filter(x=>x.r&&x.r.mm>0&&x.r.mm<5).length],['Lluvia Mayor a 40 mm',rows.filter(x=>x.r&&x.r.mm>40).length]];
+ g+=`<g stroke="#777" stroke-width="2" fill="none"><rect x="1022" y="668" width="316" height="137"/><path d="M1022 696H1338M1022 723H1338M1022 750H1338M1022 778H1338M1212 696V805"/></g>`+t(1180,689,'Resumen del mes','text-anchor="middle" font-size="16" font-weight="700"');
+ g+=res.map(([l,v],i)=>t(1028,716+i*27.3,l,'font-size="15" font-weight="700"')+(nRec?t(1275,716+i*27.3,v,'text-anchor="middle" font-size="17"'):'')).join('');
+ g+=`<rect x="52" y="816" width="1296" height="34" rx="8" fill="#18a08c"/>`+t(700,839,'Lea el pluviómetro todos los días a las 7 de la mañana.   Si no llovió, anote 0.','text-anchor="middle" font-size="16" font-weight="700" fill="#fff"');
+ const svg=$('sheet');svg.innerHTML=`<title id="sheetLab">Hoja de ${MES[m-1]} ${y}: total ${show(tot)} milímetros, ${nWet} días con lluvia. Use la tabla de días o la lista de abajo.</title>`+g;
+}
+function goDay(d){$('fDate').value=d;location.hash='anotar'}
+$('sheet').addEventListener('click',e=>{const c=e.target.closest('.dc');if(c&&c.hasAttribute('tabindex'))goDay(c.dataset.d)});
+$('sheet').addEventListener('keydown',e=>{const c=e.target.closest('.dc');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goDay(c.dataset.d)}});
+$('sheet').addEventListener('focusin',e=>{const c=e.target.closest('.dc');if(c&&S.ajustes.toque)speak(c.getAttribute('aria-label'),true)});
+$('bSheetBig').onclick=()=>{const on=$('sheetWrap').classList.toggle('big');$('bSheetBig').setAttribute('aria-pressed',on);$('bSheetBig').textContent=on?'Ver la hoja completa':'Ver la hoja más grande'};
+async function sheetPng(){
+ const svg=$('sheet').cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width','2800');svg.setAttribute('height','1720');
+ svg.querySelectorAll('[tabindex]').forEach(e=>e.removeAttribute('tabindex'));
+ const im=svg.querySelector('image');
+ try{const b=await (await fetch('img/tipos-lluvia.jpg')).blob();im.setAttribute('href',await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)}))}catch(e){im.remove()}
+ const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}));
+ const img=new Image();await new Promise((ok,ko)=>{img.onload=ok;img.onerror=ko;img.src=url});
+ const c=document.createElement('canvas');c.width=2800;c.height=1720;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0);URL.revokeObjectURL(url);
+ return await new Promise(r=>c.toBlob(r,'image/png'));
+}
+let dlCap=null;
+$('bPng').onclick=async()=>{
+ notify('Preparando la hoja…','info');
+ try{
+  const blob=await sheetPng(),name=`cuaderno-${mCur}.png`;
+  if(dlCap){await dlCap.save({filename:name,data:blob});notify('Hoja descargada')}
+  else if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();notify('Hoja descargada')}
+  else notify('Aquí no se puede descargar. Abra la app desde GitHub.','bad');
+ }catch(e){notify('No se pudo descargar la hoja','bad')}
+};
+if(!window.claude){$('bPrint').hidden=false;$('bPrint').onclick=()=>window.print()}
+
 $('bars').onclick=e=>{const b=e.target.closest('button[data-d]');if(!b)return;$('fDate').value=b.dataset.d;location.hash='anotar'};
 $('mPrev').onclick=()=>{mCur=shift(mCur,-1);rCuaderno();speak($('mName').textContent)};
 $('mNext').onclick=()=>{mCur=shift(mCur,1);rCuaderno();speak($('mName').textContent)};
@@ -625,7 +702,7 @@ function csv(){
  return ['Día,Lluvia (mm),Tipo de lluvia',...rows.map(x=>`${x.dia},${x.r?x.r.mm:''},${x.r?.tipo?x.r.tipo+' '+S.tipos[x.r.tipo-1]:''}`),`Total,${$('sTot').textContent.replace(',','.')},`].join('\n');
 }
 $('bCopy').onclick=async()=>{try{await navigator.clipboard.writeText(csv());notify('Tabla copiada. Péguela en Excel o en un mensaje.')}catch(e){notify('No se pudo copiar','bad')}};
-(async()=>{const dl=await window.claude?.use?.('downloads');if(!dl)return;$('bDown').hidden=false;
+(async()=>{const dl=await window.claude?.use?.('downloads');if(!dl)return;dlCap=dl;$('bDown').hidden=false;
  $('bDown').onclick=()=>dl.save({filename:`lluvia-${mCur}.csv`,data:'\ufeff'+csv()}).then(()=>notify('Archivo descargado')).catch(()=>{})})();
 
 /* ---------- APRENDER ---------- */
