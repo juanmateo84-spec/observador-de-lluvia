@@ -115,6 +115,73 @@ summary{display:flex;align-items:center;gap:.7em}summary .pic{width:52px;height:
 @media print{header.top,nav.tabs,#cuaderno>*:not(#sheetWrap){display:none!important}main{padding:0}#sheet{min-width:0}.sheetwrap{border:0}@page{size:landscape;margin:8mm}}
 .tubebox{background:#fff;border:3px solid var(--line);border-radius:18px;padding:.5em;margin-bottom:.8em}
 #tube{display:block;width:100%;max-height:600px}
+#anim{position:fixed;inset:0;z-index:25;background:#0b1f3f;color:#fff;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 14px 14px}
+#anim[hidden]{display:none}
+.anTop{display:flex;justify-content:space-between;align-items:center;gap:.5em;font-weight:700;font-size:1.1rem}
+.anTop button,.anCtl button{border-color:#fff;background:transparent;color:#fff}
+.anStage{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:18px;background:#fff;margin:.6em 0}
+.anStage img,.anStage svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.anStage .pi{position:absolute;right:12px;bottom:12px;width:min(28%,150px);height:auto;inset:auto 12px 12px auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.anStage .fade{animation:anIn .6s ease-out}
+@media (prefers-reduced-motion:no-preference){.anStage img.kb{animation:kb 9s ease-in-out forwards}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.18)}}
+@keyframes anIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.anStage .fade{animation:none}}
+.anSub{background:#000;color:#ffd400;font-size:clamp(1.4rem,4.6vw,2.3rem);font-weight:700;line-height:1.25;text-align:center;padding:.5em .6em;border-radius:14px;margin:0;min-height:3.2em;display:flex;align-items:center;justify-content:center}
+.anDots{display:flex;gap:6px;justify-content:center;margin:.6em 0}.anDots i{width:14px;height:14px;border-radius:50%;background:#55688a}.anDots i.on{background:#ffd400}
+.anCtl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5em}.anCtl button{min-height:64px;font-size:1.3rem}
+/* ---- diseño 2 ---- */
+:root{--navy:#1d3a7a;--teal:#18a08c;--purple:#6a4ca0;--sky:#e8f3ff}
+body{background:light-dark(#f4f8fc,#071426)}
+:root.hc body{background:#000}
+header.top{background:linear-gradient(100deg,#1d3a7a 0%,#1f4f9c 60%,#18a08c 100%);border-bottom:0;box-shadow:0 2px 0 #18a08c,0 4px 0 #6a4ca0,0 6px 0 #ffd400}
+:root.hc header.top{background:#000;box-shadow:0 4px 0 #ffd400}
+nav.tabs{background:light-dark(#fff,#0b1d35);border-bottom:0;box-shadow:0 6px 18px rgba(16,40,80,.08)}
+nav.tabs button{border-radius:999px}
+main section:not([hidden]){animation:secIn .35s ease-out}
+@keyframes secIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){main section:not([hidden]){animation:none}}
+.card,.dcard{background:light-dark(#fff,#0e2440);border:2px solid light-dark(#dbe6f2,#24476f);border-radius:22px;box-shadow:0 8px 24px rgba(16,40,80,.08)}
+:root.hc .card,:root.hc .dcard{background:#000;border:3px solid #fff;box-shadow:none}
+.hero2{border-radius:26px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:linear-gradient(135deg,#1d3a7a,#1f4f9c 70%,#18a08c);box-shadow:0 14px 40px rgba(16,40,80,.25);margin-bottom:1.2em}
+.hero2 .himg{background:url(img/cuaderno-portada.jpg) 30% 88%/165% auto no-repeat;min-height:300px;order:2}
+.hcopy{padding:clamp(18px,4vw,40px);color:#fff;align-self:center}
+.hcopy h1{color:#fff}
+.hcopy p{color:#e8f1ff;font-size:1.15rem}
+@media(max-width:700px){.hero2{grid-template-columns:1fr}.hero2 .himg{order:0;min-height:210px;background-size:cover;background-position:40% 80%}}
+:root.hc .hero2{background:#000;border:3px solid #fff}:root.hc .hero2 .himg{display:none}
+.hello{font-weight:700;color:#ffd400!important;margin:0 0 .3em;font-size:1.2rem}
+.hcopy .btn{background:#ffd400;color:#0a1726;border-color:#ffd400;min-height:68px;font-size:1.25rem;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+:root.hc .hero2{background:#000;min-height:0;border:3px solid #fff}:root.hc .hero2::before{display:none}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1em;margin-bottom:1.6em}
+.dcard{padding:1.1em 1.2em;display:flex;flex-direction:column;gap:.4em}
+.dh{font-weight:700;color:var(--blue);font-size:1.05rem}
+.dbig{display:flex;align-items:center;gap:.8em}
+.dpic{width:84px;height:84px;flex:none}
+.dnum{font-size:2.8rem;font-weight:700;line-height:1}.dnum small{font-size:.45em}
+.dwarn{background:var(--bad);color:#fff;border-radius:12px;padding:.5em .8em;font-weight:700}
+.dToday{border-top:8px solid var(--navy)}.dMonth{border-top:8px solid var(--teal)}.dNext{border-top:8px solid var(--purple)}
+:root.hc .dToday,:root.hc .dMonth,:root.hc .dNext{border-top:8px solid #ffd400}
+.spark{display:flex;align-items:flex-end;gap:2px;height:70px;margin:.4em 0;padding:4px;background:light-dark(#eef5fd,#0a1b31);border-radius:10px}
+.spark i{flex:1;background:#3b6cc4;border-radius:3px 3px 0 0;min-height:2px}.spark i.hi{background:#c8102e}.spark i.fu{opacity:.25}
+:root.hc .spark{background:#000;border:2px solid #fff}:root.hc .spark i{background:#00e5ff}
+.tasks{list-style:none;padding:0;margin:0;display:grid;gap:.5em}
+.tasks li{display:flex;gap:.6em;align-items:flex-start}
+.tk{width:1.6em;height:1.6em;border-radius:50%;border:3px solid var(--purple);display:grid;place-items:center;flex:none;font-weight:700}
+.tasks li.ok .tk{background:#0b8a3d;border-color:#0b8a3d;color:#fff}
+h2.sect{margin:.4em 0 .7em}
+#homeTiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.tile{border:0;border-radius:22px;padding:1.1em;gap:.25em;align-items:flex-start;text-align:left;justify-content:flex-start;min-height:150px;color:#fff;box-shadow:0 8px 22px rgba(16,40,80,.18);transition:transform .15s,box-shadow .15s}
+.tile .pic{width:64px;height:64px;margin-bottom:.3em}
+.tile .tn{font-size:1.3rem}.tile .ts{font-weight:400;font-size:.95rem;opacity:.95}
+.tile.t0{background:linear-gradient(135deg,#1d3a7a,#2f62c0)}.tile.t1{background:linear-gradient(135deg,#0f7f70,#18a08c)}
+.tile.t2{background:linear-gradient(135deg,#55388c,#7a5cc0)}.tile.t3{background:linear-gradient(135deg,#b3001b,#e0453a)}
+@media (prefers-reduced-motion:no-preference){.tile:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(16,40,80,.25)}}
+#lessons .tile{color:var(--ink);background:light-dark(#fff,#0e2440);border:2px solid light-dark(#dbe6f2,#24476f);padding:0;overflow:hidden;min-height:0}
+#lessons .tile .thumb{width:100%;height:130px;object-fit:cover;object-position:center 30%;display:block}
+#lessons .tile .lt{display:flex;gap:.6em;align-items:center;padding:.7em .9em 1em}
+#lessons .tile .pic{width:52px;height:52px;margin:0}
+:root.hc .tile{background:#000!important;color:#ffd400!important;border:3px solid #ffd400!important;box-shadow:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%}th,td{border:2px solid var(--line);padding:.4em .6em;text-align:left}
@@ -135,15 +202,21 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
 <main id="main" class="wrap" tabindex="-1">
 
 <section id="inicio" aria-labelledby="h-inicio">
-  <div class="hero">
-    <div>
-      <h1 id="h-inicio" tabindex="-1">Hola<span id="hiName"></span>. ¿Ya anotó la lluvia de hoy?</h1>
+  <div class="hero2">
+    <div class="himg" role="img" aria-label="Ilustración del cuaderno: dos personas observadoras miran el pluviómetro"></div>
+    <div class="hcopy">
+      <p class="hello" id="hello">Buenos días</p>
+      <h1 id="h-inicio" tabindex="-1">¿Ya anotó la lluvia de hoy?</h1>
       <p>Lea el pluviómetro todos los días a las 7 de la mañana. Si no llovió, anote 0.</p>
-      <p id="todayState" class="key" style="color:var(--ink)"></p>
       <a class="btn" href="#anotar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>Anotar la lluvia de hoy</a>
     </div>
-    <div id="scene"></div>
   </div>
+  <div class="dash">
+    <div class="dcard dToday" id="dToday"></div>
+    <div class="dcard dMonth" id="dMonth"></div>
+    <div class="dcard dNext" id="dNext"></div>
+  </div>
+  <h2 class="sect">¿Qué quiere hacer?</h2>
   <div class="cards" id="homeTiles"></div>
   <div class="card" style="margin-top:1.4em">
     <h2>Cómo usar esta app</h2>
@@ -251,7 +324,8 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
     <div id="lBody"></div>
     <div class="row" style="margin-top:1em">
       <button id="lPrev" type="button">◀ Anterior</button>
-      <button id="lSay" type="button" class="pri">Escuchar la lección</button>
+      <button id="lAnim" type="button" class="pri">▶ Ver la animación</button>
+      <button id="lSay" type="button">Escuchar la lección</button>
       <button id="lNext" type="button">Siguiente ▶</button>
     </div>
     <button id="lBack" type="button" style="margin-top:.6em;width:100%">Ver todas las lecciones</button>
@@ -345,6 +419,18 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
 </main>
 
 <div id="toast" role="status" aria-live="assertive"></div>
+<div id="anim" role="dialog" aria-modal="true" aria-labelledby="anT" hidden>
+  <div class="anTop"><span id="anT"></span><button id="anX" type="button" aria-label="Cerrar la animación">✕ Cerrar</button></div>
+  <div class="anStage" id="anStage"></div>
+  <p class="anSub" id="anSub" aria-live="polite"></p>
+  <div class="anDots" id="anDots" aria-hidden="true"></div>
+  <div class="anCtl">
+    <button id="anPrev" type="button" aria-label="Paso anterior">◀</button>
+    <button id="anPlay" type="button" aria-label="Pausar">⏸</button>
+    <button id="anNext" type="button" aria-label="Paso siguiente">▶</button>
+    <button id="anVoz" type="button" aria-pressed="true">Con voz</button>
+  </div>
+</div>
 <div id="flash" role="alertdialog" aria-modal="true" aria-labelledby="flT">
   <svg viewBox="0 0 24 24" width="96" height="96" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>
   <h2 id="flT">¡Mucha lluvia!</h2>
@@ -543,7 +629,8 @@ $('bRead').onclick=()=>{
 
 /* ---------- navegación ---------- */
 $('tabs').innerHTML=VIEWS.map(([id,n,k])=>`<button type="button" data-v="${id}">${svgI(k)}${n}</button>`).join('');
-$('homeTiles').innerHTML=VIEWS.slice(1).map(([id,n,k])=>`<a class="btn tile" href="#${id}">${pic(k)}${n}</a>`).join('');
+const SUB={anotar:'La lluvia de hoy',cuaderno:'La hoja del mes',aprender:'13 lecciones con dibujos',tecnico:'Fichas y listas del SAT',avisar:'CONRED 119 y contactos',red:'Todas las comunidades',ajustes:'Letra, voz y contraste'};
+$('homeTiles').innerHTML=VIEWS.slice(1).map(([id,n,k],i)=>`<a class="btn tile t${i%4}" href="#${id}">${pic(k)}<span class="tn">${n}</span><span class="ts">${SUB[id]||''}</span></a>`).join('');
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.v};
 let view='inicio';
 function route(first){
@@ -564,9 +651,22 @@ document.addEventListener('focusin',e=>{
 
 /* ---------- INICIO ---------- */
 function rInicio(){
- $('hiName').textContent=S.perfil.nombre?', '+S.perfil.nombre:'';
- const r=S.regs[today()];
- $('todayState').textContent=r?`Hoy ya anotó ${show(r.mm)} milímetros.`:'Todavía no ha anotado la lluvia de hoy.';
+ const h=new Date().getHours(),nm=S.perfil.nombre;
+ $('hello').textContent=(h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches')+(nm?', '+nm:'');
+ const td=today(),r=S.regs[td],[y,m,d]=td.split('-').map(Number);
+ $('h-inicio').textContent=r?'¡Gracias! Ya anotó la lluvia de hoy.':'¿Ya anotó la lluvia de hoy?';
+ const tp=r?.tipo?S.tipos[r.tipo-1]:'';
+ $('dToday').innerHTML=`<div class="dh">Hoy, ${d} de ${MES[m-1]}</div>`+(r?`<div class="dbig">${pic(r.tipo?'t'+r.tipo:'l1','dpic')}<div><div class="dnum">${show(r.mm)}<small> mm</small></div><div>${r.mm===0?'No llovió':esc(tp)||'Lluvia anotada'}</div></div></div>${r.mm>=S.perfil.umbral?'<div class="dwarn">Mucha lluvia: avise a la COLRED</div>':''}`:`<div class="dbig">${pic('l1','dpic')}<div><div class="dnum">—</div><div>Todavía sin anotar</div></div></div><a class="btn pri" href="#anotar" style="width:100%">Anotar ahora</a>`);
+ const rows=monthRows(td.slice(0,7)),wr=rows.filter(x=>x.r),tot=num(wr.reduce((a,x)=>a+x.r.mm,0)),mx=Math.max(10,...wr.map(x=>x.r.mm));
+ let st=0;for(let k=d-1;k>=0;k--){if(rows[k].r)st++;else if(k===d-1)continue;else break}
+ $('dMonth').innerHTML=`<div class="dh">Este mes</div><div class="dnum">${show(tot)}<small> mm</small></div><div class="spark" aria-hidden="true">${rows.map(x=>`<i style="height:${x.r?Math.max(4,x.r.mm/mx*100):2}%"${x.r&&x.r.mm>=S.perfil.umbral?' class="hi"':''}${x.d>td?' class="fu"':''}></i>`).join('')}</div><div>${wr.filter(x=>x.r.mm>0).length} días con lluvia · ${st} ${st===1?'día seguido':'días seguidos'} anotando</div><a class="btn" href="#cuaderno" style="width:100%;margin-top:.6em">Ver la hoja del mes</a>`;
+ const ck=S.checks[td.slice(0,7)]?.mes||[],done=MCHK.every((_,i)=>ck[i]);
+ const tasks=[['Cada día','Vaciar el pluviómetro y anotar.',!!r]];
+ tasks.push(['Este mes','Revisar que esté derecho, limpio y que los números se lean.',done]);
+ if(m===4)tasks.push(['Abril','Preparar el equipo antes de las lluvias.',false]);
+ if(m===11)tasks.push(['Noviembre','Revisar y guardar el equipo después de las lluvias.',false]);
+ $('dNext').innerHTML=`<div class="dh">Cuidados del pluviómetro</div><ul class="tasks">${tasks.map(([a,b,ok])=>`<li class="${ok?'ok':''}"><span class="tk" aria-hidden="true">${ok?'✓':''}</span><span><b>${a}:</b> ${b}${ok?' <span class="sr">Hecho.</span>':''}</span></li>`).join('')}</ul><button type="button" class="btn" id="goRev" style="width:100%;margin-top:.4em">Lista de revisión del mes</button>`;
+ $('goRev').onclick=()=>{location.hash='aprender';setTimeout(()=>openL(6),0)};
 }
 
 /* ---------- ANOTAR ---------- */
@@ -757,7 +857,7 @@ const L=[
 ];
 const MCHK=['El pluviómetro está derecho y firme.','Los números de la probeta se leen bien.','No tiene rajaduras ni hoyos.','El embudo y la probeta están limpios.','No hay ramas ni techos nuevos cerca.','La hoja de registro está al día.'];
 let li=-1;
-$('lessons').innerHTML=L.map((l,i)=>`<button type="button" class="tile" data-l="${i}">${pic(l.p||'l'+(i+1))}<span class="muted">Lección ${i+1}</span>${esc(l.t)}</button>`).join('');
+$('lessons').innerHTML=L.map((l,i)=>`<button type="button" class="tile" data-l="${i}">${l.img?`<img class="thumb" src="img/manual-${String(l.img).padStart(2,'0')}.jpg" alt="" loading="lazy">`:''}<span class="lt">${pic(l.p||'l'+(i+1))}<span><span class="muted" style="display:block">Lección ${i+1}</span>${esc(l.t)}</span></span></button>`).join('');
 $('lessons').onclick=e=>{const b=e.target.closest('[data-l]');if(b)openL(+b.dataset.l)};
 function checklist(key,items,id){
  const m=today().slice(0,7);const c=(S.checks[m]||={})[key]||=[];
@@ -783,6 +883,39 @@ function openL(i){
  $('lPrev').disabled=i===0;$('lNext').disabled=i===L.length-1;
  $('lTitle').focus();if(S.ajustes.auto)sayL();
 }
+
+/* ---------- animación de la lección ---------- */
+let anI=0,anOn=true,anTm=null,anVoz=true,anSlides=[],anBack=null;
+const ORIG=['center top','left center','right center','center bottom','left top','right bottom'];
+function anBuild(l,i){
+ const img=l.img?`img/manual-${String(l.img).padStart(2,'0')}.jpg`:'';
+ return [{t:l.t,p:l.p||'l'+(i+1),img,big:true},...l.b.map((b,k)=>({t:b,p:l.p||'l'+(i+1),img,o:ORIG[k%ORIG.length]})),{t:'Mensaje clave: '+l.k,p:l.p||'l'+(i+1),img,key:true}];
+}
+function anShow(){
+ clearTimeout(anTm);const sl=anSlides[anI];
+ $('anStage').innerHTML=(sl.img?`<img class="fade kb" src="${sl.img}" alt="" style="transform-origin:${sl.o||'center'}">`:'')+pic(sl.p,'pi fade');
+ if(!sl.img)$('anStage').innerHTML=pic(sl.p,'fade');
+ $('anSub').textContent=sl.t;$('anSub').style.color=sl.key?'#7dff9b':'#ffd400';
+ $('anDots').innerHTML=anSlides.map((_,k)=>`<i class="${k===anI?'on':''}"></i>`).join('');
+ $('anPrev').disabled=anI===0;
+ vib([25]);
+ if(anVoz)speak(sl.t,true);
+ if(anOn)anTm=setTimeout(()=>{if(anI<anSlides.length-1){anI++;anShow()}else{anOn=false;anSet()}},Math.max(4500,sl.t.length*95/S.ajustes.rate));
+}
+function anSet(){$('anPlay').textContent=anOn?'⏸':'▶';$('anPlay').setAttribute('aria-label',anOn?'Pausar':'Seguir');}
+function anOpen(){
+ anSlides=anBuild(L[li],li);anI=0;anOn=true;anVoz=S.ajustes.voz;anBack=document.activeElement;
+ $('anT').textContent=`Lección ${li+1}: ${L[li].t}`;$('anVoz').setAttribute('aria-pressed',anVoz);$('anVoz').textContent=anVoz?'Con voz':'Sin voz';
+ $('anim').hidden=false;anSet();anShow();$('anX').focus();
+}
+function anClose(){clearTimeout(anTm);stopSpeak();$('anim').hidden=true;anBack?.focus()}
+$('lAnim').onclick=anOpen;$('anX').onclick=anClose;
+$('anPrev').onclick=()=>{if(anI>0){anI--;anShow()}};
+$('anNext').onclick=()=>{if(anI<anSlides.length-1){anI++;anShow()}else anClose()};
+$('anPlay').onclick=()=>{anOn=!anOn;anSet();if(anOn){if(anI>=anSlides.length-1)anI=0;anShow()}else{clearTimeout(anTm);stopSpeak()}};
+$('anVoz').onclick=()=>{anVoz=!anVoz;$('anVoz').setAttribute('aria-pressed',anVoz);$('anVoz').textContent=anVoz?'Con voz':'Sin voz';if(!anVoz)stopSpeak()};
+addEventListener('keydown',e=>{if($('anim').hidden)return;if(e.key==='Escape')anClose();else if(e.key==='ArrowRight')$('anNext').click();else if(e.key==='ArrowLeft')$('anPrev').click();else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('anPlay').click()}});
+
 function sayL(){const l=L[li];speak(l.t+'. '+l.b.join('. ')+'. Mensaje clave: '+l.k,true)}
 $('lSay').onclick=sayL;$('lPrev').onclick=()=>openL(li-1);$('lNext').onclick=()=>openL(li+1);
 $('lBack').onclick=()=>{li=-1;$('lIndex').hidden=false;$('lView').hidden=true;stopSpeak();$('h-aprender').focus()};
@@ -892,7 +1025,7 @@ $('rSay').onclick=()=>{const rows=redRows();speak(`Red de observadores, ${$('rNa
 const R={red:rRed,inicio:rInicio,anotar:rAnotar,cuaderno:rCuaderno,tecnico:rTecnico,avisar:rAvisar,ajustes:rAjustes};
 
 /* ---------- arranque ---------- */
-$('scene').innerHTML='<img class="cover" src="img/manual-01.jpg" alt="Portada de la Guía para el monitoreo climático comunitario: una persona observadora señala el pluviómetro mientras otra anota en su cuaderno.">';applyLook();renderTypes();route(true);
+applyLook();renderTypes();route(true);
 addEventListener('claude:export',e=>e.detail.setRows('#bars',monthRows(mCur).map(x=>({'Día':String(x.dia),'Lluvia (mm)':x.r?show(x.r.mm):'','Tipo':x.r?.tipo?S.tipos[x.r.tipo-1]:''}))));
 
 (async()=>{

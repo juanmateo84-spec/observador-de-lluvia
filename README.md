@@ -10,7 +10,8 @@ Se basa en tres materiales de la Asociación Rompiendo Límites y CBM:
 ## Qué hace
 - **Anotar:** probeta dibujada que se llena al anotar, botones grandes (+1, +0.1), suma del agua del vaso protector y 6 tipos de lluvia con pictogramas.
 - **Cuaderno:** la hoja del mes igual a la del cuaderno impreso (tabla de días, gráfica de precipitación, leyenda de los 8 tipos y resumen del mes), que se llena sola. Se puede descargar como imagen o imprimir, y tiene una vista en letra grande.
-- **Aprender:** 13 lecciones con las páginas ilustradas del manual comunitario (carpeta `img/`), pictogramas y lectura en voz alta.
+- **Inicio:** la lluvia de hoy, el resumen del mes con gráfica pequeña, los días seguidos anotando y los cuidados pendientes del pluviómetro.
+- **Aprender:** 13 lecciones con las páginas ilustradas del manual comunitario (carpeta `img/`), pictogramas, lectura en voz alta y una animación por lección con los dibujos del manual y subtítulos grandes.
 - **Técnico:** 9 fichas de mantenimiento y 4 listas de verificación.
 - **Red:** pantalla para la UGR y la COLRED. Cada observador copia su código del mes en el Cuaderno ("Mandar mis datos a la red") y lo manda por WhatsApp; la UGR lo pega en Red y ve el total de lluvia de cada comunidad, el día más lluvioso y una alerta roja donde hubo lluvia fuerte. No necesita internet ni cuentas.
 - **Avisar:** llamada a CONRED 119, contactos de COLRED, UGR y red de observadores, y un mensaje listo para WhatsApp o mensaje de texto.
