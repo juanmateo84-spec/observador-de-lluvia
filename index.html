@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Observador de lluvia</title>
 <meta name="claude:search" content="Aplicación accesible para anotar la lluvia diaria del pluviómetro comunitario, con voz, vibración, avisos visuales grandes, alto contraste y texto grande. Incluye cuaderno del observador con gráfica mensual, lecciones del manual comunitario, fichas de mantenimiento, listas de revisión y una pantalla para avisar emergencias.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d3a7a">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lluvia SAT">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -182,6 +188,8 @@ h2.sect{margin:.4em 0 .7em}
 #lessons .tile .lt{display:flex;gap:.6em;align-items:center;padding:.7em .9em 1em}
 #lessons .tile .pic{width:52px;height:52px;margin:0}
 :root.hc .tile{background:#000!important;color:#ffd400!important;border:3px solid #ffd400!important;box-shadow:none}
+.inst{margin-bottom:1.6em;border-top:8px solid #ffd400}
+.inst ol{margin:.4em 0 0;padding-left:1.4em;font-size:1.1rem}.inst ol li{margin:.3em 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%}th,td{border:2px solid var(--line);padding:.4em .6em;text-align:left}
@@ -215,6 +223,11 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
     <div class="dcard dToday" id="dToday"></div>
     <div class="dcard dMonth" id="dMonth"></div>
     <div class="dcard dNext" id="dNext"></div>
+  </div>
+  <div class="dcard inst" id="instCard" hidden>
+    <div class="dbig"><img src="img/icono-192.png" alt="" width="72" height="72" style="border-radius:16px"><div><div class="dh">Tenga la app en su celular</div><div>Queda con su ícono en la pantalla de inicio y funciona sin internet.</div></div></div>
+    <button type="button" class="btn pri big" id="bInstall">Instalar en el celular</button>
+    <div id="instHelp" hidden></div>
   </div>
   <h2 class="sect">¿Qué quiere hacer?</h2>
   <div class="cards" id="homeTiles"></div>
@@ -407,6 +420,7 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
       <label for="pSize">Tamaño de letra</label><input id="pSize" type="range" min="1" max="2" step="0.1">
       <label for="pRate">Velocidad de la voz</label><input id="pRate" type="range" min="0.6" max="1.4" step="0.1">
       <button id="bTest" type="button" style="margin-top:.8em;width:100%">Probar voz y vibración</button>
+      <button id="bInstall2" type="button" class="pri" style="margin-top:.6em;width:100%">Instalar en el celular</button>
     </div>
     <div class="card">
       <h2>Tipos de lluvia</h2>
@@ -1021,6 +1035,29 @@ function rRed(){
 }
 $('redCards').onclick=e=>{const b=e.target.closest('[data-rk]');if(!b)return;const g=S.red[b.dataset.rk];delete S.red[b.dataset.rk];save('red');rRed();notify('Quité a '+(g?.comunidad||'la comunidad'),'info')};
 $('rSay').onclick=()=>{const rows=redRows();speak(`Red de observadores, ${$('rName').textContent}. `+(rows.length?rows.map(r=>`${r.g.comunidad}: ${show(r.tot)} milímetros`+(r.fuertes.length?`, ${r.fuertes.length} días de lluvia fuerte`:'')).join('. '):'Todavía no hay datos.'),true)};
+
+
+/* ---------- instalar en el celular ---------- */
+{
+ const URL_APP='https://juanmateo84-spec.github.io/observador-de-lluvia/';
+ const inClaude=!!window.claude||/claude/.test(location.hostname);
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ let ev=null;
+ if(!inClaude&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('instCard').hidden=false});
+ addEventListener('appinstalled',()=>{$('instCard').hidden=true;notify('¡Listo! La app quedó instalada en su celular.')});
+ if(!standalone)$('instCard').hidden=false;else $('bInstall2').hidden=true;
+ const help=h=>{const b=$('instHelp');b.innerHTML=h;b.hidden=false;speak(b.innerText,true);b.querySelector('a,button')?.focus()};
+ async function install(){
+  if(location.hash!=='#inicio'&&location.hash!==''){location.hash='inicio'}
+  if(ev){ev.prompt();const r=await ev.userChoice.catch(()=>null);ev=null;if(r?.outcome!=='accepted')notify('No se instaló. Puede intentarlo otra vez.','info');return}
+  if(inClaude)return help(`<p>Para instalarla, abra la app en el navegador del celular desde esta dirección:</p><p><a href="${URL_APP}">${URL_APP}</a></p><p>Ahí aparece de nuevo este botón para instalarla.</p>`);
+  if(ios)return help(`<ol><li>Toque el botón <b>Compartir</b> de Safari (un cuadro con una flecha hacia arriba).</li><li>Baje y toque <b>Agregar a pantalla de inicio</b>.</li><li>Toque <b>Agregar</b>.</li></ol>`);
+  help(`<ol><li>Toque el menú del navegador (los <b>tres puntos</b> arriba a la derecha).</li><li>Toque <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.</li><li>Toque <b>Instalar</b>.</li></ol>`);
+ }
+ $('bInstall').onclick=install;$('bInstall2').onclick=()=>{location.hash='inicio';setTimeout(install,50)};
+}
 
 const R={red:rRed,inicio:rInicio,anotar:rAnotar,cuaderno:rCuaderno,tecnico:rTecnico,avisar:rAvisar,ajustes:rAjustes};
 

@@ -21,6 +21,9 @@ Se basa en tres materiales de la Asociación Rompiendo Límites y CBM:
 - Letra Atkinson Hyperlegible, tamaño ajustable hasta 200 % y modo de alto contraste (amarillo sobre negro).
 - Cada acción se confirma con un aviso visual grande y vibración; la alerta de lluvia fuerte (50 mm o más al día) pone la pantalla en rojo.
 
+## Instalar en el celular
+En Inicio está el botón **Instalar en el celular**. En Android lo instala directo desde Chrome; en iPhone muestra los pasos (Compartir → Agregar a pantalla de inicio). Una vez instalada, abre como una app y funciona sin internet (`sw.js` guarda los archivos en el teléfono). Al publicar cambios, suba la versión `V` en `sw.js`.
+
 ## Uso
 Es un solo archivo, `index.html`. Ábralo en el navegador o publíquelo con GitHub Pages (Settings → Pages → rama `main`, carpeta raíz). Sin conexión con Claude, los datos se guardan en el propio teléfono.
 

@@ -1,0 +1,17 @@
+{
+  "name": "Observador de lluvia",
+  "short_name": "Lluvia SAT",
+  "description": "Anotar la lluvia del pluviómetro comunitario, con voz, letra grande y avisos visuales.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1d3a7a",
+  "theme_color": "#1d3a7a",
+  "icons": [
+    {"src": "img/icono-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "img/icono-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "img/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
