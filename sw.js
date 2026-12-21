@@ -1,5 +1,5 @@
 /* Guarda la app en el teléfono para que funcione sin internet. Cambie la versión al publicar cambios. */
-const V='lluvia-v1';
+const V='lluvia-v2';
 const FILES=['./','index.html','manifest.webmanifest',  "img/apple-touch-icon.png",  "img/cuaderno-portada.jpg",  "img/icono-192.png",  "img/icono-512.png",  "img/icono-maskable-512.png",  "img/manual-01.jpg",  "img/manual-03.jpg",  "img/manual-04.jpg",  "img/manual-05.jpg",  "img/manual-06.jpg",  "img/manual-07.jpg",  "img/manual-08.jpg",  "img/manual-09.jpg",  "img/manual-10.jpg",  "img/manual-11.jpg",  "img/manual-13.jpg",  "img/manual-14.jpg",  "img/manual-15.jpg",  "img/manual-16.jpg",  "img/pluviometro.jpg",  "img/tipos-lluvia.jpg"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

@@ -22,6 +22,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root.hc{--bg:#000;--ink:#fff;--soft:#000;--blue:#ffd400;--band:#000;--bandink:#ffd400;--acc:#ffd400;--accink:#000;--ok:#7dff9b;--bad:#ff8a8a;--line:#fff;--water:#00e5ff;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{font-size:calc(17px * var(--fs));height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Atkinson Hyperlegible",Verdana,system-ui,sans-serif;overflow-x:clip;min-height:100%}
 h1,h2,h3{line-height:1.1;margin:0 0 .5em}
@@ -190,6 +191,15 @@ h2.sect{margin:.4em 0 .7em}
 :root.hc .tile{background:#000!important;color:#ffd400!important;border:3px solid #ffd400!important;box-shadow:none}
 .inst{margin-bottom:1.6em;border-top:8px solid #ffd400}
 .inst ol{margin:.4em 0 0;padding-left:1.4em;font-size:1.1rem}.inst ol li{margin:.3em 0}
+/* ---- arreglos de la simulación de baja visión (letra 200 %) ---- */
+body{overflow-wrap:break-word}
+h1{font-size:min(clamp(1.9rem,5vw,2.8rem),10.5vw)}h2{font-size:min(1.6rem,8vw)}h3{font-size:min(1.25rem,7vw)}
+.stat,.dnum{font-size:min(2.8rem,12vw)}.sos .num{font-size:min(3.4rem,16vw)}
+.steps{grid-template-columns:repeat(auto-fit,minmax(min(100%,3.8em),1fr))}
+.bar{grid-template-columns:auto minmax(1.5em,1fr) auto}
+#lessons .tile{display:flex;flex-direction:column;align-items:stretch;width:100%}#lessons .tile .lt>span{min-width:0;flex:1}
+:root.hc .dwarn,:root.hc .sos{background:#000;color:#fff;border:4px solid #ff8a8a}
+:root.hc .sos .btn{background:#ffd400;color:#000;border-color:#ffd400}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%}th,td{border:2px solid var(--line);padding:.4em .6em;text-align:left}
@@ -295,7 +305,7 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
   </div>
   <p class="muted" id="mWho"></p>
   <p class="muted">La hoja del mes se llena sola con lo que anota. Toque un día de la tabla para anotarlo o corregirlo.</p>
-  <div class="sheetwrap scroll" id="sheetWrap"><svg id="sheet" viewBox="0 0 1400 860" role="img" aria-labelledby="sheetLab"><title id="sheetLab">Hoja del mes</title></svg></div>
+  <div class="sheetwrap scroll" id="sheetWrap"><svg id="sheet" viewBox="0 0 1400 860" role="group" aria-labelledby="sheetLab"><title id="sheetLab">Hoja del mes</title></svg></div>
   <div class="row" style="margin-top:.8em">
     <button id="bSheetBig" type="button" aria-pressed="false">Ver la hoja más grande</button>
     <button id="bPng" type="button" class="pri">Descargar la hoja (imagen)</button>
@@ -711,7 +721,7 @@ $('fMm2').oninput=()=>{drawTube();sumMsg()};
 function renderTypes(){
  $('types').innerHTML=S.tipos.map((n,i)=>`<button type="button" data-t="${i+1}" aria-pressed="${tipo===i+1}">${pic('t'+(i+1))}<span>${i+1}. ${esc(n)}</span></button>`).join('');
 }
-$('types').onclick=e=>{const b=e.target.closest('button');if(!b)return;tipo=+b.dataset.t;renderTypes();vib([30]);speak('Tipo '+tipo+', '+S.tipos[tipo-1]);$('types').querySelector(`[data-t="${tipo}"]`).focus()};
+$('types').onclick=e=>{const b=e.target.closest('button');if(!b)return;tipo=+b.dataset.t;renderTypes();notify('Tipo '+tipo+': '+S.tipos[tipo-1],'info');$('types').querySelector(`[data-t="${tipo}"]`).focus()};
 function loadDay(){
  const d=$('fDate').value||today();const r=S.regs[d];
  $('fMm2').value='';$('dSum').open=false;
@@ -928,7 +938,7 @@ $('anPrev').onclick=()=>{if(anI>0){anI--;anShow()}};
 $('anNext').onclick=()=>{if(anI<anSlides.length-1){anI++;anShow()}else anClose()};
 $('anPlay').onclick=()=>{anOn=!anOn;anSet();if(anOn){if(anI>=anSlides.length-1)anI=0;anShow()}else{clearTimeout(anTm);stopSpeak()}};
 $('anVoz').onclick=()=>{anVoz=!anVoz;$('anVoz').setAttribute('aria-pressed',anVoz);$('anVoz').textContent=anVoz?'Con voz':'Sin voz';if(!anVoz)stopSpeak()};
-addEventListener('keydown',e=>{if($('anim').hidden)return;if(e.key==='Escape')anClose();else if(e.key==='ArrowRight')$('anNext').click();else if(e.key==='ArrowLeft')$('anPrev').click();else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('anPlay').click()}});
+addEventListener('keydown',e=>{if($('anim').hidden)return;if(e.key==='Tab'){const f=[...$('anim').querySelectorAll('button:not([disabled])')];const i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();return}if(e.key==='Escape')anClose();else if(e.key==='ArrowRight')$('anNext').click();else if(e.key==='ArrowLeft')$('anPrev').click();else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('anPlay').click()}});
 
 function sayL(){const l=L[li];speak(l.t+'. '+l.b.join('. ')+'. Mensaje clave: '+l.k,true)}
 $('lSay').onclick=sayL;$('lPrev').onclick=()=>openL(li-1);$('lNext').onclick=()=>openL(li+1);
@@ -972,7 +982,7 @@ $('what').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;what=+b.
 $('fMsg').oninput=()=>$('aWa').href='https://wa.me/?text='+encodeURIComponent($('fMsg').value);
 $('bMsgCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('fMsg').value);notify('Mensaje copiado. Péguelo en un mensaje de texto o WhatsApp.')}catch(e){notify('No se pudo copiar','bad')}};
 const CT=[['colred','COLRED de su comunidad'],['ugr','UGR de la Municipalidad'],['red','Coordinador de la red de observadores']];
-$('contacts').innerHTML=CT.map(([k,n])=>`<div class="card"><label for="c-${k}">${n} (teléfono)</label><input id="c-${k}" inputmode="tel" autocomplete="off"><a class="btn pri" id="a-${k}" style="width:100%;margin-top:.6em">Llamar</a><p class="muted" id="t-${k}"></p></div>`).join('');
+$('contacts').innerHTML=CT.map(([k,n])=>`<div class="card"><label for="c-${k}">${n} (teléfono)</label><input id="c-${k}" inputmode="tel" autocomplete="off"><a class="btn pri" id="a-${k}" style="width:100%;margin-top:.6em" aria-label="Llamar a ${n}">Llamar</a><p class="muted" id="t-${k}"></p></div>`).join('');
 function syncCt(){CT.forEach(([k])=>{const n=S.contactos[k];$('c-'+k).value=n;const a=$('a-'+k);a.hidden=!n;a.href='tel:'+n.replace(/[^\d+]/g,'');$('t-'+k).textContent=n?'Número: '+n:'Escriba el número para poder llamar.'})}
 CT.forEach(([k])=>$('c-'+k).onchange=()=>{S.contactos[k]=$('c-'+k).value.trim();save('perfil');syncCt();notify('Contacto guardado')});
 function rAvisar(){setMsg();syncCt()}
