@@ -113,6 +113,8 @@ summary{display:flex;align-items:center;gap:.7em}summary .pic{width:52px;height:
 #sheet .dc{cursor:pointer}#sheet .dc:hover rect,#sheet .dc:focus rect{fill:#fff3b0}
 #sheet .dc:focus{outline:none}#sheet .dc:focus rect{stroke:#ffb800;stroke-width:4}
 @media print{header.top,nav.tabs,#cuaderno>*:not(#sheetWrap){display:none!important}main{padding:0}#sheet{min-width:0}.sheetwrap{border:0}@page{size:landscape;margin:8mm}}
+.tubebox{background:#fff;border:3px solid var(--line);border-radius:18px;padding:.5em;margin-bottom:.8em}
+#tube{display:block;width:100%;max-height:600px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%}th,td{border:2px solid var(--line);padding:.4em .6em;text-align:left}
@@ -187,7 +189,7 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
       <p class="muted">Los mismos 8 tipos de la hoja del cuaderno del observador.</p>
     </div>
     <div>
-      <svg id="tube" viewBox="0 0 220 380" role="img" aria-label="Probeta" style="width:100%;max-height:420px;color:var(--ink)"></svg>
+      <div class="tubebox"><svg id="tube" viewBox="280 0 840 1448" role="img" aria-label="Pluviómetro"></svg></div>
       <button id="bSave" class="big pri" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-11"/></svg>Guardar</button>
       <div class="row" style="margin-top:.6em">
         <button id="bZero" type="button">No llovió (0 mm)</button>
@@ -545,17 +547,18 @@ function setV(x,from){
 }
 function sumMsg(){const b=parse($('fMm2').value);$('sumOut').textContent=b?`${show(v)} + ${show(b)} = ${show(v+b)} mm de lluvia`:''}
 function total(){const b=parse($('fMm2').value)||0;return num(v+b)}
+const TK=[[0,1345],[2,1277],[4,1209],[6,1140],[8,1071],[10,1002],[12,931],[14,860],[16,788],[18,715],[20,642],[22,569],[24,495],[25,458]];
+const tubeY=v=>{for(let i=1;i<TK.length;i++)if(v<=TK[i][0]){const[a,ya]=TK[i-1],[b,yb]=TK[i];return ya+(yb-ya)*(v-a)/(b-a)}return 458};
 function drawTube(){
- const tot=total(),inT=Math.min(tot,25),extra=Math.max(0,tot-25);
- const top=30,bot=330,h=bot-top,lv=bot-h*inT/25;
- let s=`<rect x="70" y="${top}" width="70" height="${h}" rx="8" fill="var(--soft)" stroke="currentColor" stroke-width="4"/>`;
- s+=`<rect x="74" y="${lv}" width="62" height="${bot-lv-4}" rx="4" fill="var(--water)"/>`;
- for(let m=0;m<=25;m++){const y=bot-h*m/25;const L=m%5===0;s+=`<path d="M70 ${y}h${L?24:12}" stroke="currentColor" stroke-width="${L?3:1.5}"/>`;if(L)s+=`<text class="lab" x="62" y="${y+5}" text-anchor="end">${m}</text>`}
- s+=`<path d="M140 ${lv}h20" stroke="var(--acc)" stroke-width="5"/><text class="lab" x="164" y="${lv+6}" style="font-size:22px">${show(inT)}</text>`;
- if(extra)s+=`<text class="lab" x="105" y="372" text-anchor="middle" style="font-size:17px">+ ${show(extra)} mm en el vaso</text>`;
- else s+=`<text class="lab" x="105" y="372" text-anchor="middle">milímetros</text>`;
+ const tot=total(),inT=Math.min(tot,25),extra=Math.max(0,tot-25),ly=Math.min(1322,tubeY(inT));
+ let s=`<image href="img/pluviometro.jpg" x="0" y="0" width="1086" height="1448"/>`;
+ if(extra)s+=`<path d="M352 ${1388-Math.min(260,extra*9)}H738V1385Q545 1420 352 1385Z" fill="#1f7ae0" opacity=".45"/>`;
+ if(inT>0)s+=`<rect x="476" y="${ly}" width="137" height="${1322-ly}" fill="#1f7ae0" opacity=".72"/><ellipse cx="544" cy="${ly}" rx="68" ry="7" fill="#7fc0ff" opacity=".9"/>`;
+ s+=`<path d="M618 ${ly}H790" stroke="#ffd400" stroke-width="12" stroke-linecap="round"/><path d="M618 ${ly}H790" stroke="#0a1726" stroke-width="3" stroke-dasharray="1 0"/>`;
+ s+=`<rect x="796" y="${ly-58}" width="310" height="116" rx="22" fill="#ffd400" stroke="#0a1726" stroke-width="5"/><text x="951" y="${ly+22}" text-anchor="middle" font-size="64" font-weight="700" fill="#0a1726" font-family="Atkinson Hyperlegible,Verdana,sans-serif">${show(inT)} mm</text>`;
+ if(extra)s+=`<rect x="300" y="1395" width="700" height="50" rx="12" fill="#0a1726"/><text x="650" y="1432" text-anchor="middle" font-size="36" font-weight="700" fill="#fff" font-family="Atkinson Hyperlegible,Verdana,sans-serif">+ ${show(extra)} mm en el vaso protector</text>`;
  $('tube').innerHTML=s;
- $('tube').setAttribute('aria-label',`Probeta con ${show(tot)} milímetros`+(extra?', la probeta está llena y hay agua en el vaso':''));
+ $('tube').setAttribute('aria-label',`Pluviómetro con ${show(tot)} milímetros`+(extra?': la probeta está llena con 25 y hay '+show(extra)+' en el vaso protector':''));
 }
 document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{setV(v+ +b.dataset.d);vib([30]);if(S.ajustes.voz)speak(show(v)+' milímetros')});
 $('fMm').oninput=()=>{const n=parse($('fMm').value);if(n!==null)setV(n,'input');else if(!$('fMm').value.trim())setV(0,'input')};
