@@ -229,6 +229,11 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
     <button id="bCopy" type="button">Copiar la tabla</button>
     <button id="bDown" type="button" hidden>Descargar (Excel CSV)</button>
   </div>
+  <div class="card" style="margin-top:1em">
+    <h2>Mandar mis datos a la red</h2>
+    <p>Copie su código del mes y mándelo por WhatsApp a la UGR o a la COLRED. Ellos lo pegan en la pantalla Red.</p>
+    <div class="row"><button id="bShare" type="button" class="pri">Copiar mi código del mes</button><a id="aShareWa" class="btn" href="https://wa.me/">Mandar por WhatsApp</a></div>
+  </div>
   <h2 style="margin-top:1.2em">Lluvia de cada día, en lista</h2>
   <p class="muted">Toque un día para anotarlo o corregirlo. En rojo, los días con mucha lluvia.</p>
   <div class="bars" id="bars"></div>
@@ -289,6 +294,29 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
   <div class="cards" id="contacts"></div>
 </section>
 
+<section id="red" hidden aria-labelledby="h-red">
+  <h1 id="h-red" tabindex="-1">Red de observadores</h1>
+  <p>Pantalla para la UGR y la COLRED. Cada observador manda su código desde su Cuaderno (botón "Mandar mis datos a la red") por WhatsApp. Péguelo aquí y la app junta la lluvia de todas las comunidades.</p>
+  <div id="redAlert"></div>
+  <div class="row" style="margin:1em 0">
+    <button id="rPrev" type="button" aria-label="Mes anterior">◀ Anterior</button>
+    <h2 id="rName" style="margin:0;text-align:center;flex:2 1 10em" aria-live="polite"></h2>
+    <button id="rNext" type="button" aria-label="Mes siguiente">Siguiente ▶</button>
+  </div>
+  <div class="cards" id="redCards"></div>
+  <div class="scroll" style="margin-top:1em"><table class="stack" id="redTable"></table></div>
+  <div class="row" style="margin-top:1em"><button id="rSay" type="button">Escuchar el resumen de la red</button></div>
+  <details style="margin-top:1.2em" id="rAddBox" open>
+    <summary>Agregar datos de un observador</summary>
+    <div>
+      <label for="rIn">Pegue aquí uno o varios códigos (empiezan con SAT-LLUVIA)</label>
+      <textarea id="rIn" rows="5"></textarea>
+      <div class="row" style="margin-top:.6em"><button id="rAdd" type="button" class="pri">Agregar a la red</button></div>
+      <p id="rMsg" class="muted" aria-live="polite"></p>
+    </div>
+  </details>
+</section>
+
 <section id="ajustes" hidden aria-labelledby="h-ajustes">
   <h1 id="h-ajustes" tabindex="-1">Ajustes</h1>
   <div class="grid2">
@@ -339,6 +367,7 @@ const ico={
  learn:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/>',
  tool:'<path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9a4 4 0 0 0-2-2z"/>',
  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+ red:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7l8 0M7 8l4 8M17 8l-4 8"/>',
  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'
 };
 const svgI=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ico[k]}</svg>`;
@@ -401,6 +430,7 @@ P.t6=bgc('#6f87a6')+cloud('#4d5d70',-2)+`<g fill="#fff" ${S2}><circle cx="16" cy
 P.t7=bgc('#ffe3e3')+`<path d="M32 14a18 18 0 1 0 18 18" fill="none" stroke="#d0021b" stroke-width="7" stroke-linecap="round"/><path d="M50 32a18 18 0 0 0-6-13" fill="none" stroke="#d0021b" stroke-width="7" stroke-linecap="round" opacity=".4"/><circle cx="32" cy="32" r="6" fill="#fff" stroke="#d0021b" stroke-width="3"/>`;
 P.t8=bgc('#c9f1ff')+`<path d="M32 32m-4 0a4 4 0 1 1 8 0a10 10 0 1 1-20 0a16 16 0 1 1 32 0a22 22 0 0 1-8 17" fill="none" stroke="#0090c8" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="3" fill="#0a1726"/>`;
 P.l13=bgc('#fff3d6')+`<g transform="rotate(-18 30 36)">${gaugeMini(-4,4)}</g><path d="M46 10l12 22H34z" fill="#ffd400" ${ST}/><path d="M46 18v7M46 28v.5" ${ST}/>`;
+P.red=bgc('#d6f5f0')+`<path d="M18 20L46 20M16 24l14 20M48 24L34 44" stroke="#0a1726" stroke-width="3"/>`+[[16,20,'#1f7ae0'],[48,20,'#18a08c'],[32,46,'#d0021b']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="8" fill="${c}" ${ST}/>`).join('');
 const pic=(k,cls='pic')=>`<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">${P[k]||''}</svg>`;
 const GAUGE_LAB=`<svg viewBox="0 0 300 300" role="img" aria-label="Partes del pluviómetro: 1 embudo, 2 probeta graduada, 3 vaso protector, 4 soporte" style="width:100%;max-width:360px;color:var(--ink)">
 <rect x="60" y="270" width="160" height="12" rx="4" fill="#8a5a2b"/><rect x="132" y="206" width="16" height="66" fill="#9aa7b4" stroke="${K}" stroke-width="2"/>
@@ -430,11 +460,11 @@ const SCENE=`<svg class="scene" viewBox="0 0 600 400" role="img" aria-label="Dib
 <rect x="250" y="372" width="66" height="24" rx="6" fill="#fff"/><text x="283" y="390" text-anchor="middle" fill="#0046ad" font-size="16">Río</text></g>
 </svg>`;
 
-const VIEWS=[['inicio','Inicio','home'],['anotar','Anotar','pen'],['cuaderno','Cuaderno','book'],['aprender','Aprender','learn'],['tecnico','Técnico','tool'],['avisar','Avisar','bell'],['ajustes','Ajustes','gear']];
+const VIEWS=[['inicio','Inicio','home'],['anotar','Anotar','pen'],['cuaderno','Cuaderno','book'],['aprender','Aprender','learn'],['tecnico','Técnico','tool'],['avisar','Avisar','bell'],['red','Red','red'],['ajustes','Ajustes','gear']];
 
 const DEF={perfil:{nombre:'',comunidad:'',umbral:50},ajustes:{fs:1.2,hc:false,voz:true,auto:false,toque:false,vib:true,rate:1},
  tipos:['Nublado','Llovizna','Lluvia normal','Lluvia fuerte','Lluvia con viento','Lluvia con trueno, aire y granizo','Tormenta tropical','Huracán'],
- contactos:{colred:'',ugr:'',red:''},regs:{},checks:{}};
+ contactos:{colred:'',ugr:'',red:''},regs:{},checks:{},red:{}};
 let S;
 try{S=JSON.parse(localStorage.getItem('sat-obs-v1'))}catch(e){}
 S=Object.assign(structuredClone(DEF),S||{});
@@ -459,7 +489,8 @@ async function flush(){
  for(const d of list){
   try{
    const ref=db.doc('data/users/'+uid+'/'+d);
-   if(d==='perfil')await ref.set({perfil:S.perfil,ajustes:S.ajustes,tipos:S.tipos,contactos:S.contactos});
+   if(d==='red')await ref.set({red:S.red});
+   else if(d==='perfil')await ref.set({perfil:S.perfil,ajustes:S.ajustes,tipos:S.tipos,contactos:S.contactos});
    else{const m=d.slice(2);const regs={};for(const k in S.regs)if(k.startsWith(m))regs[k]=S.regs[k];await ref.set({regs,checks:S.checks[m]||{}})}
   }catch(e){pend.add(d)}
  }
@@ -816,7 +847,49 @@ $('pSize').oninput=()=>{S.ajustes.fs=+$('pSize').value;applyLook();save('perfil'
 $('pRate').onchange=()=>{S.ajustes.rate=+$('pRate').value;save('perfil');speak('Así suena la voz',true)};
 $('bTest').onclick=()=>{vib([90,80,90]);speak('Hola. Esta es la voz de la aplicación.',true);notify('Prueba de aviso: si ve este cuadro, los avisos funcionan.','info')};
 
-const R={inicio:rInicio,anotar:rAnotar,cuaderno:rCuaderno,tecnico:rTecnico,avisar:rAvisar,ajustes:rAjustes};
+
+/* ---------- RED ---------- */
+function myCode(){
+ const rows=monthRows(mCur).filter(x=>x.r);
+ return ['SAT-LLUVIA','1',(S.perfil.nombre||'Sin nombre').replace(/[|\n]/g,' '),(S.perfil.comunidad||'Sin comunidad').replace(/[|\n]/g,' '),mCur,rows.map(x=>`${x.dia}:${num(x.r.mm)}:${x.r.tipo||0}`).join(',')].join('|');
+}
+$('bShare').onclick=async()=>{const c=myCode();$('aShareWa').href='https://wa.me/?text='+encodeURIComponent(c);try{await navigator.clipboard.writeText(c);notify('Código copiado. Péguelo en WhatsApp para la UGR o la COLRED.')}catch(e){notify('No se pudo copiar','bad')}};
+function parseCodes(t){
+ const out=[];for(const m of String(t).matchAll(/SAT-LLUVIA\|1\|([^|\n]{1,60})\|([^|\n]{1,60})\|(\d{4}-\d{2})\|([0-9:.,]*)/g)){
+  const dias={};for(const p of m[4].split(',')){const [d,mm,tp]=p.split(':').map(Number);if(d>=1&&d<=31&&isFinite(mm)&&mm>=0&&mm<1000)dias[d]=[mm,tp>=0&&tp<=8?tp:0]}
+  out.push({nombre:m[1].trim(),comunidad:m[2].trim(),mes:m[3],dias});
+ }return out;
+}
+$('rAdd').onclick=()=>{
+ const got=parseCodes($('rIn').value);
+ if(!got.length){$('rMsg').textContent='No encontré ningún código. Debe empezar con SAT-LLUVIA.';notify('No encontré códigos','bad');return}
+ for(const g of got){S.red[g.comunidad+'|'+g.nombre+'|'+g.mes]=g}
+ save('red');$('rIn').value='';rMes=got[got.length-1].mes;rRed();
+ notify(`Agregué ${got.length} ${got.length>1?'códigos':'código'} a la red`);
+};
+let rMes=today().slice(0,7);
+$('rPrev').onclick=()=>{rMes=shift(rMes,-1);rRed()};$('rNext').onclick=()=>{rMes=shift(rMes,1);rRed()};
+function redRows(){
+ return Object.entries(S.red).filter(([k,g])=>g.mes===rMes).map(([k,g])=>{
+  const ds=Object.entries(g.dias).map(([d,[mm,tp]])=>({d:+d,mm,tp})).sort((a,b)=>a.d-b.d);
+  const tot=num(ds.reduce((a,x)=>a+x.mm,0)),mx=ds.reduce((a,x)=>!a||x.mm>a.mm?x:a,null),last=ds[ds.length-1];
+  return {k,g,ds,tot,mx,last,fuertes:ds.filter(x=>x.mm>=S.perfil.umbral)};
+ }).sort((a,b)=>b.tot-a.tot);
+}
+function rRed(){
+ const [y,m]=rMes.split('-').map(Number);$('rName').textContent=MES[m-1][0].toUpperCase()+MES[m-1].slice(1)+' '+y;
+ const rows=redRows(),top=Math.max(1,...rows.map(r=>r.tot));
+ const al=rows.filter(r=>r.fuertes.length);
+ $('redAlert').innerHTML=al.length?`<div class="sos" role="alert"><h2 style="margin:0">Lluvia fuerte en ${al.length} ${al.length>1?'comunidades':'comunidad'}</h2><ul class="big" style="margin:0">${al.map(r=>`<li>${esc(r.g.comunidad)}: ${r.fuertes.map(f=>`día ${f.d}, ${show(f.mm)} mm`).join('; ')}</li>`).join('')}</ul></div>`:'';
+ $('redCards').innerHTML=rows.length?rows.map(r=>`<div class="card"${r.fuertes.length?' style="border-color:var(--bad)"':''}><div class="muted">${esc(r.g.nombre)}</div><h3 style="margin:.1em 0">${esc(r.g.comunidad)}</h3><div class="stat">${show(r.tot)}</div><div>mm en el mes · ${r.ds.length} días anotados</div><div style="height:16px;background:var(--soft);border-radius:8px;margin:.5em 0;border:2px solid var(--line)"><div style="height:100%;width:${r.tot/top*100}%;background:${r.fuertes.length?'var(--bad)':'var(--water)'};border-radius:6px"></div></div><div>Último dato: día ${r.last?r.last.d:'—'}${r.last?', '+show(r.last.mm)+' mm':''}</div><button type="button" data-rk="${esc(r.k)}" style="margin-top:.6em;width:100%">Quitar</button></div>`).join(''):`<div class="card"><h3>Todavía no hay datos de la red para este mes</h3><p>Pida a cada observador que toque "Mandar mis datos a la red" en su Cuaderno y le mande el código por WhatsApp. Péguelo abajo.</p></div>`;
+ const N=new Date(y,m,0).getDate();
+ $('redTable').innerHTML=rows.length?`<thead><tr><th scope="col">Comunidad</th><th scope="col">Observador</th><th scope="col">Total (mm)</th><th scope="col">Día más lluvioso</th><th scope="col">Días con lluvia</th><th scope="col">Días de ${show(S.perfil.umbral)} mm o más</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.g.comunidad)}</td><td>${esc(r.g.nombre)}</td><td><b>${show(r.tot)}</b></td><td>${r.mx&&r.mx.mm>0?`día ${r.mx.d}: ${show(r.mx.mm)}`:'—'}</td><td>${r.ds.filter(x=>x.mm>0).length} de ${N}</td><td${r.fuertes.length?' style="color:var(--bad);font-weight:700"':''}>${r.fuertes.length}</td></tr>`).join('')}</tbody>`:'';
+ $('rAddBox').open=!rows.length||$('rAddBox').open;
+}
+$('redCards').onclick=e=>{const b=e.target.closest('[data-rk]');if(!b)return;const g=S.red[b.dataset.rk];delete S.red[b.dataset.rk];save('red');rRed();notify('Quité a '+(g?.comunidad||'la comunidad'),'info')};
+$('rSay').onclick=()=>{const rows=redRows();speak(`Red de observadores, ${$('rName').textContent}. `+(rows.length?rows.map(r=>`${r.g.comunidad}: ${show(r.tot)} milímetros`+(r.fuertes.length?`, ${r.fuertes.length} días de lluvia fuerte`:'')).join('. '):'Todavía no hay datos.'),true)};
+
+const R={red:rRed,inicio:rInicio,anotar:rAnotar,cuaderno:rCuaderno,tecnico:rTecnico,avisar:rAvisar,ajustes:rAjustes};
 
 /* ---------- arranque ---------- */
 $('scene').innerHTML='<img class="cover" src="img/manual-01.jpg" alt="Portada de la Guía para el monitoreo climático comunitario: una persona observadora señala el pluviómetro mientras otra anota en su cuaderno.">';applyLook();renderTypes();route(true);
@@ -834,7 +907,8 @@ addEventListener('claude:export',e=>e.detail.setRows('#bars',monthRows(mCur).map
   let changed=false;
   for(const doc of snap.docs){
    const x=doc.data();
-   if(doc.id==='perfil'){for(const k of ['perfil','ajustes','contactos'])S[k]=Object.assign(S[k],x[k]||{});if(x.tipos?.length===8)S.tipos=[...x.tipos];changed=true}
+   if(doc.id==='red'){S.red=Object.assign(JSON.parse(JSON.stringify(x.red||{})),S.red||{});changed=true}
+   else if(doc.id==='perfil'){for(const k of ['perfil','ajustes','contactos'])S[k]=Object.assign(S[k],x[k]||{});if(x.tipos?.length===8)S.tipos=[...x.tipos];changed=true}
    else if(doc.id.startsWith('m-')){
     const m=doc.id.slice(2);
     for(const [k,r] of Object.entries(x.regs||{}))if(!S.regs[k]||(r.t||0)>=(S.regs[k].t||0))S.regs[k]={...r};
@@ -843,9 +917,9 @@ addEventListener('claude:export',e=>e.detail.setRows('#bars',monthRows(mCur).map
    }
   }
   // subir lo que estaba solo en este teléfono
-  const months=new Set(Object.keys(S.regs).map(k=>k.slice(0,7)).concat(Object.keys(S.checks)));
+    const months=new Set(Object.keys(S.regs).map(k=>k.slice(0,7)).concat(Object.keys(S.checks)));
   const have=new Set(snap.docs.map(x=>x.id));
-  if(!have.has('perfil'))pend.add('perfil');months.forEach(m=>pend.add('m-'+m));
+  if(!have.has('perfil'))pend.add('perfil');if(Object.keys(S.red).length)pend.add('red');months.forEach(m=>pend.add('m-'+m));
   if(changed){saveLocal();applyLook();R[view]?.();if(view==='anotar')loadDay()}
   flush();
  }catch(e){$('syncMsg').textContent='Sus datos se guardan en este teléfono.'}
