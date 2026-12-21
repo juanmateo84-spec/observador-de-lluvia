@@ -10,7 +10,7 @@ Se basa en tres materiales de la Asociación Rompiendo Límites y CBM:
 ## Qué hace
 - **Anotar:** probeta dibujada que se llena al anotar, botones grandes (+1, +0.1), suma del agua del vaso protector y 6 tipos de lluvia con pictogramas.
 - **Cuaderno:** gráfica de barras por día, total del mes, días con lluvia y día más lluvioso. Se puede copiar como tabla.
-- **Aprender:** 12 lecciones del manual comunitario con pictogramas y lectura en voz alta.
+- **Aprender:** 13 lecciones con las páginas ilustradas del manual comunitario (carpeta `img/`), pictogramas y lectura en voz alta.
 - **Técnico:** 9 fichas de mantenimiento y 4 listas de verificación.
 - **Avisar:** llamada a CONRED 119, contactos de COLRED, UGR y red de observadores, y un mensaje listo para WhatsApp o mensaje de texto.
 
@@ -23,4 +23,4 @@ Se basa en tres materiales de la Asociación Rompiendo Límites y CBM:
 Es un solo archivo, `index.html`. Ábralo en el navegador o publíquelo con GitHub Pages (Settings → Pages → rama `main`, carpeta raíz). Sin conexión con Claude, los datos se guardan en el propio teléfono.
 
 ## Tipos de lluvia
-1 Sin lluvia · 2 Llovizna · 3 Lluvia débil · 4 Lluvia moderada · 5 Lluvia fuerte · 6 Aguacero o tormenta.
+1 Nublado · 2 Llovizna · 3 Lluvia normal · 4 Lluvia fuerte · 5 Lluvia con viento · 6 Lluvia con trueno, aire y granizo · 7 Tormenta tropical · 8 Huracán (los mismos del cuaderno del observador).

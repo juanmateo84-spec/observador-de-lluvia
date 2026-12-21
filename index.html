@@ -58,7 +58,7 @@ section[hidden]{display:none}
 .readout small{font-size:.4em}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5em;margin:.8em 0}
 .steps button{min-height:72px;font-size:1.35rem}
-.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:.5em}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:.5em}
 .types button{flex-direction:column;min-height:96px;border-width:3px}
 .types button[aria-pressed=true],.chk[aria-pressed=true]{background:var(--blue);color:var(--bg)}
 :root.hc .types button[aria-pressed=true]{color:#000}
@@ -102,6 +102,9 @@ details>div{padding:0 1em 1em}
 .strip .pic{width:80px;height:80px;display:block;margin:0 auto .3em}
 summary{display:flex;align-items:center;gap:.7em}summary .pic{width:52px;height:52px}
 .scene{width:100%;height:auto;border-radius:16px;display:block}
+.man{margin:0 0 1em}.mz{overflow:auto;border:3px solid var(--line);border-radius:14px;max-height:85vh;background:#fff}
+.mz img{width:100%;display:block}.mz.big img{width:220%;max-width:none}
+.cover{width:100%;max-height:460px;object-fit:contain;border-radius:16px;display:block;background:#fff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%}th,td{border:2px solid var(--line);padding:.4em .6em;text-align:left}
@@ -173,7 +176,7 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
       </details>
       <h2 style="margin-top:1em">Tipo de lluvia</h2>
       <div class="types" id="types" role="group" aria-label="Tipo de lluvia"></div>
-      <p class="muted">1 Sin lluvia · 2 Llovizna · 3 Lluvia débil · 4 Lluvia moderada · 5 Lluvia fuerte · 6 Aguacero o tormenta.</p>
+      <p class="muted">Los mismos 8 tipos de la hoja del cuaderno del observador.</p>
     </div>
     <div>
       <svg id="tube" viewBox="0 0 220 380" role="img" aria-label="Probeta" style="width:100%;max-height:420px;color:var(--ink)"></svg>
@@ -198,6 +201,9 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
     <div class="card"><div class="muted">Total del mes</div><div class="stat" id="sTot">0</div><div>milímetros</div></div>
     <div class="card"><div class="muted">Días con lluvia</div><div class="stat" id="sDays">0</div><div id="sOf"></div></div>
     <div class="card"><div class="muted">Día más lluvioso</div><div class="stat" id="sMax">—</div><div id="sMaxD"></div></div>
+    <div class="card"><div class="muted">Días sin lluvia</div><div class="stat" id="sDry">0</div><div>con 0 mm</div></div>
+    <div class="card"><div class="muted">Lluvia menor a 5 mm</div><div class="stat" id="sLt5">0</div><div>días</div></div>
+    <div class="card"><div class="muted">Lluvia mayor a 40 mm</div><div class="stat" id="sGt40">0</div><div>días</div></div>
   </div>
   <div class="row" style="margin-top:1em">
     <button id="bSay" type="button">Escuchar el resumen</button>
@@ -367,6 +373,15 @@ const P={
  f8:bgc('#d6e9ff')+`<path d="M32 30v28" ${ST}/><path d="M16 24h32" ${ST}/><circle cx="16" cy="24" r="5" fill="#ffd400" ${S2}/><circle cx="48" cy="24" r="5" fill="#ffd400" ${S2}/><circle cx="32" cy="14" r="5" fill="#ffd400" ${S2}/><path d="M32 24V14" ${ST}/>`,
  f9:bgc('#efe3ff')+`<path d="M10 22h30a6 6 0 1 0-6-6M10 32h40a6 6 0 1 1-6 6M10 42h22" fill="none" ${ST}/><g fill="#9aa7b4"><circle cx="46" cy="50" r="2"/><circle cx="52" cy="46" r="2"/><circle cx="40" cy="54" r="2"/></g>`
 };
+P.t1=bgc('#e9eef5')+cloud('#c7d2de',-2)+`<path d="M22 46h22M26 52h14" stroke="#9aa7b4" stroke-width="3" stroke-linecap="round"/>`;
+P.t2=bgc('#e3f0ff')+cloud()+drop(24,42,.6)+drop(38,44,.6);
+P.t3=bgc('#d6e9ff')+cloud('#dfe6ee')+drop(20,42,.8)+drop(32,45,.8)+drop(44,42,.8);
+P.t4=bgc('#a9c9f0')+cloud('#9aa7b4')+`<path d="M18 42l-4 9M26 42l-4 12M34 42l-4 12M42 42l-4 12M50 42l-4 9" stroke="#1f7ae0" stroke-width="3.5" stroke-linecap="round"/>`;
+P.t5=bgc('#d6f0ff')+cloud('#bfe0ff',-4)+`<path d="M10 42h26a5 5 0 1 0-5-5M14 50h34a5 5 0 1 1-5 5M10 58h18" fill="none" stroke="#0046ad" stroke-width="3" stroke-linecap="round"/>`;
+P.t6=bgc('#6f87a6')+cloud('#4d5d70',-2)+`<g fill="#fff" ${S2}><circle cx="16" cy="48" r="3"/><circle cx="48" cy="50" r="3"/><circle cx="22" cy="56" r="3"/></g>`+bolt();
+P.t7=bgc('#ffe3e3')+`<path d="M32 14a18 18 0 1 0 18 18" fill="none" stroke="#d0021b" stroke-width="7" stroke-linecap="round"/><path d="M50 32a18 18 0 0 0-6-13" fill="none" stroke="#d0021b" stroke-width="7" stroke-linecap="round" opacity=".4"/><circle cx="32" cy="32" r="6" fill="#fff" stroke="#d0021b" stroke-width="3"/>`;
+P.t8=bgc('#c9f1ff')+`<path d="M32 32m-4 0a4 4 0 1 1 8 0a10 10 0 1 1-20 0a16 16 0 1 1 32 0a22 22 0 0 1-8 17" fill="none" stroke="#0090c8" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="3" fill="#0a1726"/>`;
+P.l13=bgc('#fff3d6')+`<g transform="rotate(-18 30 36)">${gaugeMini(-4,4)}</g><path d="M46 10l12 22H34z" fill="#ffd400" ${ST}/><path d="M46 18v7M46 28v.5" ${ST}/>`;
 const pic=(k,cls='pic')=>`<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">${P[k]||''}</svg>`;
 const GAUGE_LAB=`<svg viewBox="0 0 300 300" role="img" aria-label="Partes del pluviómetro: 1 embudo, 2 probeta graduada, 3 vaso protector, 4 soporte" style="width:100%;max-width:360px;color:var(--ink)">
 <rect x="60" y="270" width="160" height="12" rx="4" fill="#8a5a2b"/><rect x="132" y="206" width="16" height="66" fill="#9aa7b4" stroke="${K}" stroke-width="2"/>
@@ -399,12 +414,13 @@ const SCENE=`<svg class="scene" viewBox="0 0 600 400" role="img" aria-label="Dib
 const VIEWS=[['inicio','Inicio','home'],['anotar','Anotar','pen'],['cuaderno','Cuaderno','book'],['aprender','Aprender','learn'],['tecnico','Técnico','tool'],['avisar','Avisar','bell'],['ajustes','Ajustes','gear']];
 
 const DEF={perfil:{nombre:'',comunidad:'',umbral:50},ajustes:{fs:1.2,hc:false,voz:true,auto:false,toque:false,vib:true,rate:1},
- tipos:['Sin lluvia','Llovizna','Lluvia débil','Lluvia moderada','Lluvia fuerte','Aguacero o tormenta'],
+ tipos:['Nublado','Llovizna','Lluvia normal','Lluvia fuerte','Lluvia con viento','Lluvia con trueno, aire y granizo','Tormenta tropical','Huracán'],
  contactos:{colred:'',ugr:'',red:''},regs:{},checks:{}};
 let S;
 try{S=JSON.parse(localStorage.getItem('sat-obs-v1'))}catch(e){}
 S=Object.assign(structuredClone(DEF),S||{});
 for(const k of ['perfil','ajustes','contactos'])S[k]=Object.assign(structuredClone(DEF[k]),S[k]||{});
+if(!Array.isArray(S.tipos)||S.tipos.length!==8)S.tipos=[...DEF.tipos];
 
 const pad=n=>String(n).padStart(2,'0');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -541,7 +557,7 @@ $('fDate').onchange=loadDay;
 function saveDay(mm){
  const d=$('fDate').value;if(!d){notify('Elija el día primero','bad');return}
  if(d>today()){notify('Ese día todavía no ha llegado','bad');return}
- const t=tipo||(mm===0?1:0);
+ const t=tipo;
  S.regs[d]={mm,tipo:t,t:Date.now()};save('m-'+d.slice(0,7));
  $('bDel').disabled=false;
  const msg=`Anotado: ${show(mm)} milímetros el ${fmtDate(d)}.`;
@@ -549,7 +565,7 @@ function saveDay(mm){
  else notify(msg+(t?'':' Puede elegir el tipo de lluvia.'));
 }
 $('bSave').onclick=()=>{const m=total();setV(m);$('fMm2').value='';saveDay(m)};
-$('bZero').onclick=()=>{setV(0);$('fMm2').value='';tipo=1;renderTypes();saveDay(0)};
+$('bZero').onclick=()=>{setV(0);$('fMm2').value='';saveDay(0)};
 $('bDel').onclick=()=>{const d=$('fDate').value;if(!S.regs[d])return;delete S.regs[d];save('m-'+d.slice(0,7));loadDay();notify('Se borró el '+fmtDate(d),'info')};
 function rAnotar(){if(!$('fDate').value){$('fDate').value=today();$('fDate').max=today()}loadDay()}
 
@@ -587,7 +603,7 @@ function rCuaderno(){
  const rows=monthRows(mCur);const withR=rows.filter(x=>x.r);
  const tot=num(withR.reduce((a,x)=>a+x.r.mm,0));const wet=withR.filter(x=>x.r.mm>0);
  const mx=withR.reduce((a,x)=>!a||x.r.mm>a.r.mm?x:a,null);
- $('sTot').textContent=show(tot);$('sDays').textContent=wet.length;$('sOf').textContent=`de ${withR.length} días anotados`;
+ $('sTot').textContent=show(tot);$('sDry').textContent=withR.filter(x=>x.r.mm===0).length;$('sLt5').textContent=wet.filter(x=>x.r.mm<5).length;$('sGt40').textContent=wet.filter(x=>x.r.mm>40).length;$('sDays').textContent=wet.length;$('sOf').textContent=`de ${withR.length} días anotados`;
  $('sMax').textContent=mx&&mx.r.mm>0?show(mx.r.mm):'—';$('sMaxD').textContent=mx&&mx.r.mm>0?'mm, día '+mx.dia:'';
  const top=Math.max(25,...withR.map(x=>x.r.mm));const tdy=today();
  $('bars').innerHTML=rows.map(x=>{
@@ -602,7 +618,7 @@ $('mPrev').onclick=()=>{mCur=shift(mCur,-1);rCuaderno();speak($('mName').textCon
 $('mNext').onclick=()=>{mCur=shift(mCur,1);rCuaderno();speak($('mName').textContent)};
 $('bSay').onclick=()=>{
  const rows=monthRows(mCur).filter(x=>x.r);
- speak(`${$('mName').textContent}. Total ${$('sTot').textContent} milímetros. ${$('sDays').textContent} días con lluvia. `+rows.filter(x=>x.r.mm>0).map(x=>`Día ${x.dia}, ${show(x.r.mm)}`).join('. '),true);
+ speak(`${$('mName').textContent}. Total ${$('sTot').textContent} milímetros. ${$('sDays').textContent} días con lluvia, ${$('sDry').textContent} días sin lluvia, ${$('sGt40').textContent} días con más de 40 milímetros. `+rows.filter(x=>x.r.mm>0).map(x=>`Día ${x.dia}, ${show(x.r.mm)}`).join('. '),true);
 };
 function csv(){
  const rows=monthRows(mCur);
@@ -614,22 +630,23 @@ $('bCopy').onclick=async()=>{try{await navigator.clipboard.writeText(csv());noti
 
 /* ---------- APRENDER ---------- */
 const L=[
- {t:'¿Para qué sirve el pluviómetro?',b:['El pluviómetro mide cuánta lluvia cae en su comunidad.','La lluvia se mide en milímetros (mm).','1 milímetro de lluvia es 1 litro de agua en cada metro cuadrado.'],k:'Medir la lluvia nos ayuda a estar preparados.'},
- {t:'Conozca su pluviómetro',b:['Embudo: dirige el agua hacia la probeta.','Probeta graduada: permite medir la lluvia. Mide hasta 25 milímetros.','Vaso protector: recoge y guarda el agua de lluvia.','Soporte: estructura fijada al poste donde va el pluviómetro.'],k:'Cada parte tiene una función.'},
- {t:'Ubicación correcta',b:['Lugar abierto.','Lejos de árboles, techos y paredes.','Sobre una base o poste firme.','Bien nivelado.','No lo ponga cerca de techos, árboles o muros: tapan la lluvia o le echan más agua.'],k:'Un buen lugar da una buena medida.'},
- {t:'Cómo leer la lluvia',b:['Todos los días a las 7 de la mañana.','Saque la probeta del vaso protector.','Mire a la altura de los ojos.','Lea el número donde llega el agua. Ese número es la lluvia del día.','Si hay agua también en el vaso: anote lo de la probeta, vacíela, llénela con el agua del vaso y lea otra vez. Sume las dos. Ejemplo: 25 más 10 son 35 milímetros.'],k:'Lea la lluvia a la misma hora cada día.',practice:true,strip:[['clock','1. A las 7 de la mañana'],['out','2. Saque la probeta'],['l4','3. Mire a la altura de los ojos'],['read','4. Lea el número']]},
- {t:'Cómo anotar',b:['Anote el número en la hoja del mes o en esta app.','Si no llovió, anote 0.','Elija el tipo de lluvia.','Si llueve mucho, avise de inmediato.'],k:'Un dato anotado puede ayudar a proteger a la comunidad.'},
- {t:'Cómo vaciar y limpiar',b:['Después de anotar, vacíe la probeta y el vaso protector.','Quite hojas, tierra e insectos del embudo.','Lave las piezas con agua limpia y vuelva a armar el pluviómetro.'],k:'Mantenerlo limpio ayuda a medir bien la lluvia.'},
- {t:'Revisión cada mes',b:['Revise que esté derecho.','Revise que funcione bien.','Revise que los números se lean bien.'],k:'Revise el pluviómetro una vez al mes.',check:true},
- {t:'Revise si está dañado',b:['Rajaduras.','Hoyos.','Probeta quebrada.','Soporte flojo.','No lo pegue. Avise.'],k:'Avisar pronto ayuda a reparar o reponer el equipo.'},
- {t:'Reposición y garantía',b:['Si una pieza se rompe, avise.','Guarde las piezas rotas para facilitar la reposición.'],k:'Avise y guarde las piezas.'},
- {t:'Su seguridad',b:['No salga con rayos.','No cruce ríos crecidos.'],k:'Su vida es lo más importante.'},
- {t:'Calendario de cuidados',b:['Cada día: vaciar y anotar.','Cada semana: revisar si está dañado.','Cada mes: limpiar y revisar.','Cada 3 meses: revisar todo el equipo.','Antes de las lluvias, en abril: preparar el equipo.','Después de las lluvias, en noviembre: revisar y guardar.'],k:'Un calendario ayuda a no olvidar los cuidados.'},
- {t:'¿Cuándo pedir ayuda?',b:['El pluviómetro está roto o rajado.','Se cayó o está torcido.','Se perdió o se mojó la hoja de anotar.','No puede ir a leer el pluviómetro.','Llueve muy fuerte o el río crece: avise ya.'],k:'Pida ayuda. No lo repare usted solo.',avisar:true}
+ {img:3,t:'¿Para qué sirve el pluviómetro?',b:['El pluviómetro mide cuánta lluvia cae en su comunidad.','La lluvia se mide en milímetros (mm).','1 milímetro de lluvia es 1 litro de agua en cada metro cuadrado.'],k:'Medir la lluvia nos ayuda a estar preparados.'},
+ {img:4,t:'Conozca su pluviómetro',b:['Embudo: dirige el agua hacia la probeta.','Probeta graduada: permite medir la lluvia. Mide hasta 25 milímetros.','Vaso protector: recoge y guarda el agua de lluvia.','Soporte: estructura fijada al poste donde va el pluviómetro.'],k:'Cada parte tiene una función.'},
+ {img:5,t:'Ubicación correcta',b:['Lugar abierto.','Lejos de árboles, techos y paredes.','Sobre una base o poste firme.','Bien nivelado.','No lo ponga cerca de techos, árboles o muros: tapan la lluvia o le echan más agua.'],k:'Un buen lugar da una buena medida.'},
+ {img:6,t:'Cómo leer la lluvia',b:['Todos los días a las 7 de la mañana.','Saque la probeta del vaso protector.','Mire a la altura de los ojos.','Lea el número donde llega el agua. Ese número es la lluvia del día.','Si hay agua también en el vaso: anote lo de la probeta, vacíela, llénela con el agua del vaso y lea otra vez. Sume las dos. Ejemplo: 25 más 10 son 35 milímetros.'],k:'Lea la lluvia a la misma hora cada día.',practice:true,strip:[['clock','1. A las 7 de la mañana'],['out','2. Saque la probeta'],['l4','3. Mire a la altura de los ojos'],['read','4. Lea el número']]},
+ {img:7,t:'Cómo anotar',b:['Anote el número en la hoja del mes o en esta app.','Si no llovió, anote 0.','Elija el tipo de lluvia.','Si llueve mucho, avise de inmediato.'],k:'Un dato anotado puede ayudar a proteger a la comunidad.'},
+ {img:8,t:'Cómo vaciar y limpiar',b:['Cada día: vacíe el pluviómetro.','Cada mes: lávelo solo con agua.','Use un trapo suave.','No use cloro.'],k:'Mantenerlo limpio ayuda a medir bien la lluvia.'},
+ {img:9,t:'Revisión cada mes',b:['Revise que esté derecho.','Revise que funcione bien.','Revise que los números se lean bien.'],k:'Revise el pluviómetro una vez al mes.',check:true},
+ {img:10,t:'Revise si está dañado',b:['Rajaduras.','Hoyos.','Probeta quebrada.','Soporte flojo.','No lo pegue. Avise.'],k:'Avisar pronto ayuda a reparar o reponer el equipo.'},
+ {img:11,t:'Reposición y garantía',b:['Avise a la persona encargada.','Diga qué pasó.','Tome una foto.','Guarde las piezas.'],k:'Avise y guarde las piezas para facilitar la reposición.'},
+ {img:13,t:'Su seguridad',b:['No salga con rayos.','No cruce ríos crecidos.'],k:'Su vida es lo más importante.'},
+ {img:14,t:'Calendario de cuidados',b:['Cada día: vaciar y anotar.','Cada semana: revisar si está dañado.','Cada mes: limpiar y revisar.','Cada 3 meses: revisar todo el equipo.','Antes de las lluvias, en abril: preparar el equipo.','Después de las lluvias, en noviembre: revisar y guardar.'],k:'Un calendario ayuda a no olvidar los cuidados.'},
+ {img:15,p:'l13',t:'Problemas comunes',b:['El pluviómetro está inclinado: póngalo bien derecho.','Los números no se leen: limpie con agua y trapo suave.','El agua se derramó: anote lo que pudo medir y avise.','Una pieza está dañada: no la pegue, avise a la COLRED o a la UGR.'],k:'Si tiene duda, avise.'},
+ {img:16,p:'l12',t:'¿Cuándo pedir ayuda?',b:['El pluviómetro está roto o rajado.','Se cayó o está torcido.','Se perdió o se mojó la hoja de anotar.','No puede ir a leer el pluviómetro.','Llueve muy fuerte o el río crece: avise ya.'],k:'Pida ayuda. No lo repare usted solo.',avisar:true}
 ];
 const MCHK=['El pluviómetro está derecho y firme.','Los números de la probeta se leen bien.','No tiene rajaduras ni hoyos.','El embudo y la probeta están limpios.','No hay ramas ni techos nuevos cerca.','La hoja de registro está al día.'];
 let li=-1;
-$('lessons').innerHTML=L.map((l,i)=>`<button type="button" class="tile" data-l="${i}">${pic('l'+(i+1))}<span class="muted">Lección ${i+1}</span>${esc(l.t)}</button>`).join('');
+$('lessons').innerHTML=L.map((l,i)=>`<button type="button" class="tile" data-l="${i}">${pic(l.p||'l'+(i+1))}<span class="muted">Lección ${i+1}</span>${esc(l.t)}</button>`).join('');
 $('lessons').onclick=e=>{const b=e.target.closest('[data-l]');if(b)openL(+b.dataset.l)};
 function checklist(key,items,id){
  const m=today().slice(0,7);const c=(S.checks[m]||={})[key]||=[];
@@ -645,11 +662,12 @@ document.addEventListener('click',e=>{
 function openL(i){
  li=i;const l=L[i];$('lIndex').hidden=true;$('lView').hidden=false;
  $('lNum').textContent=`Lección ${i+1} de ${L.length}`;$('lTitle').textContent=l.t;
- let h=(i===1?`<div style="text-align:center">${GAUGE_LAB}</div>`:pic('l'+(i+1),'pic lpic'))+(l.strip?`<div class="strip">${l.strip.map(([k,t])=>`<div>${pic(k)}${esc(t)}</div>`).join('')}</div>`:'')+`<ol class="big">${l.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="key">Mensaje clave: ${esc(l.k)}</div>`;
+ let h=(l.img?`<figure class="man"><div class="mz" id="mz"><img src="img/manual-${String(l.img).padStart(2,'0')}.jpg" alt="Página ${l.img} del manual comunitario: ${esc(l.t)}. El texto de la página está debajo."></div><button type="button" id="bZoom" style="width:100%;margin-top:.5em" aria-pressed="false">Ver la imagen más grande</button></figure>`:'')+(l.strip?`<div class="strip">${l.strip.map(([k,t])=>`<div>${pic(k)}${esc(t)}</div>`).join('')}</div>`:'')+`<ol class="big">${l.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="key">Mensaje clave: ${esc(l.k)}</div>`;
  if(l.practice)h+=`<div class="card"><h3>Practique</h3><p>Mueva el agua y lea la probeta como lo haría a las 7 de la mañana.</p><label for="pr">Nivel del agua</label><input id="pr" type="range" min="0" max="25" step="0.5" value="10"><div class="row" style="align-items:center"><svg id="prT" viewBox="0 0 64 200" aria-hidden="true" style="max-width:90px;height:200px;flex:0 0 90px"></svg><p class="readout" style="font-size:3rem" aria-live="polite"><span id="prO">10</span> <small>mm</small></p></div></div>`;
  if(l.check)h+=`<h3>Lista de revisión de este mes</h3>${checklist('mes',MCHK)}`;
  if(l.avisar)h+=`<a class="btn pri" href="#avisar" style="width:100%;margin-top:1em">Ir a Avisar</a>`;
  $('lBody').innerHTML=h;
+ const bz=$('bZoom');if(bz)bz.onclick=()=>{const on=$('mz').classList.toggle('big');bz.setAttribute('aria-pressed',on);bz.textContent=on?'Ver la imagen completa':'Ver la imagen más grande'};
  const pr=$('pr');if(pr){const dr=()=>{const x=+pr.value,lv=186-170*x/25;let g=`<rect x="18" y="10" width="28" height="180" rx="5" fill="#fff" stroke="#0a1726" stroke-width="3"/><rect x="21" y="${lv}" width="22" height="${188-lv}" fill="#1f7ae0"/>`;for(let m=0;m<=25;m+=5)g+=`<path d="M18 ${186-170*m/25}h10" stroke="#0a1726" stroke-width="2"/>`;$('prT').innerHTML=g;$('prO').textContent=show(x)};dr();pr.oninput=()=>{dr();vib([15])}}
  $('lPrev').disabled=i===0;$('lNext').disabled=i===L.length-1;
  $('lTitle').focus();if(S.ajustes.auto)sayL();
@@ -721,7 +739,7 @@ $('bTest').onclick=()=>{vib([90,80,90]);speak('Hola. Esta es la voz de la aplica
 const R={inicio:rInicio,anotar:rAnotar,cuaderno:rCuaderno,tecnico:rTecnico,avisar:rAvisar,ajustes:rAjustes};
 
 /* ---------- arranque ---------- */
-$('scene').innerHTML=SCENE;applyLook();renderTypes();route(true);
+$('scene').innerHTML='<img class="cover" src="img/manual-01.jpg" alt="Portada de la Guía para el monitoreo climático comunitario: una persona observadora señala el pluviómetro mientras otra anota en su cuaderno.">';applyLook();renderTypes();route(true);
 addEventListener('claude:export',e=>e.detail.setRows('#bars',monthRows(mCur).map(x=>({'Día':String(x.dia),'Lluvia (mm)':x.r?show(x.r.mm):'','Tipo':x.r?.tipo?S.tipos[x.r.tipo-1]:''}))));
 
 (async()=>{
@@ -736,7 +754,7 @@ addEventListener('claude:export',e=>e.detail.setRows('#bars',monthRows(mCur).map
   let changed=false;
   for(const doc of snap.docs){
    const x=doc.data();
-   if(doc.id==='perfil'){for(const k of ['perfil','ajustes','contactos'])S[k]=Object.assign(S[k],x[k]||{});if(x.tipos)S.tipos=[...x.tipos];changed=true}
+   if(doc.id==='perfil'){for(const k of ['perfil','ajustes','contactos'])S[k]=Object.assign(S[k],x[k]||{});if(x.tipos?.length===8)S.tipos=[...x.tipos];changed=true}
    else if(doc.id.startsWith('m-')){
     const m=doc.id.slice(2);
     for(const [k,r] of Object.entries(x.regs||{}))if(!S.regs[k]||(r.t||0)>=(S.regs[k].t||0))S.regs[k]={...r};
