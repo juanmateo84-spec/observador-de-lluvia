@@ -10,8 +10,50 @@
   "background_color": "#1d3a7a",
   "theme_color": "#1d3a7a",
   "icons": [
-    {"src": "img/icono-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "img/icono-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "img/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "img/icono-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icono-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./",
+  "categories": [
+    "weather",
+    "utilities",
+    "education"
+  ],
+  "screenshots": [
+    {
+      "src": "img/cap-s1.jpg",
+      "sizes": "824x1830",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Inicio en modo fácil"
+    },
+    {
+      "src": "img/cap-s2.jpg",
+      "sizes": "824x1830",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Anotar la lluvia paso a paso"
+    },
+    {
+      "src": "img/cap-s3.jpg",
+      "sizes": "824x1830",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Cuaderno del mes"
+    }
   ]
 }

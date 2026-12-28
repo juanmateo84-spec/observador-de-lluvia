@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Persona observadora de lluvia</title>
 <meta name="claude:search" content="Aplicación accesible para anotar la lluvia diaria del pluviómetro comunitario, con voz, vibración, avisos visuales grandes, alto contraste y texto grande. Incluye cuaderno de la persona observadora con gráfica mensual, lecciones del manual comunitario, fichas de mantenimiento, listas de revisión y una pantalla para avisar emergencias.">
+<meta name="description" content="App accesible para anotar la lluvia del pluviómetro comunitario del SAT de Chiquimula: voz, letra grande, avisos visuales y modo fácil.">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icono-192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Persona observadora de lluvia · SAT Chiquimula">
+<meta property="og:description" content="Anote la lluvia de cada día, llene su cuaderno y avise a tiempo. Con voz, letra grande y modo fácil.">
+<meta property="og:image" content="https://juanmateo84-spec.github.io/observador-de-lluvia/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1d3a7a">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -228,6 +236,15 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
 .bsample{font-size:1.3rem;background:var(--soft);padding:.8em 1em;border-radius:14px}
 :root.easy #anotar[data-step="1"] [data-s]:not([data-s~="1"]),:root.easy #anotar[data-step="2"] [data-s]:not([data-s~="2"]),:root.easy #anotar[data-step="3"] [data-s]:not([data-s~="3"]),:root.easy #anotar[data-step="4"] [data-s]:not([data-s~="4"]),:root.easy #anotar[data-step="5"] [data-s]:not([data-s~="5"]){display:none!important}
 #bienvenida [data-b]{display:none}#bienvenida[data-step="1"] [data-b="1"],#bienvenida[data-step="2"] [data-b="2"],#bienvenida[data-step="3"] [data-b="3"],#bienvenida[data-step="4"] [data-b="4"]{display:block}
+.credit{display:flex;align-items:center;gap:.6em;justify-content:center;flex-wrap:wrap;max-width:1100px;margin:2.5em auto 0;padding:1em 1em 1.5em;border-top:2px solid light-dark(#dbe6f2,#24476f);text-align:center;font-size:.9rem}
+.credit p{margin:0;max-width:none}.credit img{border-radius:8px}
+.about .abhead{display:flex;align-items:center;gap:.8em;margin-bottom:.6em}.about .abhead img{border-radius:14px;flex:none}
+.abdl{display:grid;grid-template-columns:max-content 1fr;gap:.35em 1em;margin:.8em 0 0}.abdl dt{font-weight:700}.abdl dd{margin:0}
+@media(max-width:480px){.abdl{grid-template-columns:1fr}.abdl dd{margin-bottom:.4em}}
+.wsub{display:block;font-size:.8em;font-weight:400;opacity:.9}
+@media(max-width:700px){:root.easy nav.tabs .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(4.6em,16%),1fr));gap:.25em;overflow:visible;font-size:.68rem}
+:root.easy nav.tabs button{min-width:0;width:100%;padding-inline:.1em!important;flex-direction:column;justify-content:center;gap:.1em;padding:.35em .1em;font-size:1em;border-radius:16px;min-height:62px;white-space:nowrap}
+:root.easy nav.tabs button svg{margin:0}}
 </style>
 </head>
 <body>
@@ -370,6 +387,16 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
     <button type="button" class="big" id="bFacilOff">Ver todas las pantallas</button>
     <button type="button" class="big" id="bIntro2" style="margin-top:.6em">Ver la bienvenida y practicar otra vez</button>
     <a class="btn big" href="hoja-pasos.html" target="_blank" rel="noopener" style="margin-top:.6em">Hoja de pasos para imprimir</a>
+  </div>
+  <div class="card about" id="acerca" style="margin-top:1.4em">
+    <div class="abhead"><img src="img/icono-192.png" alt="" width="64" height="64"><div><h2 style="margin:0">Acerca de la app</h2><p class="muted" style="margin:0">Versión 2.1 · diciembre de 2026</p></div></div>
+    <p>Esta app acompaña la <b>Guía comunitaria «Cuidemos nuestro pluviómetro»</b>, el <b>Cuaderno de la persona observadora</b> y el <b>Manual técnico de mantenimiento preventivo</b> del Sistema de Alerta Temprana (SAT) de Chiquimula.</p>
+    <dl class="abdl">
+      <dt>Municipios</dt><dd>Camotán, San Jacinto y San José La Arada</dd>
+      <dt>Hecha por</dt><dd>Asociación Rompiendo Límites y CBM</dd>
+      <dt>Emergencias</dt><dd><a href="tel:119">CONRED 119</a>, llamada gratuita, las 24 horas</dd>
+      <dt>Sus datos</dt><dd>Lo que anota se guarda en este teléfono. Solo sale si usted lo envía por WhatsApp o descarga la hoja.</dd>
+    </dl>
   </div>
 </section>
 
@@ -555,6 +582,10 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
   <p class="muted" id="syncMsg" style="margin-top:1em"></p>
 </section>
 </main>
+<footer class="credit" role="contentinfo">
+  <img src="img/icono-192.png" alt="" width="28" height="28">
+  <p>Sistema de Alerta Temprana de Chiquimula · Asociación Rompiendo Límites y CBM · <a href="#mas">Acerca de la app</a></p>
+</footer>
 
 <div id="toast" role="status" aria-live="assertive"></div>
 <div id="anim" role="dialog" aria-modal="true" aria-labelledby="anT" hidden>
@@ -876,7 +907,7 @@ function rAnotar(){if(!$('fDate').value){$('fDate').value=today();$('fDate').max
 /* anotar paso a paso (modo fácil) */
 let practice=false;
 $('wYes').innerHTML=pic('t3')+'<span>Sí, hay agua</span>';
-$('wNo').innerHTML=pic('t1')+'<span>No hay agua (0 mm)</span>';
+$('wNo').innerHTML=pic('t1')+'<span>No hay agua<small class="wsub">Se anota 0 mm</small></span>';
 function wPrev(){const d=$('fDate').value,r=S.regs[d];const p=$('wPrev');p.hidden=!r||practice;if(r)p.textContent=`Ya anotó ${d===today()?'hoy':'el '+fmtDate(d)}: ${show(r.mm)} mm${r.tipo?', '+S.tipos[r.tipo-1]:''}. Si quiere cambiarlo, siga los pasos.`}
 function wz(n,quiet){
  $('anotar').dataset.step=n;
@@ -1149,7 +1180,7 @@ $('lBack').onclick=()=>{li=-1;$('lIndex').hidden=false;$('lView').hidden=true;st
 const CK=[
  ['ema-m','Visita mensual · Estación meteorológica (EMA)',['Datos llegan en tiempo real a la plataforma','Embudo y malla del colector limpios','Balancín se mueve libre','Abrigo de temperatura y humedad limpio','Cazoletas y veleta giran libres','Panel solar del ISS limpio y sin sombras','Rejillas del AirLink libres; luz de estado correcta','Datos descargados y respaldados','Baterías de la consola revisadas','Bitácora llenada']],
  ['ema-t','Visita trimestral · EMA (además de la mensual)',['Prueba del colector con volumen conocido (214 ml ≈ 10 mm)','ISS nivelado','Veleta orientada al norte','Temperatura comparada con referencia','AirLink comparado con el ISS','Hora de la consola correcta','Batería CR123A del ISS revisada','Tornillos y abrazaderas del ISS firmes']],
- ['rio','Visita mensual y trimestral · Estación de río',['Datos del nivel llegan y son coherentes','Cara del sensor limpia y haz despejado','Panel limpio y sin sombras','Voltaje de batería anotado','Caja seca, desecante cambiado','Antena y conectores firmes y sellados; saldo de SIM','Lente de la cámara limpio','(Trimestral) Sensor comparado con la regla: menos de 2 cm','(Trimestral) Estructura sin corrosión ni movimiento']],
+ ['rio','Visita mensual y trimestral · Estación de río',['Datos del nivel llegan y son coherentes','Lente del sensor limpio y haz despejado','Panel limpio y sin sombras','Voltaje de batería anotado','Caja seca, desecante cambiado','Antena y conectores firmes y sellados; saldo de SIM','Lente de la cámara limpio','(Trimestral) Sensor comparado con la regla: menos de 2 cm','(Trimestral) Estructura sin corrosión ni movimiento']],
  ['lluvias','Antes y después de la época de lluvias',['Limpieza completa de todos los equipos','Cauce despejado y referencia del sensor revisada','Protección contra rayos y tierra física','Prueba de autonomía de batería','Plan de datos e internet pagados para la temporada','Respaldo de datos de la temporada','Revisión completa del AirLink antes de la época de quemas']]
 ];
 const F=[
