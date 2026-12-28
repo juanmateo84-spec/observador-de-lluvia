@@ -29,3 +29,11 @@ Es un solo archivo, `index.html`. Ábralo en el navegador o publíquelo con GitH
 
 ## Tipos de lluvia
 1 Nublado · 2 Llovizna · 3 Lluvia normal · 4 Lluvia fuerte · 5 Lluvia con viento · 6 Lluvia con trueno, aire y granizo · 7 Tormenta tropical · 8 Huracán (los mismos del cuaderno del observador).
+
+## Modo fácil (para personas con poca experiencia en tecnología)
+
+- La primera vez, la app da la bienvenida: ajusta la letra, pregunta si quiere voz, pide nombre y comunidad, y hace una práctica que no se guarda.
+- Inicio con 3 botones grandes: Anotar la lluvia, Mi cuaderno y Avisar. Lo demás está en "Más".
+- Anotar va paso a paso: ¿Hay agua?, ¿Cuánto marca?, ¿Qué tipo de lluvia?, ¿Está bien?
+- Quien ayuda (UGR, COLRED, red) puede ver todas las pantallas desde Más → "Ver todas las pantallas", o volver al modo fácil en Ajustes.
+- Hoja de pasos para imprimir: `hoja-pasos.html`.
