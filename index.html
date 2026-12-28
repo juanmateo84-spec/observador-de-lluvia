@@ -328,7 +328,7 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
   <div class="card" style="margin-top:1em">
     <h2>Mandar mis datos a la red</h2>
     <p>Copie su código del mes y mándelo por WhatsApp a la UGR o a la COLRED. Ellos lo pegan en la pantalla Red.</p>
-    <div class="row"><button id="bShare" type="button" class="pri">Copiar mi código del mes</button><a id="aShareWa" class="btn" href="https://wa.me/">Mandar por WhatsApp</a></div>
+    <div class="row"><button id="bShare" type="button" class="pri">Copiar mi código del mes</button><a id="aShareWa" class="btn" href="https://wa.me/50251934547">Mandar por WhatsApp a la UGR</a></div>
   </div>
   <h2 style="margin-top:1.2em">Lluvia de cada día, en lista</h2>
   <p class="muted">Toque un día para anotarlo o corregirlo. En rojo, los días con mucha lluvia.</p>
@@ -382,7 +382,7 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
       <textarea id="fMsg" rows="4"></textarea>
       <div class="row" style="margin-top:.6em">
         <button id="bMsgCopy" type="button" class="pri">Copiar mensaje</button>
-        <a id="aWa" class="btn" href="https://wa.me/">Abrir WhatsApp</a>
+        <a id="aWa" class="btn" href="https://wa.me/50251934547">Mandar por WhatsApp a la UGR</a>
       </div>
     </div>
   </div>
@@ -875,7 +875,7 @@ const L=[
  {img:9,t:'Revisión cada mes',b:['Revise que esté derecho.','Revise que funcione bien.','Revise que los números se lean bien.'],k:'Revise el pluviómetro una vez al mes.',check:true},
  {img:10,t:'Revise si está dañado',b:['Rajaduras.','Hoyos.','Probeta quebrada.','Soporte flojo.','No lo pegue. Avise.'],k:'Avisar pronto ayuda a reparar o reponer el equipo.'},
  {img:11,t:'Reposición y garantía',b:['Avise a la persona encargada.','Diga qué pasó.','Tome una foto.','Guarde las piezas.'],k:'Avise y guarde las piezas para facilitar la reposición.'},
- {img:12,p:'bell',t:'¿A quién avisar?',b:['Al avisar diga: su nombre, su comunidad y qué pasó.','UGR del gobierno local: José Agustín Manchamé Lázaro, teléfono +502 5193 4547.','Red de personas observadoras: avise también en el grupo de WhatsApp de la red.','Emergencias CONRED: llame al 119. La llamada es gratuita, las 24 horas.'],k:'Al avisar diga: su nombre, su comunidad y qué pasó.',avisar:true},
+ {img:12,p:'bell',t:'¿A quién avisar?',b:['Al avisar diga: su nombre, su comunidad y qué pasó.','UGR del gobierno local: José Agustín Manchamé Lázaro, teléfono +502 5193 4547.','Red de personas observadoras: avise también en el grupo de WhatsApp de la red.','Aviso por WhatsApp o mensaje: al mismo número de Agustín, +502 5193 4547.','Emergencias CONRED: llame al 119. La llamada es gratuita, las 24 horas.'],k:'Al avisar diga: su nombre, su comunidad y qué pasó.',avisar:true},
  {img:13,p:'l10',t:'Su seguridad',b:['No salga con rayos.','No cruce ríos crecidos.'],k:'Su vida es lo más importante.'},
  {img:14,p:'l11',t:'Calendario de cuidados',b:['Cada día: vaciar y anotar.','Cada semana: revisar si está dañado.','Cada mes: limpiar y revisar.','Cada 3 meses: revisar todo el equipo.','Antes de las lluvias, en abril: preparar el equipo.','Después de las lluvias, en noviembre: revisar y guardar.'],k:'Un calendario ayuda a no olvidar los cuidados.'},
  {img:15,p:'l13',t:'Problemas comunes',b:['El pluviómetro está inclinado: póngalo bien derecho.','Los números no se leen: limpie con agua y trapo suave.','El agua se derramó: anote lo que pudo medir y avise.','Una pieza está dañada: no la pegue, avise a la COLRED o a la UGR.'],k:'Si tiene duda, avise.'},
@@ -982,9 +982,10 @@ function msg(){
  const p=S.perfil;const r=S.regs[today()];
  return `Aviso de la persona observadora de lluvia. Soy ${p.nombre||'(mi nombre)'}, de la comunidad ${p.comunidad||'(mi comunidad)'}. Qué pasó: ${WHAT[what]}.`+(r?` Lluvia de hoy: ${show(r.mm)} mm.`:'');
 }
-function setMsg(){$('fMsg').value=msg();$('aWa').href='https://wa.me/?text='+encodeURIComponent($('fMsg').value);$('what').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===what))}
+function waUrl(t){const n=(S.contactos.ugr||'+502 5193 4547').replace(/\D/g,'');return 'https://wa.me/'+n+'?text='+encodeURIComponent(t)}
+function setMsg(){$('fMsg').value=msg();$('aWa').href=waUrl($('fMsg').value);$('what').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===what))}
 $('what').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;what=+b.dataset.w;setMsg();speak(WHAT[what])};
-$('fMsg').oninput=()=>$('aWa').href='https://wa.me/?text='+encodeURIComponent($('fMsg').value);
+$('fMsg').oninput=()=>$('aWa').href=waUrl($('fMsg').value);
 $('bMsgCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('fMsg').value);notify('Mensaje copiado. Péguelo en un mensaje de texto o WhatsApp.')}catch(e){notify('No se pudo copiar','bad')}};
 const CT=[['colred','COLRED de su comunidad'],['ugr','UGR del gobierno local (José Agustín Manchamé Lázaro)'],['red','Coordinación de la red de personas observadoras']];
 $('contacts').innerHTML=CT.map(([k,n])=>`<div class="card"><label for="c-${k}">${n} (teléfono)</label><input id="c-${k}" inputmode="tel" autocomplete="off"><a class="btn pri" id="a-${k}" style="width:100%;margin-top:.6em" aria-label="Llamar a ${n}">Llamar</a><p class="muted" id="t-${k}"></p></div>`).join('');
@@ -1015,7 +1016,7 @@ function myCode(){
  const rows=monthRows(mCur).filter(x=>x.r);
  return ['SAT-LLUVIA','1',(S.perfil.nombre||'Sin nombre').replace(/[|\n]/g,' '),(S.perfil.comunidad||'Sin comunidad').replace(/[|\n]/g,' '),mCur,rows.map(x=>`${x.dia}:${num(x.r.mm)}:${x.r.tipo||0}`).join(',')].join('|');
 }
-$('bShare').onclick=async()=>{const c=myCode();$('aShareWa').href='https://wa.me/?text='+encodeURIComponent(c);try{await navigator.clipboard.writeText(c);notify('Código copiado. Péguelo en WhatsApp para la UGR o la COLRED.')}catch(e){notify('No se pudo copiar','bad')}};
+$('bShare').onclick=async()=>{const c=myCode();$('aShareWa').href=waUrl(c);try{await navigator.clipboard.writeText(c);notify('Código copiado. Péguelo en WhatsApp para la UGR o la COLRED.')}catch(e){notify('No se pudo copiar','bad')}};
 function parseCodes(t){
  const out=[];for(const m of String(t).matchAll(/SAT-LLUVIA\|1\|([^|\n]{1,60})\|([^|\n]{1,60})\|(\d{4}-\d{2})\|([0-9:.,]*)/g)){
   const dias={};for(const p of m[4].split(',')){const [d,mm,tp]=p.split(':').map(Number);if(d>=1&&d<=31&&isFinite(mm)&&mm>=0&&mm<1000)dias[d]=[mm,tp>=0&&tp<=8?tp:0]}
