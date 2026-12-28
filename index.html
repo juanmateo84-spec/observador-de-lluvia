@@ -101,7 +101,7 @@ details>div{padding:0 1em 1em}
 @media (prefers-reduced-motion:no-preference){#flash.on{animation:pulse 1.6s ease-in-out infinite alternate}}
 @keyframes pulse{from{background:#b3001b}to{background:#7a0012}}
 .pic{width:72px;height:72px;flex:none}
-img.pic{object-fit:contain;background:#fff;border-radius:14px;padding:2px}
+img.pic{object-fit:cover;background:#fff;border-radius:14px}img.pic.pc{object-fit:contain;padding:2px}
 .ebig img.pic{border-radius:18px;padding:0;object-fit:cover}
 .tile .pic{width:88px;height:88px}
 .types .pic{width:64px;height:64px}
@@ -233,11 +233,12 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
 <body>
 <a class="sr" href="#main">Saltar al contenido</a>
 <header class="top"><div class="wrap">
-  <div class="name"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>Observación de lluvia</div>
+  <div class="name"><img src="img/icono-192.png" alt="" width="36" height="36" style="border-radius:9px;flex:none">Observación de lluvia</div>
   <button id="bRead" type="button" aria-label="Escuchar esta pantalla"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg>Escuchar</button>
   <button id="bMinus" type="button" aria-label="Letra más pequeña">A−</button>
   <button id="bPlus" type="button" aria-label="Letra más grande">A+</button>
   <button id="bHc" type="button" aria-pressed="false" aria-label="Alto contraste"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>Contraste</button>
+  <button id="bView" type="button"></button>
 </div></header>
 <nav class="tabs" aria-label="Secciones"><div class="wrap" id="tabs"></div></nav>
 
@@ -365,7 +366,7 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
   <div class="cards" id="masTiles"></div>
   <div class="card" style="margin-top:1.4em">
     <h2>Modo fácil</h2>
-    <p>La app muestra solo lo más importante y anota paso a paso. Quien ayuda en la red, la UGR o la COLRED puede ver todas las pantallas.</p>
+    <p>La app muestra solo lo más importante y anota paso a paso. Para ver todas las pantallas toque <b>Vista normal</b> arriba, o este botón.</p>
     <button type="button" class="big" id="bFacilOff">Ver todas las pantallas</button>
     <button type="button" class="big" id="bIntro2" style="margin-top:.6em">Ver la bienvenida y practicar otra vez</button>
     <a class="btn big" href="hoja-pasos.html" target="_blank" rel="noopener" style="margin-top:.6em">Hoja de pasos para imprimir</a>
@@ -655,8 +656,11 @@ P.t7=bgc('#ffe3e3')+`<path d="M32 14a18 18 0 1 0 18 18" fill="none" stroke="#d00
 P.t8=bgc('#c9f1ff')+`<path d="M32 32m-4 0a4 4 0 1 1 8 0a10 10 0 1 1-20 0a16 16 0 1 1 32 0a22 22 0 0 1-8 17" fill="none" stroke="#0090c8" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="3" fill="#0a1726"/>`;
 P.l13=bgc('#fff3d6')+`<g transform="rotate(-18 30 36)">${gaugeMini(-4,4)}</g><path d="M46 10l12 22H34z" fill="#ffd400" ${ST}/><path d="M46 18v7M46 28v.5" ${ST}/>`;
 P.red=bgc('#d6f5f0')+`<path d="M18 20L46 20M16 24l14 20M48 24L34 44" stroke="#0a1726" stroke-width="3"/>`+[[16,20,'#1f7ae0'],[48,20,'#18a08c'],[32,46,'#d0021b']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="8" fill="${c}" ${ST}/>`).join('');
-const IMGP={t1:'img/tipos/tipo-1.png',t2:'img/tipos/tipo-2.png',t3:'img/tipos/tipo-3.png',t4:'img/tipos/tipo-4.png',t5:'img/tipos/tipo-5.png',t6:'img/tipos/tipo-6.png',t7:'img/tipos/tipo-7.png',t8:'img/tipos/tipo-8.png',anotar:'img/ic-anotar.jpg',cuaderno:'img/ic-cuaderno.jpg',avisar:'img/ic-avisar.jpg'};
-const pic=(k,cls='pic')=>IMGP[k]?`<img class="${cls}" src="${IMGP[k]}" alt="">`:`<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">${P[k]||''}</svg>`;
+const IMGP={t1:'img/tipos/tipo-1.png',t2:'img/tipos/tipo-2.png',t3:'img/tipos/tipo-3.png',t4:'img/tipos/tipo-4.png',t5:'img/tipos/tipo-5.png',t6:'img/tipos/tipo-6.png',t7:'img/tipos/tipo-7.png',t8:'img/tipos/tipo-8.png',anotar:'img/ic-anotar.jpg',cuaderno:'img/ic-cuaderno.jpg',avisar:'img/ic-avisar.jpg',
+ pen:'img/ic-anotar.jpg',book:'img/ic-cuaderno.jpg',bell:'img/ic-avisar.jpg',learn:'img/pic/pg6.jpg',tool:'img/pic/tcover.jpg',red:'img/pic/portada.jpg',home:'img/pic/pluvio.jpg',pluvio:'img/pic/pluvio.jpg',
+ pg3:'img/pic/pg3.jpg',pg4:'img/pic/pg4.jpg',pg5:'img/pic/pg5.jpg',pg6:'img/pic/pg6.jpg',pg7:'img/ic-anotar.jpg',pg8:'img/pic/pg8.jpg',pg9:'img/pic/pg9.jpg',pg10:'img/pic/pg10.jpg',pg11:'img/pic/pg11.jpg',pg12:'img/ic-avisar.jpg',pg13:'img/pic/pg13.jpg',pg14:'img/pic/pg14.jpg',pg15:'img/pic/pg15.jpg',pg16:'img/ic-avisar.jpg',pg18:'img/pic/pg9.jpg',rayos:'img/pic/rayos.jpg',
+ f1:'img/pic/f1.jpg',f2:'img/pic/f2.jpg',f3:'img/pic/f3.jpg',f4:'img/pic/f4.jpg',f5:'img/pic/f5.jpg',f6:'img/pic/f6.jpg',f7:'img/pic/f7.jpg',f8:'img/pic/f8.jpg',f9:'img/pic/f9.jpg'};
+const pic=(k,cls='pic')=>IMGP[k]?`<img class="${cls}${/^t\d$|^pluvio$|^home$|^f3$/.test(k)?' pc':''}" src="${IMGP[k]}" alt="">`:`<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">${P[k]||''}</svg>`;
 const GAUGE_LAB=`<svg viewBox="0 0 300 300" role="img" aria-label="Partes del pluviómetro: 1 embudo, 2 probeta graduada, 3 vaso protector, 4 soporte" style="width:100%;max-width:360px;color:var(--ink)">
 <rect x="60" y="270" width="160" height="12" rx="4" fill="#8a5a2b"/><rect x="132" y="206" width="16" height="66" fill="#9aa7b4" stroke="${K}" stroke-width="2"/>
 <path d="M88 30h104l-36 46h-32z" fill="#e8f1fb" stroke="${K}" stroke-width="3"/>
@@ -758,10 +762,13 @@ function applyLook(){
  document.documentElement.style.setProperty('--fs',S.ajustes.fs);
  document.documentElement.classList.toggle('hc',S.ajustes.hc);
  $('bHc').setAttribute('aria-pressed',S.ajustes.hc);$('bHc2').setAttribute('aria-pressed',S.ajustes.hc);
+ $('bView').innerHTML=S.ajustes.facil?'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Vista normal':'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/></svg>Vista fácil';
+ $('bView').setAttribute('aria-label',S.ajustes.facil?'Cambiar a la vista normal, con todas las pantallas':'Cambiar a la vista fácil, con botones grandes');
  if(document.documentElement.classList.contains('easy')!==!!S.ajustes.facil||!$('tabs').childElementCount){document.documentElement.classList.toggle('easy',!!S.ajustes.facil);renderTabs()}
 }
 $('bPlus').onclick=()=>{S.ajustes.fs=Math.min(2,num(S.ajustes.fs+.1));applyLook();save('perfil');$('pSize').value=S.ajustes.fs;notify('Letra más grande','info')};
 $('bMinus').onclick=()=>{S.ajustes.fs=Math.max(1,num(S.ajustes.fs-.1));applyLook();save('perfil');$('pSize').value=S.ajustes.fs;notify('Letra más pequeña','info')};
+$('bView').onclick=()=>{S.ajustes.facil=!S.ajustes.facil;applyLook();save('perfil');renderOpts?.();if(view==='anotar')wz(1,true);notify(S.ajustes.facil?'Vista fácil: botones grandes y anotar paso a paso':'Vista normal: todas las pantallas','info');$('bView').focus()};
 $('bHc').onclick=()=>{S.ajustes.hc=!S.ajustes.hc;applyLook();save('perfil');renderOpts();notify(S.ajustes.hc?'Alto contraste encendido':'Alto contraste apagado','info')};
 $('bRead').onclick=()=>{
  const sec=document.querySelector('main section:not([hidden])');
@@ -803,7 +810,7 @@ function rInicio(){
  const td=today(),r=S.regs[td],[y,m,d]=td.split('-').map(Number);
  $('h-inicio').textContent=r?'¡Gracias! Ya anotó la lluvia de hoy.':'¿Ya anotó la lluvia de hoy?';
  const tp=r?.tipo?S.tipos[r.tipo-1]:'';
- $('dToday').innerHTML=`<div class="dh">Hoy, ${d} de ${MES[m-1]}</div>`+(r?`<div class="dbig">${pic(r.tipo?'t'+r.tipo:'l1','dpic')}<div><div class="dnum">${show(r.mm)}<small> mm</small></div><div>${r.mm===0?'No llovió':esc(tp)||'Lluvia anotada'}</div></div></div>${r.mm>=S.perfil.umbral?'<div class="dwarn">Mucha lluvia: avise a la COLRED</div>':''}`:`<div class="dbig">${pic('l1','dpic')}<div><div class="dnum">—</div><div>Todavía sin anotar</div></div></div><a class="btn pri" href="#anotar" style="width:100%">Anotar ahora</a>`);
+ $('dToday').innerHTML=`<div class="dh">Hoy, ${d} de ${MES[m-1]}</div>`+(r?`<div class="dbig">${pic(r.tipo?'t'+r.tipo:'pluvio','dpic')}<div><div class="dnum">${show(r.mm)}<small> mm</small></div><div>${r.mm===0?'No llovió':esc(tp)||'Lluvia anotada'}</div></div></div>${r.mm>=S.perfil.umbral?'<div class="dwarn">Mucha lluvia: avise a la COLRED</div>':''}`:`<div class="dbig">${pic('pluvio','dpic')}<div><div class="dnum">—</div><div>Todavía sin anotar</div></div></div><a class="btn pri" href="#anotar" style="width:100%">Anotar ahora</a>`);
  const rows=monthRows(td.slice(0,7)),wr=rows.filter(x=>x.r),tot=num(wr.reduce((a,x)=>a+x.r.mm,0)),mx=Math.max(10,...wr.map(x=>x.r.mm));
  let st=0;for(let k=d-1;k>=0;k--){if(rows[k].r)st++;else if(k===d-1)continue;else break}
  $('dMonth').innerHTML=`<div class="dh">Este mes</div><div class="dnum">${show(tot)}<small> mm</small></div><div class="spark" aria-hidden="true">${rows.map(x=>`<i style="height:${x.r?Math.max(4,x.r.mm/mx*100):2}%"${x.r&&x.r.mm>=S.perfil.umbral?' class="hi"':''}${x.d>td?' class="fu"':''}></i>`).join('')}</div><div>${wr.filter(x=>x.r.mm>0).length} días con lluvia · ${st} ${st===1?'día seguido':'días seguidos'} anotando</div><a class="btn" href="#cuaderno" style="width:100%;margin-top:.6em">Ver la hoja del mes</a>`;
@@ -1075,7 +1082,7 @@ const L=[
 ];
 const MCHK=['El pluviómetro está derecho y firme.','Los números de la probeta se leen bien.','No tiene rajaduras ni hoyos.','El embudo y la probeta están limpios.','No hay ramas ni techos nuevos cerca.','La hoja de registro está al día.'];
 let li=-1;
-$('lessons').innerHTML=L.map((l,i)=>`<button type="button" class="tile" data-l="${i}">${l.img?`<img class="thumb" src="img/manual-${String(l.img).padStart(2,'0')}.jpg" alt="" loading="lazy">`:''}<span class="lt">${pic(l.p||'l'+(i+1))}<span><span class="muted" style="display:block">Lección ${i+1}</span>${esc(l.t)}</span></span></button>`).join('');
+$('lessons').innerHTML=L.map((l,i)=>`<button type="button" class="tile" data-l="${i}">${l.img?`<img class="thumb" src="img/manual-${String(l.img).padStart(2,'0')}.jpg" alt="" loading="lazy">`:''}<span class="lt">${pic('pg'+l.img)}<span><span class="muted" style="display:block">Lección ${i+1}</span>${esc(l.t)}</span></span></button>`).join('');
 $('lessons').onclick=e=>{const b=e.target.closest('[data-l]');if(b)openL(+b.dataset.l)};
 function checklist(key,items,id){
  const m=today().slice(0,7);const c=(S.checks[m]||={})[key]||=[];
@@ -1107,7 +1114,7 @@ let anI=0,anOn=true,anTm=null,anVoz=true,anSlides=[],anBack=null;
 const ORIG=['center top','left center','right center','center bottom','left top','right bottom'];
 function anBuild(l,i){
  const img=l.img?`img/manual-${String(l.img).padStart(2,'0')}.jpg`:'';
- return [{t:l.t,p:l.p||'l'+(i+1),img,big:true},...l.b.map((b,k)=>({t:b,p:l.p||'l'+(i+1),img,o:ORIG[k%ORIG.length]})),{t:'Mensaje clave: '+l.k,p:l.p||'l'+(i+1),img,key:true}];
+ return [{t:l.t,p:'pg'+l.img,img,big:true},...l.b.map((b,k)=>({t:b,p:'pg'+l.img,img,o:ORIG[k%ORIG.length]})),{t:'Mensaje clave: '+l.k,p:'pg'+l.img,img,key:true}];
 }
 function anShow(){
  clearTimeout(anTm);const sl=anSlides[anI];
@@ -1168,7 +1175,7 @@ $('tFichas').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const
 /* ---------- AVISAR ---------- */
 const WHAT=['Llueve muy fuerte','El río está creciendo','El pluviómetro está roto','No puedo leer el pluviómetro'];
 let what=0;
-$('what').innerHTML=WHAT.map((w,i)=>`<button type="button" data-w="${i}" aria-pressed="false">${pic(['t6','river','l8','cant'][i])}${esc(w)}</button>`).join('');
+$('what').innerHTML=WHAT.map((w,i)=>`<button type="button" data-w="${i}" aria-pressed="false">${pic(['t4','pg13','pg10','pg11'][i])}${esc(w)}</button>`).join('');
 function msg(){
  const p=S.perfil;const r=S.regs[today()];
  return `Aviso de la persona observadora de lluvia. Soy ${p.nombre||'(mi nombre)'}, de la comunidad ${p.comunidad||'(mi comunidad)'}. Qué pasó: ${WHAT[what]}.`+(r?` Lluvia de hoy: ${show(r.mm)} mm.`:'');
