@@ -116,7 +116,7 @@ img.pic{object-fit:cover;background:#fff;border-radius:14px}img.pic.pc{object-fi
 .lpic{width:min(180px,40vw);height:auto;float:right;margin:0 0 1em 1em}
 .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:.6em;margin:1em 0}
 .strip div{background:var(--soft);border:3px solid var(--line);border-radius:16px;padding:.6em;text-align:center;font-weight:700}
-.strip .pic{width:80px;height:80px;display:block;margin:0 auto .3em}
+.strip .pic{width:100%;max-width:150px;height:auto;aspect-ratio:1;object-fit:cover;display:block;margin:0 auto .5em;border-radius:14px;border:2px solid light-dark(#dbe6f2,#24476f)}
 summary{display:flex;align-items:center;gap:.7em}summary .pic{width:52px;height:52px}
 .scene{width:100%;height:auto;border-radius:16px;display:block}
 .man{margin:0 0 1em}.mz{overflow:auto;border:3px solid var(--line);border-radius:14px;max-height:85vh;background:#fff}
@@ -690,6 +690,7 @@ P.red=bgc('#d6f5f0')+`<path d="M18 20L46 20M16 24l14 20M48 24L34 44" stroke="#0a
 const IMGP={t1:'img/tipos/tipo-1.png',t2:'img/tipos/tipo-2.png',t3:'img/tipos/tipo-3.png',t4:'img/tipos/tipo-4.png',t5:'img/tipos/tipo-5.png',t6:'img/tipos/tipo-6.png',t7:'img/tipos/tipo-7.png',t8:'img/tipos/tipo-8.png',anotar:'img/ic-anotar.jpg',cuaderno:'img/ic-cuaderno.jpg',avisar:'img/ic-avisar.jpg',
  pen:'img/ic-anotar.jpg',book:'img/ic-cuaderno.jpg',bell:'img/ic-avisar.jpg',learn:'img/pic/pg6.jpg',tool:'img/pic/tcover.jpg',red:'img/pic/portada.jpg',home:'img/pic/pluvio.jpg',pluvio:'img/pic/pluvio.jpg',
  pg3:'img/pic/pg3.jpg',pg4:'img/pic/pg4.jpg',pg5:'img/pic/pg5.jpg',pg6:'img/pic/pg6.jpg',pg7:'img/ic-anotar.jpg',pg8:'img/pic/pg8.jpg',pg9:'img/pic/pg9.jpg',pg10:'img/pic/pg10.jpg',pg11:'img/pic/pg11.jpg',pg12:'img/ic-avisar.jpg',pg13:'img/pic/pg13.jpg',pg14:'img/pic/pg14.jpg',pg15:'img/pic/pg15.jpg',pg16:'img/ic-avisar.jpg',pg18:'img/pic/pg9.jpg',rayos:'img/pic/rayos.jpg',
+ clock:'img/pic/paso-hora.jpg',out:'img/pic/paso-sacar.jpg',l4:'img/pic/paso-mirar.jpg',read:'img/pic/paso-leer.jpg',gear:'img/pic/ajustes.jpg',more:'img/pic/mas.jpg',
  f1:'img/pic/f1.jpg',f2:'img/pic/f2.jpg',f3:'img/pic/f3.jpg',f4:'img/pic/f4.jpg',f5:'img/pic/f5.jpg',f6:'img/pic/f6.jpg',f7:'img/pic/f7.jpg',f8:'img/pic/f8.jpg',f9:'img/pic/f9.jpg'};
 const pic=(k,cls='pic')=>IMGP[k]?`<img class="${cls}${/^t\d$|^pluvio$|^home$|^f3$/.test(k)?' pc':''}" src="${IMGP[k]}" alt="">`:`<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">${P[k]||''}</svg>`;
 const GAUGE_LAB=`<svg viewBox="0 0 300 300" role="img" aria-label="Partes del pluviómetro: 1 embudo, 2 probeta graduada, 3 vaso protector, 4 soporte" style="width:100%;max-width:360px;color:var(--ink)">
@@ -812,7 +813,7 @@ function renderTabs(){const L=S.ajustes.facil?NAVEASY:NAVFULL;$('tabs').innerHTM
 const SUB={anotar:'La lluvia de hoy',cuaderno:'La hoja del mes',aprender:'15 lecciones con dibujos',tecnico:'Fichas y listas del SAT',avisar:'CONRED 119 y contactos',red:'Todas las comunidades',ajustes:'Letra, voz y contraste'};
 $('homeTiles').innerHTML=VIEWS.slice(1,8).map(([id,n,k],i)=>`<a class="btn tile t${i%4}" href="#${id}">${pic(k)}<span class="tn">${n}</span><span class="ts">${SUB[id]||''}</span></a>`).join('');
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.v};
-$('easyHome').innerHTML=[['anotar','Anotar la lluvia',pic('anotar'),0],['cuaderno','Mi cuaderno',pic('cuaderno'),1],['avisar','Avisar',pic('avisar'),2],['mas','Más',svgI('more'),3]].map(([id,n,ic,i])=>`<a class="btn ebig e${i}" href="#${id}">${ic}<span>${n}</span></a>`).join('');
+$('easyHome').innerHTML=[['anotar','Anotar la lluvia',pic('anotar'),0],['cuaderno','Mi cuaderno',pic('cuaderno'),1],['avisar','Avisar',pic('avisar'),2],['mas','Más',pic('more'),3]].map(([id,n,ic,i])=>`<a class="btn ebig e${i}" href="#${id}">${ic}<span>${n}</span></a>`).join('');
 $('masTiles').innerHTML=VIEWS.filter(x=>['aprender','tecnico','red','ajustes'].includes(x[0])).map(([id,n,k],i)=>`<a class="btn tile t${i%4}" href="#${id}">${pic(k)}<span class="tn">${n}</span><span class="ts">${SUB[id]||''}</span></a>`).join('');
 let view='inicio';
 function route(first){
@@ -1130,12 +1131,12 @@ function openL(i){
  li=i;const l=L[i];$('lIndex').hidden=true;$('lView').hidden=false;
  $('lNum').textContent=`Lección ${i+1} de ${L.length}`;$('lTitle').textContent=l.t;
  let h=(l.img?`<figure class="man"><div class="mz" id="mz"><img src="img/manual-${String(l.img).padStart(2,'0')}.jpg" alt="Página ${l.img-1} del manual comunitario: ${esc(l.t)}. El texto de la página está debajo."></div><button type="button" id="bZoom" style="width:100%;margin-top:.5em" aria-pressed="false">Ver la imagen más grande</button></figure>`:'')+(l.strip?`<div class="strip">${l.strip.map(([k,t])=>`<div>${pic(k)}${esc(t)}</div>`).join('')}</div>`:'')+`<ol class="big">${l.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="key">Mensaje clave: ${esc(l.k)}</div>`;
- if(l.practice)h+=`<div class="card"><h3>Practique</h3><p>Mueva el agua y lea la probeta como lo haría a las 7 de la mañana.</p><label for="pr">Nivel del agua</label><input id="pr" type="range" min="0" max="25" step="0.5" value="10"><div class="row" style="align-items:center"><svg id="prT" viewBox="0 0 64 200" aria-hidden="true" style="max-width:90px;height:200px;flex:0 0 90px"></svg><p class="readout" style="font-size:3rem" aria-live="polite"><span id="prO">10</span> <small>mm</small></p></div></div>`;
+ if(l.practice)h+=`<div class="card"><h3>Practique</h3><p>Mueva el agua y lea la probeta como lo haría a las 7 de la mañana.</p><label for="pr">Nivel del agua</label><input id="pr" type="range" min="0" max="25" step="0.5" value="10"><div class="row" style="align-items:center;gap:1em"><svg id="prT" viewBox="0 0 340 990" aria-hidden="true" style="height:420px;width:auto;flex:none;color:var(--ink)"><rect width="200" height="990" rx="24" fill="#eaf3fc"/><image href="img/pic/probeta-escala.jpg" width="200" height="990"/>${[0,5,10,15,20,25].map(m=>{const y=969-886*m/25;return `<path d="M182 ${y}h30" stroke="currentColor" stroke-width="6"/><text x="222" y="${y+22}" font-size="64" font-weight="700" fill="currentColor" font-family="Atkinson Hyperlegible,Verdana,sans-serif">${m}</text>`}).join('')}<rect id="prW" x="38" width="138" fill="#1f7ae0" opacity=".5"/><rect id="prS" x="38" width="138" height="6" fill="#7fc0ff"/><path id="prL" d="M0 0h215" stroke="#d0021b" stroke-width="7" stroke-dasharray="14 8"/></svg><p class="readout" style="font-size:3rem" aria-live="polite"><span id="prO">10</span> <small>mm</small></p></div></div>`;
  if(l.check)h+=`<h3>Lista de revisión de este mes</h3>${checklist('mes',MCHK)}`;
  if(l.avisar)h+=`<a class="btn pri" href="#avisar" style="width:100%;margin-top:1em">Ir a Avisar</a>`;
  $('lBody').innerHTML=h;
  const bz=$('bZoom');if(bz)bz.onclick=()=>{const on=$('mz').classList.toggle('big');bz.setAttribute('aria-pressed',on);bz.textContent=on?'Ver la imagen completa':'Ver la imagen más grande'};
- const pr=$('pr');if(pr){const dr=()=>{const x=+pr.value,lv=186-170*x/25;let g=`<rect x="18" y="10" width="28" height="180" rx="5" fill="#fff" stroke="#0a1726" stroke-width="3"/><rect x="21" y="${lv}" width="22" height="${188-lv}" fill="#1f7ae0"/>`;for(let m=0;m<=25;m+=5)g+=`<path d="M18 ${186-170*m/25}h10" stroke="#0a1726" stroke-width="2"/>`;$('prT').innerHTML=g;$('prO').textContent=show(x)};dr();pr.oninput=()=>{dr();vib([15])}}
+ const pr=$('pr');if(pr){const dr=()=>{const x=+pr.value,y0=969,y25=83,lv=y0-(y0-y25)*x/25;const w=$('prW'),sf=$('prS'),ln=$('prL');w.setAttribute('y',lv);w.setAttribute('height',Math.max(0,y0-lv));sf.setAttribute('y',lv-3);sf.style.display=x>0?'':'none';ln.setAttribute('d',`M0 ${lv}h215`);$('prO').textContent=show(x)};dr();pr.oninput=()=>{dr();vib([15])}}
  $('lPrev').disabled=i===0;$('lNext').disabled=i===L.length-1;
  $('lTitle').focus();if(S.ajustes.auto)sayL();
 }
