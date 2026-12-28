@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Observador de lluvia</title>
-<meta name="claude:search" content="Aplicación accesible para anotar la lluvia diaria del pluviómetro comunitario, con voz, vibración, avisos visuales grandes, alto contraste y texto grande. Incluye cuaderno del observador con gráfica mensual, lecciones del manual comunitario, fichas de mantenimiento, listas de revisión y una pantalla para avisar emergencias.">
+<title>Persona observadora de lluvia</title>
+<meta name="claude:search" content="Aplicación accesible para anotar la lluvia diaria del pluviómetro comunitario, con voz, vibración, avisos visuales grandes, alto contraste y texto grande. Incluye cuaderno de la persona observadora con gráfica mensual, lecciones del manual comunitario, fichas de mantenimiento, listas de revisión y una pantalla para avisar emergencias.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1d3a7a">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -209,7 +209,7 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
 <body>
 <a class="sr" href="#main">Saltar al contenido</a>
 <header class="top"><div class="wrap">
-  <div class="name"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>Observador de lluvia</div>
+  <div class="name"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>Observación de lluvia</div>
   <button id="bRead" type="button" aria-label="Escuchar esta pantalla"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg>Escuchar</button>
   <button id="bMinus" type="button" aria-label="Letra más pequeña">A−</button>
   <button id="bPlus" type="button" aria-label="Letra más grande">A+</button>
@@ -282,7 +282,7 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
       </details>
       <h2 style="margin-top:1em">Tipo de lluvia</h2>
       <div class="types" id="types" role="group" aria-label="Tipo de lluvia"></div>
-      <p class="muted">Los mismos 8 tipos de la hoja del cuaderno del observador.</p>
+      <p class="muted">Los mismos 8 tipos de la hoja del cuaderno de la persona observadora.</p>
     </div>
     <div>
       <div class="tubebox"><svg id="tube" viewBox="280 0 840 1448" role="img" aria-label="Pluviómetro"></svg></div>
@@ -296,8 +296,8 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
 </section>
 
 <section id="cuaderno" hidden aria-labelledby="h-cuaderno">
-  <div class="cbanner"><img src="img/cuaderno-portada.jpg" alt="Portada del Cuaderno del Observador Climático Comunitario, Camotán, Chiquimula"></div>
-  <h1 id="h-cuaderno" tabindex="-1">Cuaderno del observador</h1>
+  <div class="cbanner"><img src="img/cuaderno-portada.jpg" alt="Portada del Cuaderno de la persona observadora climática comunitaria, Camotán, Chiquimula"></div>
+  <h1 id="h-cuaderno" tabindex="-1">Cuaderno de la persona observadora</h1>
   <div class="row" style="margin-bottom:1em">
     <button id="mPrev" type="button" aria-label="Mes anterior">◀ Anterior</button>
     <h2 id="mName" style="margin:0;text-align:center;flex:2 1 10em" aria-live="polite"></h2>
@@ -392,8 +392,8 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
 </section>
 
 <section id="red" hidden aria-labelledby="h-red">
-  <h1 id="h-red" tabindex="-1">Red de observadores</h1>
-  <p>Pantalla para la UGR y la COLRED. Cada observador manda su código desde su Cuaderno (botón "Mandar mis datos a la red") por WhatsApp. Péguelo aquí y la app junta la lluvia de todas las comunidades.</p>
+  <h1 id="h-red" tabindex="-1">Red de personas observadoras</h1>
+  <p>Pantalla para la UGR y la COLRED. Cada persona observadora manda su código desde su Cuaderno (botón "Mandar mis datos a la red") por WhatsApp. Péguelo aquí y la app junta la lluvia de todas las comunidades.</p>
   <div id="redAlert"></div>
   <div class="row" style="margin:1em 0">
     <button id="rPrev" type="button" aria-label="Mes anterior">◀ Anterior</button>
@@ -404,7 +404,7 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
   <div class="scroll" style="margin-top:1em"><table class="stack" id="redTable"></table></div>
   <div class="row" style="margin-top:1em"><button id="rSay" type="button">Escuchar el resumen de la red</button></div>
   <details style="margin-top:1.2em" id="rAddBox" open>
-    <summary>Agregar datos de un observador</summary>
+    <summary>Agregar datos de una persona observadora</summary>
     <div>
       <label for="rIn">Pegue aquí uno o varios códigos (empiezan con SAT-LLUVIA)</label>
       <textarea id="rIn" rows="5"></textarea>
@@ -434,7 +434,7 @@ svg .lab{font:700 15px "Atkinson Hyperlegible",Verdana,sans-serif;fill:currentCo
     </div>
     <div class="card">
       <h2>Tipos de lluvia</h2>
-      <p class="muted">Estos son los tipos acordados para el cuaderno. Solo cámbielos si la red de observadores decide otros nombres.</p>
+      <p class="muted">Estos son los tipos acordados para el cuaderno. Solo cámbielos si la red de personas observadoras decide otros nombres.</p>
       <div id="tipoEdit"></div>
     </div>
   </div>
@@ -579,6 +579,7 @@ let S;
 try{S=JSON.parse(localStorage.getItem('sat-obs-v1'))}catch(e){}
 S=Object.assign(structuredClone(DEF),S||{});
 for(const k of ['perfil','ajustes','contactos'])S[k]=Object.assign(structuredClone(DEF[k]),S[k]||{});
+if(!S.contactos.ugr)S.contactos.ugr='+502 5193 4547';
 if(!Array.isArray(S.tipos)||S.tipos.length!==8)S.tipos=[...DEF.tipos];
 
 const pad=n=>String(n).padStart(2,'0');
@@ -653,7 +654,7 @@ $('bRead').onclick=()=>{
 
 /* ---------- navegación ---------- */
 $('tabs').innerHTML=VIEWS.map(([id,n,k])=>`<button type="button" data-v="${id}">${svgI(k)}${n}</button>`).join('');
-const SUB={anotar:'La lluvia de hoy',cuaderno:'La hoja del mes',aprender:'13 lecciones con dibujos',tecnico:'Fichas y listas del SAT',avisar:'CONRED 119 y contactos',red:'Todas las comunidades',ajustes:'Letra, voz y contraste'};
+const SUB={anotar:'La lluvia de hoy',cuaderno:'La hoja del mes',aprender:'15 lecciones con dibujos',tecnico:'Fichas y listas del SAT',avisar:'CONRED 119 y contactos',red:'Todas las comunidades',ajustes:'Letra, voz y contraste'};
 $('homeTiles').innerHTML=VIEWS.slice(1).map(([id,n,k],i)=>`<a class="btn tile t${i%4}" href="#${id}">${pic(k)}<span class="tn">${n}</span><span class="ts">${SUB[id]||''}</span></a>`).join('');
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.v};
 let view='inicio';
@@ -774,7 +775,7 @@ function rCuaderno(){
  const [y,m]=mCur.split('-').map(Number);
  $('mName').textContent=MES[m-1][0].toUpperCase()+MES[m-1].slice(1)+' '+y;
  $('mNext').disabled=mCur>=today().slice(0,7);
- $('mWho').textContent=[S.perfil.nombre&&'Observador: '+S.perfil.nombre,S.perfil.comunidad&&'Comunidad: '+S.perfil.comunidad].filter(Boolean).join(' · ')||'Escriba su nombre y comunidad en Ajustes.';
+ $('mWho').textContent=[S.perfil.nombre&&'Persona observadora: '+S.perfil.nombre,S.perfil.comunidad&&'Comunidad: '+S.perfil.comunidad].filter(Boolean).join(' · ')||'Escriba su nombre y comunidad en Ajustes.';
  const rows=monthRows(mCur);const withR=rows.filter(x=>x.r);
  const tot=num(withR.reduce((a,x)=>a+x.r.mm,0));const wet=withR.filter(x=>x.r.mm>0);
  const mx=withR.reduce((a,x)=>!a||x.r.mm>a.r.mm?x:a,null);
@@ -874,10 +875,12 @@ const L=[
  {img:9,t:'Revisión cada mes',b:['Revise que esté derecho.','Revise que funcione bien.','Revise que los números se lean bien.'],k:'Revise el pluviómetro una vez al mes.',check:true},
  {img:10,t:'Revise si está dañado',b:['Rajaduras.','Hoyos.','Probeta quebrada.','Soporte flojo.','No lo pegue. Avise.'],k:'Avisar pronto ayuda a reparar o reponer el equipo.'},
  {img:11,t:'Reposición y garantía',b:['Avise a la persona encargada.','Diga qué pasó.','Tome una foto.','Guarde las piezas.'],k:'Avise y guarde las piezas para facilitar la reposición.'},
- {img:13,t:'Su seguridad',b:['No salga con rayos.','No cruce ríos crecidos.'],k:'Su vida es lo más importante.'},
- {img:14,t:'Calendario de cuidados',b:['Cada día: vaciar y anotar.','Cada semana: revisar si está dañado.','Cada mes: limpiar y revisar.','Cada 3 meses: revisar todo el equipo.','Antes de las lluvias, en abril: preparar el equipo.','Después de las lluvias, en noviembre: revisar y guardar.'],k:'Un calendario ayuda a no olvidar los cuidados.'},
+ {img:12,p:'bell',t:'¿A quién avisar?',b:['Al avisar diga: su nombre, su comunidad y qué pasó.','UGR del gobierno local: José Agustín Manchamé Lázaro, teléfono +502 5193 4547.','Red de personas observadoras: avise también en el grupo de WhatsApp de la red.','Emergencias CONRED: llame al 119. La llamada es gratuita, las 24 horas.'],k:'Al avisar diga: su nombre, su comunidad y qué pasó.',avisar:true},
+ {img:13,p:'l10',t:'Su seguridad',b:['No salga con rayos.','No cruce ríos crecidos.'],k:'Su vida es lo más importante.'},
+ {img:14,p:'l11',t:'Calendario de cuidados',b:['Cada día: vaciar y anotar.','Cada semana: revisar si está dañado.','Cada mes: limpiar y revisar.','Cada 3 meses: revisar todo el equipo.','Antes de las lluvias, en abril: preparar el equipo.','Después de las lluvias, en noviembre: revisar y guardar.'],k:'Un calendario ayuda a no olvidar los cuidados.'},
  {img:15,p:'l13',t:'Problemas comunes',b:['El pluviómetro está inclinado: póngalo bien derecho.','Los números no se leen: limpie con agua y trapo suave.','El agua se derramó: anote lo que pudo medir y avise.','Una pieza está dañada: no la pegue, avise a la COLRED o a la UGR.'],k:'Si tiene duda, avise.'},
- {img:16,p:'l12',t:'¿Cuándo pedir ayuda?',b:['El pluviómetro está roto o rajado.','Se cayó o está torcido.','Se perdió o se mojó la hoja de anotar.','No puede ir a leer el pluviómetro.','Llueve muy fuerte o el río crece: avise ya.'],k:'Pida ayuda. No lo repare usted solo.',avisar:true}
+ {img:16,p:'l12',t:'¿Cuándo pedir ayuda?',b:['El pluviómetro está roto o rajado.','Se cayó o está torcido.','Se perdió o se mojó la hoja de anotar.','No puede ir a leer el pluviómetro.','Llueve muy fuerte o el río crece: avise ya.'],k:'Pida ayuda. No lo repare usted solo.',avisar:true},
+ {img:18,p:'l9',t:'Lista de revisión del mes',b:['Marque cada punto una vez al mes.','Si algo está mal, anote la fecha, qué pasó y a quién avisó.'],k:'Revise el pluviómetro una vez al mes.',check:true}
 ];
 const MCHK=['El pluviómetro está derecho y firme.','Los números de la probeta se leen bien.','No tiene rajaduras ni hoyos.','El embudo y la probeta están limpios.','No hay ramas ni techos nuevos cerca.','La hoja de registro está al día.'];
 let li=-1;
@@ -897,7 +900,7 @@ document.addEventListener('click',e=>{
 function openL(i){
  li=i;const l=L[i];$('lIndex').hidden=true;$('lView').hidden=false;
  $('lNum').textContent=`Lección ${i+1} de ${L.length}`;$('lTitle').textContent=l.t;
- let h=(l.img?`<figure class="man"><div class="mz" id="mz"><img src="img/manual-${String(l.img).padStart(2,'0')}.jpg" alt="Página ${l.img} del manual comunitario: ${esc(l.t)}. El texto de la página está debajo."></div><button type="button" id="bZoom" style="width:100%;margin-top:.5em" aria-pressed="false">Ver la imagen más grande</button></figure>`:'')+(l.strip?`<div class="strip">${l.strip.map(([k,t])=>`<div>${pic(k)}${esc(t)}</div>`).join('')}</div>`:'')+`<ol class="big">${l.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="key">Mensaje clave: ${esc(l.k)}</div>`;
+ let h=(l.img?`<figure class="man"><div class="mz" id="mz"><img src="img/manual-${String(l.img).padStart(2,'0')}.jpg" alt="Página ${l.img-1} del manual comunitario: ${esc(l.t)}. El texto de la página está debajo."></div><button type="button" id="bZoom" style="width:100%;margin-top:.5em" aria-pressed="false">Ver la imagen más grande</button></figure>`:'')+(l.strip?`<div class="strip">${l.strip.map(([k,t])=>`<div>${pic(k)}${esc(t)}</div>`).join('')}</div>`:'')+`<ol class="big">${l.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="key">Mensaje clave: ${esc(l.k)}</div>`;
  if(l.practice)h+=`<div class="card"><h3>Practique</h3><p>Mueva el agua y lea la probeta como lo haría a las 7 de la mañana.</p><label for="pr">Nivel del agua</label><input id="pr" type="range" min="0" max="25" step="0.5" value="10"><div class="row" style="align-items:center"><svg id="prT" viewBox="0 0 64 200" aria-hidden="true" style="max-width:90px;height:200px;flex:0 0 90px"></svg><p class="readout" style="font-size:3rem" aria-live="polite"><span id="prO">10</span> <small>mm</small></p></div></div>`;
  if(l.check)h+=`<h3>Lista de revisión de este mes</h3>${checklist('mes',MCHK)}`;
  if(l.avisar)h+=`<a class="btn pri" href="#avisar" style="width:100%;margin-top:1em">Ir a Avisar</a>`;
@@ -962,10 +965,12 @@ const F=[
  ['7.2 Conjunto integrado de sensores (ISS)','Mide lluvia, temperatura, humedad y viento. El colector de lluvia es lo más importante para el SAT.',['Quitar el embudo girándolo con cuidado.','Sacar hojas, insectos y tierra; lavar con agua.','Limpiar el balancín sin doblarlo.','Revisar que esté nivelado.','Limpiar el abrigo sin mojar el sensor.','Girar cazoletas y veleta con la mano.','Volver a colocar el embudo.'],'Prueba trimestral: 214 ml en 30 minutos o más debe marcar 10 mm, con menos de 5 % de diferencia.','No subir con viento fuerte.'],
  ['7.3 Monitor de calidad del aire AirLink','Mide humo y polvo (PM1, PM2.5, PM10), temperatura y humedad.',['Desconectar el cable USB.','Limpiar la carcasa con paño apenas húmedo.','Quitar telarañas de las rejillas con brocha suave.','Revisar que cuelgue con las entradas hacia abajo, bajo techo.','Reconectar y esperar la luz de estado.','Revisar en la aplicación que lleguen datos.'],'Temperatura y humedad parecidas al ISS: menos de 2 °C y 10 %.','Nunca usar agua ni aire a presión en las entradas.']
 ];
+const DIR=[['CONRED (emergencias)','','','119','Llamada gratuita, 24 horas'],['UGR – Gobierno local de Camotán','José Agustín Manchamé Lázaro','Director Municipal de Gestión Integral de Riesgos y Desastres','+502 5193 4547',''],['UGR – Gobierno local de San Jacinto','José Agustín Manchamé Lázaro','Director Municipal de Gestión Integral de Riesgos y Desastres','+502 5193 4547',''],['UGR – Gobierno local de San José La Arada','José Agustín Manchamé Lázaro','Director Municipal de Gestión Integral de Riesgos y Desastres','+502 5193 4547',''],['Proveedor de los equipos','Francisco Colmenares','','+502 4769 5651','Compra de sensor y de repuestos'],['Proveedor de estaciones meteorológicas','Jefferson Melgar','','+502 5831 7932','']];
 function rTecnico(){
  $('tChecks').innerHTML=CK.map(([k,t,it])=>`<details><summary>${esc(t)}</summary><div>${checklist(k,it)}</div></details>`).join('');
  $('tFichas').innerHTML=F.map(([t,p,s,v,seg],i)=>`<details><summary>${pic('f'+(i+1))}${esc(t)}</summary><div><p><b>¿Para qué sirve?</b> ${esc(p)}</p><div class="key" style="border-color:var(--bad)">Seguridad: ${esc(seg)}</div><h3>Paso a paso</h3><ol class="big">${s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p><b>Verificación:</b> ${esc(v)}</p><button type="button" data-f="${i}">Escuchar esta ficha</button></div></details>`).join('')+
- `<details><summary>Ruta para reportar una falla</summary><div><ol class="big"><li>Técnico o encargado local: sigue los pasos y anota la falla en la bitácora.</li><li>UGR municipal: revisa la bitácora y coordina la visita técnica.</li><li>COLRED: se le informa de inmediato si la falla afecta las alertas.</li><li>Proveedor o distribuidor: repara o cambia el equipo con la evidencia de mantenimiento.</li></ol><p>Sin bitácora, el proveedor puede negar la garantía.</p></div></details>`;
+ `<details><summary>Ruta para reportar una falla</summary><div><ol class="big"><li>Técnico o encargado local: sigue los pasos y anota la falla en la bitácora.</li><li>UGR del gobierno local: revisa la bitácora y coordina la visita técnica.</li><li>COLRED: se le informa de inmediato si la falla afecta las alertas.</li><li>Proveedor o distribuidor: repara o cambia el equipo con la evidencia de mantenimiento.</li></ol><p>Sin bitácora, el proveedor puede negar la garantía.</p></div></details>`+
+ `<details><summary>Directorio de contactos</summary><div><ul class="big">${DIR.map(([i,n,c,t,o])=>`<li><b>${esc(i)}</b>${n?': '+esc(n):''}${c?` (${esc(c)})`:''}${o?`. ${esc(o)}`:''}<br><a class="btn" href="tel:${t.replace(/[^\d+]/g,'')}" aria-label="Llamar a ${esc(n||i)}, ${esc(t)}">${esc(t)}</a></li>`).join('')}</ul></div></details>`;
 }
 $('tFichas').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const [t,p,s,v,seg]=F[+b.dataset.f];speak(`${t}. ${p} Seguridad: ${seg} Paso a paso: ${s.join(' ')} Verificación: ${v}`,true)};
 
@@ -975,13 +980,13 @@ let what=0;
 $('what').innerHTML=WHAT.map((w,i)=>`<button type="button" data-w="${i}" aria-pressed="false">${pic(['t6','river','l8','cant'][i])}${esc(w)}</button>`).join('');
 function msg(){
  const p=S.perfil;const r=S.regs[today()];
- return `Aviso del observador de lluvia. Soy ${p.nombre||'(mi nombre)'}, de la comunidad ${p.comunidad||'(mi comunidad)'}. Qué pasó: ${WHAT[what]}.`+(r?` Lluvia de hoy: ${show(r.mm)} mm.`:'');
+ return `Aviso de la persona observadora de lluvia. Soy ${p.nombre||'(mi nombre)'}, de la comunidad ${p.comunidad||'(mi comunidad)'}. Qué pasó: ${WHAT[what]}.`+(r?` Lluvia de hoy: ${show(r.mm)} mm.`:'');
 }
 function setMsg(){$('fMsg').value=msg();$('aWa').href='https://wa.me/?text='+encodeURIComponent($('fMsg').value);$('what').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===what))}
 $('what').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;what=+b.dataset.w;setMsg();speak(WHAT[what])};
 $('fMsg').oninput=()=>$('aWa').href='https://wa.me/?text='+encodeURIComponent($('fMsg').value);
 $('bMsgCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('fMsg').value);notify('Mensaje copiado. Péguelo en un mensaje de texto o WhatsApp.')}catch(e){notify('No se pudo copiar','bad')}};
-const CT=[['colred','COLRED de su comunidad'],['ugr','UGR de la Municipalidad'],['red','Coordinador de la red de observadores']];
+const CT=[['colred','COLRED de su comunidad'],['ugr','UGR del gobierno local (José Agustín Manchamé Lázaro)'],['red','Coordinación de la red de personas observadoras']];
 $('contacts').innerHTML=CT.map(([k,n])=>`<div class="card"><label for="c-${k}">${n} (teléfono)</label><input id="c-${k}" inputmode="tel" autocomplete="off"><a class="btn pri" id="a-${k}" style="width:100%;margin-top:.6em" aria-label="Llamar a ${n}">Llamar</a><p class="muted" id="t-${k}"></p></div>`).join('');
 function syncCt(){CT.forEach(([k])=>{const n=S.contactos[k];$('c-'+k).value=n;const a=$('a-'+k);a.hidden=!n;a.href='tel:'+n.replace(/[^\d+]/g,'');$('t-'+k).textContent=n?'Número: '+n:'Escriba el número para poder llamar.'})}
 CT.forEach(([k])=>$('c-'+k).onchange=()=>{S.contactos[k]=$('c-'+k).value.trim();save('perfil');syncCt();notify('Contacto guardado')});
@@ -1040,11 +1045,11 @@ function rRed(){
  $('redAlert').innerHTML=al.length?`<div class="sos" role="alert"><h2 style="margin:0">Lluvia fuerte en ${al.length} ${al.length>1?'comunidades':'comunidad'}</h2><ul class="big" style="margin:0">${al.map(r=>`<li>${esc(r.g.comunidad)}: ${r.fuertes.map(f=>`día ${f.d}, ${show(f.mm)} mm`).join('; ')}</li>`).join('')}</ul></div>`:'';
  $('redCards').innerHTML=rows.length?rows.map(r=>`<div class="card"${r.fuertes.length?' style="border-color:var(--bad)"':''}><div class="muted">${esc(r.g.nombre)}</div><h3 style="margin:.1em 0">${esc(r.g.comunidad)}</h3><div class="stat">${show(r.tot)}</div><div>mm en el mes · ${r.ds.length} días anotados</div><div style="height:16px;background:var(--soft);border-radius:8px;margin:.5em 0;border:2px solid var(--line)"><div style="height:100%;width:${r.tot/top*100}%;background:${r.fuertes.length?'var(--bad)':'var(--water)'};border-radius:6px"></div></div><div>Último dato: día ${r.last?r.last.d:'—'}${r.last?', '+show(r.last.mm)+' mm':''}</div><button type="button" data-rk="${esc(r.k)}" style="margin-top:.6em;width:100%">Quitar</button></div>`).join(''):`<div class="card"><h3>Todavía no hay datos de la red para este mes</h3><p>Pida a cada observador que toque "Mandar mis datos a la red" en su Cuaderno y le mande el código por WhatsApp. Péguelo abajo.</p></div>`;
  const N=new Date(y,m,0).getDate();
- $('redTable').innerHTML=rows.length?`<thead><tr><th scope="col">Comunidad</th><th scope="col">Observador</th><th scope="col">Total (mm)</th><th scope="col">Día más lluvioso</th><th scope="col">Días con lluvia</th><th scope="col">Días de ${show(S.perfil.umbral)} mm o más</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.g.comunidad)}</td><td>${esc(r.g.nombre)}</td><td><b>${show(r.tot)}</b></td><td>${r.mx&&r.mx.mm>0?`día ${r.mx.d}: ${show(r.mx.mm)}`:'—'}</td><td>${r.ds.filter(x=>x.mm>0).length} de ${N}</td><td${r.fuertes.length?' style="color:var(--bad);font-weight:700"':''}>${r.fuertes.length}</td></tr>`).join('')}</tbody>`:'';
+ $('redTable').innerHTML=rows.length?`<thead><tr><th scope="col">Comunidad</th><th scope="col">Persona observadora</th><th scope="col">Total (mm)</th><th scope="col">Día más lluvioso</th><th scope="col">Días con lluvia</th><th scope="col">Días de ${show(S.perfil.umbral)} mm o más</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.g.comunidad)}</td><td>${esc(r.g.nombre)}</td><td><b>${show(r.tot)}</b></td><td>${r.mx&&r.mx.mm>0?`día ${r.mx.d}: ${show(r.mx.mm)}`:'—'}</td><td>${r.ds.filter(x=>x.mm>0).length} de ${N}</td><td${r.fuertes.length?' style="color:var(--bad);font-weight:700"':''}>${r.fuertes.length}</td></tr>`).join('')}</tbody>`:'';
  $('rAddBox').open=!rows.length||$('rAddBox').open;
 }
 $('redCards').onclick=e=>{const b=e.target.closest('[data-rk]');if(!b)return;const g=S.red[b.dataset.rk];delete S.red[b.dataset.rk];save('red');rRed();notify('Quité a '+(g?.comunidad||'la comunidad'),'info')};
-$('rSay').onclick=()=>{const rows=redRows();speak(`Red de observadores, ${$('rName').textContent}. `+(rows.length?rows.map(r=>`${r.g.comunidad}: ${show(r.tot)} milímetros`+(r.fuertes.length?`, ${r.fuertes.length} días de lluvia fuerte`:'')).join('. '):'Todavía no hay datos.'),true)};
+$('rSay').onclick=()=>{const rows=redRows();speak(`Red de personas observadoras, ${$('rName').textContent}. `+(rows.length?rows.map(r=>`${r.g.comunidad}: ${show(r.tot)} milímetros`+(r.fuertes.length?`, ${r.fuertes.length} días de lluvia fuerte`:'')).join('. '):'Todavía no hay datos.'),true)};
 
 
 /* ---------- instalar en el celular ---------- */

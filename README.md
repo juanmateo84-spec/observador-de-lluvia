@@ -4,7 +4,7 @@ App web accesible para las personas observadoras de lluvia del Sistema de Alerta
 
 Se basa en tres materiales de la Asociación Rompiendo Límites y CBM:
 - Guía para el monitoreo climático comunitario (manual del pluviómetro)
-- Cuaderno del Observador Climático Comunitario, Camotán
+- Cuaderno de la persona observadora climática comunitaria, Camotán
 - Manual técnico de mantenimiento preventivo del SAT de Chiquimula
 
 ## Qué hace
@@ -13,8 +13,8 @@ Se basa en tres materiales de la Asociación Rompiendo Límites y CBM:
 - **Inicio:** la lluvia de hoy, el resumen del mes con gráfica pequeña, los días seguidos anotando y los cuidados pendientes del pluviómetro.
 - **Aprender:** 13 lecciones con las páginas ilustradas del manual comunitario (carpeta `img/`), pictogramas, lectura en voz alta y una animación por lección con los dibujos del manual y subtítulos grandes.
 - **Técnico:** 9 fichas de mantenimiento y 4 listas de verificación.
-- **Red:** pantalla para la UGR y la COLRED. Cada observador copia su código del mes en el Cuaderno ("Mandar mis datos a la red") y lo manda por WhatsApp; la UGR lo pega en Red y ve el total de lluvia de cada comunidad, el día más lluvioso y una alerta roja donde hubo lluvia fuerte. No necesita internet ni cuentas.
-- **Avisar:** llamada a CONRED 119, contactos de COLRED, UGR y red de observadores, y un mensaje listo para WhatsApp o mensaje de texto.
+- **Red:** pantalla para la UGR y la COLRED. Cada persona observadora copia su código del mes en el Cuaderno ("Mandar mis datos a la red") y lo manda por WhatsApp; la UGR lo pega en Red y ve el total de lluvia de cada comunidad, el día más lluvioso y una alerta roja donde hubo lluvia fuerte. No necesita internet ni cuentas.
+- **Avisar:** llamada a CONRED 119, contactos de COLRED, UGR y red de personas observadoras, y un mensaje listo para WhatsApp o mensaje de texto.
 
 ## Accesibilidad
 - Lectura en voz alta de cada pantalla (síntesis de voz del teléfono), compatible con TalkBack y VoiceOver.
